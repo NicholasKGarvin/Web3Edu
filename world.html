@@ -71,6 +71,7 @@
     #loading .ring { width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,207,92,.15); border-top-color:var(--gold); animation:spin 1s linear infinite; }
     #load-msg { font-size:13px; color:var(--mute); letter-spacing:.5px; }
     @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:1240px) { #hint { display:none; } }
     @media (max-width:720px) {
       #top { left:16px; top:14px; width:calc(100vw - 32px); }
       #top h1 { font-size:21px; }
