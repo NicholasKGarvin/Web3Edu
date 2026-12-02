@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Universe · Proof of Work</title>
+  <meta name="description" content="Turn the work you've made, learned and given into your own Proof of Work universe. No account, nothing uploaded.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#eef1fa; --mute:#8d96b3; --card:rgba(16,19,36,.78); --line:rgba(255,255,255,.12); --gold:#ffcf5c; --bad:#ff7a8a; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; background:#04050d; color:var(--ink); font:15px/1.55 Inter,system-ui,sans-serif; }
+    body { background:radial-gradient(1200px 600px at 80% -10%, rgba(120,80,255,.22), transparent 60%), radial-gradient(900px 500px at -10% 20%, rgba(40,160,255,.16), transparent 60%), #04050d; min-height:100vh; }
+    main { max-width:1040px; margin:0 auto; padding:40px 16px 80px; }
+    a { color:var(--gold); }
+    h1 { font:700 clamp(28px,5vw,44px)/1.1 'Space Grotesk',sans-serif; margin:0 0 10px; letter-spacing:-.6px; }
+    h1 span { color:var(--gold); }
+    h2 { font:700 19px 'Space Grotesk',sans-serif; margin:0 0 4px; display:flex; gap:10px; align-items:center; }
+    h2 .n { width:26px; height:26px; border-radius:50%; background:var(--gold); color:#141005; display:inline-grid; place-items:center; font-size:14px; flex:none; }
+    .lede { color:#c3c9dc; max-width:680px; margin:0 0 28px; font-size:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; margin-bottom:18px; backdrop-filter:blur(10px); }
+    .hint { color:var(--mute); font-size:13px; margin:0 0 14px; }
+    label { display:block; font-size:12px; color:var(--mute); margin-bottom:5px; }
+    input, textarea { width:100%; font:inherit; font-size:14px; color:var(--ink); background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:9px 11px; outline:none; }
+    input:focus, textarea:focus { border-color:rgba(255,207,92,.6); }
+    input[type=month] { color-scheme:dark; }
+    .row2 { display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }
+    table { width:100%; border-collapse:separate; border-spacing:0 6px; }
+    th { text-align:left; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--mute); font-weight:600; padding:0 6px; }
+    td { padding:0 3px; vertical-align:top; }
+    td input { padding:8px 9px; font-size:13px; }
+    td.x button { background:none; border:0; color:var(--mute); cursor:pointer; font-size:18px; padding:6px; }
+    td.x button:hover { color:var(--bad); }
+    tr.bad input:invalid, tr.bad .need { border-color:var(--bad); }
+    .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    button.b, a.b { font:600 14px Inter,sans-serif; color:var(--ink); background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:10px; padding:9px 14px; cursor:pointer; text-decoration:none; display:inline-flex; gap:6px; align-items:center; }
+    button.b:hover, a.b:hover { background:rgba(255,255,255,.15); }
+    .b.primary { background:var(--gold); color:#141005; border-color:transparent; }
+    .b.primary:hover { filter:brightness(1.08); background:var(--gold); }
+    #paste { display:none; margin-top:12px; }
+    #paste.on { display:block; }
+    #paste textarea { min-height:130px; font:12px/1.5 ui-monospace,monospace; }
+    #status { font-size:13px; color:var(--mute); margin-top:10px; min-height:20px; }
+    #status.ok { color:#7ee0a5; } #status.err { color:var(--bad); }
+    .stats { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--mute); margin-top:6px; }
+    .stats b { color:var(--ink); font-size:18px; font-family:'Space Grotesk',sans-serif; display:block; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .chip { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); display:inline-flex; gap:6px; align-items:center; }
+    .chip i { width:8px; height:8px; border-radius:50%; background:var(--z); box-shadow:0 0 8px var(--z); }
+    details { margin-top:6px; }
+    summary { cursor:pointer; font-weight:600; }
+    ol { padding-left:20px; color:#c3c9dc; }
+    ol li { margin:6px 0; }
+    .privacy { border-left:3px solid var(--gold); padding:4px 0 4px 14px; color:#c3c9dc; font-size:13px; margin:0; }
+    @media (max-width:760px) {
+      .row2 { grid-template-columns:1fr; }
+      thead { display:none; }
+      table, tbody, tr, td { display:block; width:100%; }
+      tr { border:1px solid var(--line); border-radius:12px; padding:8px; margin-bottom:10px; position:relative; }
+      td { padding:3px 0; }
+      td.x { position:absolute; right:4px; top:2px; width:auto; }
+      td:first-child input { padding-right:34px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Build your <span>Proof of Work</span> universe</h1>
+  <p class="lede">List what you've made, written, presented, created and given. Each kind of work becomes its own galaxy, and every piece becomes a star, chained in time like blocks on a blockchain. It takes about ten minutes, and you don't need an account.</p>
+
+  <section class="card">
+    <h2><span class="n">1</span>About you</h2>
+    <p class="hint">This shows at the top of your universe. A first name is enough.</p>
+    <div class="row2">
+      <div><label for="name">Name</label><input id="name" maxlength="60" placeholder="e.g. Maya"></div>
+      <div><label for="tagline">One line about you (optional)</label><input id="tagline" maxlength="140" placeholder="e.g. Grade 10 · what I made, learned and gave"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>Your work</h2>
+    <p class="hint">Each piece of work needs a title and a month. The category decides which galaxy it lives in, so try to use 3 to 8 categories, such as Projects, Writing, Presentations, Art &amp; Media, Service or Reflections. A link is optional, but it must be public.</p>
+    <table>
+      <thead><tr><th style="width:36%">Title</th><th style="width:17%">Category</th><th style="width:14%">Month</th><th style="width:15%">Link</th><th>Note</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <datalist id="cats"><option>Projects</option><option>Writing</option><option>Presentations</option><option>Art &amp; Media</option><option>Service</option><option>Reflections</option><option>Science</option><option>Sports</option><option>Music</option><option>Leadership</option></datalist>
+    <div class="btns">
+      <button class="b" id="add">＋ Add a piece of work</button>
+      <button class="b" id="pasteBtn">Paste from a spreadsheet</button>
+      <a class="b" id="tpl" download="proof-of-work-template.csv" href="assets/proof-of-work-template.csv">Download the template (CSV)</a>
+      <button class="b" id="example">Try the example</button>
+      <button class="b" id="clear">Start over</button>
+    </div>
+    <div id="paste">
+      <label for="pasteBox">Copy the rows from Google Sheets or Excel (with the header row: Title, Category, Date, Link, Note), paste them here, then press Import.</label>
+      <textarea id="pasteBox" placeholder="Title	Category	Date	Link	Note"></textarea>
+      <div class="btns"><button class="b primary" id="import">Import</button><span class="hint" style="margin:8px 0 0">Imported rows are added to the list above.</span></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="chips" id="galaxies"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>Launch it</h2>
+    <p class="hint">Your universe lives inside its link, so the link is everything. Copy it, then paste it into your portfolio, your class page or a message to your teacher.</p>
+    <div class="btns">
+      <button class="b primary" id="open">Open my universe →</button>
+      <button class="b" id="copy">Copy share link</button>
+      <button class="b" id="save">Save as a file</button>
+      <button class="b" id="loadBtn">Open a saved file</button>
+      <input type="file" id="loadFile" accept=".json,application/json" hidden>
+    </div>
+    <div id="status"></div>
+  </section>
+
+  <section class="card">
+    <p class="privacy"><b>Privacy:</b> Nothing you type is uploaded or stored on a server. Your list stays in this browser and in the link you share, so anyone with the link can see it. Leave out private details: no full names of other people, addresses, phone numbers or school login links.</p>
+    <details>
+      <summary>For teachers: running this in class</summary>
+      <ol>
+        <li>Share the template link, or have students start from <b>Try the example</b> to see how it works.</li>
+        <li>Ask students to collect at least 12 pieces of work from the last two years, including at least one reflection.</li>
+        <li>Talk about categories. Choosing them is itself a reflection: what kinds of work do I actually do?</li>
+        <li>Students press <b>Copy share link</b> and hand it in, or paste it into their portfolio.</li>
+        <li>Revisit it each term. Students open their link, press <b>✎ Edit</b>, add new work and share the new link.</li>
+      </ol>
+      <p class="hint">Prompts: Which galaxy grew most this year? Which piece was the hardest proof of work? What's missing that you want to make next?</p>
+    </details>
+  </section>
+  <p class="hint">Made from <a href="world.html">Nick Garvin's Proof of Work universe</a>. See it for an example of a full one.</p>
+</main>
+
+<script type="module">
+import { encode, decode, parseTable, EXAMPLE, toContent, cleanDate } from './world/pow-data.js';
+const $ = (id) => document.getElementById(id);
+const KEY = 'pow-builder-draft';
+let state = { v: 1, name: '', tagline: '', items: [] };
+
+const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
+const toMonth = (d) => { const c = cleanDate(d); return c.length >= 7 ? c.slice(0, 7) : c.length === 4 ? c + '-06' : ''; };
+
+function rowEl(it) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input class="need" data-k="t" maxlength="140" placeholder="What did you make or do?"></td>
+    <td><input data-k="c" list="cats" maxlength="40" placeholder="Category"></td>
+    <td><input class="need" data-k="d" type="month"></td>
+    <td><input data-k="u" type="url" placeholder="https://…"></td>
+    <td><input data-k="n" maxlength="400" placeholder="Short note (optional)"></td>
+    <td class="x"><button title="Remove" aria-label="Remove">×</button></td>`;
+  for (const inp of tr.querySelectorAll('input')) { const k = inp.dataset.k; inp.value = k === 'd' ? toMonth(it[k]) : (it[k] || ''); inp.oninput = () => { it[k] = inp.value; changed(); }; }
+  tr.querySelector('.x button').onclick = () => { state.items.splice(state.items.indexOf(it), 1); render(); changed(); };
+  return tr;
+}
+function render() {
+  $('name').value = state.name || ''; $('tagline').value = state.tagline || '';
+  const tb = $('rows'); tb.innerHTML = '';
+  if (!state.items.length) state.items.push({ t: '', c: '', d: '', u: '', n: '' });
+  for (const it of state.items) tb.append(rowEl(it));
+  summary();
+}
+async function summary() {
+  const ready = state.items.filter((i) => i.t && cleanDate(i.d));
+  const c = await toContent({ ...state, items: ready });
+  const years = new Set(ready.map((i) => cleanDate(i.d).slice(0, 4)));
+  $('stats').innerHTML = `<div><b>${ready.length}</b>pieces ready</div><div><b>${c.zones.length}</b>galaxies</div><div><b>${years.size}</b>years</div>` +
+    (state.items.length - ready.length > 0 ? `<div style="align-self:end">${state.items.length - ready.length} still need a title and month</div>` : '');
+  $('galaxies').innerHTML = c.zones.map((z) => `<span class="chip" style="--z:${z.color}"><i></i>${z.name.replace(/</g, '&lt;')} · ${z.items.length}</span>`).join('');
+}
+let t; function changed() { store.set(state); clearTimeout(t); t = setTimeout(summary, 250); }
+$('name').oninput = (e) => { state.name = e.target.value; changed(); };
+$('tagline').oninput = (e) => { state.tagline = e.target.value; changed(); };
+$('add').onclick = () => { const it = { t: '', c: '', d: '', u: '', n: '' }; state.items.push(it); $('rows').append(rowEl(it)); $('rows').lastElementChild.querySelector('input').focus(); };
+$('pasteBtn').onclick = () => { $('paste').classList.toggle('on'); $('pasteBox').focus(); };
+$('import').onclick = () => {
+  const rows = parseTable($('pasteBox').value);
+  if (!rows.length) return status('No rows found. Include the header row: Title, Category, Date, Link, Note.', 'err');
+  state.items = state.items.filter((i) => i.t || i.d).concat(rows); $('pasteBox').value = ''; $('paste').classList.remove('on');
+  render(); changed(); status(`Imported ${rows.length} rows.`, 'ok');
+};
+$('example').onclick = () => { if (state.items.some((i) => i.t) && !confirmReplace()) return; state = structuredClone(EXAMPLE); render(); changed(); status('Loaded the example. Change anything, or press Open to see it.', 'ok'); };
+$('clear').onclick = () => { if (!confirmReplace()) return; state = { v: 1, name: '', tagline: '', items: [] }; render(); changed(); };
+function confirmReplace() { return window.confirm('Replace your current list?'); }
+function status(msg, kind = '') { const s = $('status'); s.textContent = msg; s.className = kind; if (kind) $('status').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+async function link() {
+  const ready = state.items.filter((i) => i.t && cleanDate(i.d)).map(({ t, c, d, u, n }) => ({ t, c, d: cleanDate(d), ...(u ? { u } : {}), ...(n ? { n } : {}) }));
+  if (!ready.length) { document.querySelectorAll('#rows tr').forEach((tr) => tr.classList.add('bad')); status('Add at least one piece of work with a title and a month.', 'err'); return null; }
+  const code = await encode({ v: 1, name: state.name || 'My', tagline: state.tagline, items: ready });
+  return new URL('world.html#u=' + code, location.href).href;
+}
+$('open').onclick = async () => { const l = await link(); if (l) window.open(l, '_blank', 'noopener'); };
+$('copy').onclick = async () => {
+  const l = await link(); if (!l) return;
+  try { await navigator.clipboard.writeText(l); status('Link copied. Paste it anywhere to share your universe.', 'ok'); }
+  catch { status('Copy this link: ' + l, 'ok'); }
+};
+$('save').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (state.name || 'my').replace(/[^\w-]+/g, '-').toLowerCase() + '-proof-of-work.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('loadBtn').onclick = () => $('loadFile').click();
+$('loadFile').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.items)) throw 0; state = { v: 1, name: d.name || '', tagline: d.tagline || '', items: d.items }; render(); changed(); status('Opened ' + f.name + '.', 'ok'); }
+  catch { status('That file is not a saved Proof of Work list.', 'err'); }
+};
+
+// start from a shared link (✎ Edit), else the saved draft, else empty
+if (location.hash.startsWith('#u=')) { try { state = await decode(location.hash.slice(3)); history.replaceState(null, '', location.pathname); } catch { status('That link could not be read.', 'err'); } }
+else { const d = store.get(); if (d && Array.isArray(d.items)) state = d; }
+render();
+window.__builder = { get state() { return state; }, link };
+</script>
+</body>
+</html>

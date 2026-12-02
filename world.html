@@ -17,6 +17,7 @@
     #top { position:fixed; left:24px; top:22px; width:min(340px, calc(100vw - 48px)); }
     #top h1 { font:700 26px/1.1 'Space Grotesk',sans-serif; margin:0; letter-spacing:-.4px; }
     #top h1 span { color:var(--gold); }
+    #top h1 b { font-weight:700; }
     #count { color:var(--mute); font-size:13px; margin:5px 0 14px; }
     #qwrap { position:relative; }
     #q { width:100%; box-sizing:border-box; padding:11px 14px 11px 38px; border-radius:12px; color:var(--ink); font:14px Inter,sans-serif; outline:none; }
@@ -103,7 +104,7 @@
 <body>
   <div id="labels"></div>
   <div id="top">
-    <h1>Nick Garvin · <span>Proof of Work</span></h1>
+    <h1><b id="owner">Nick Garvin</b> · <span>Proof of Work</span></h1>
     <div id="count"></div>
     <div id="qwrap">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -128,7 +129,7 @@
     <div class="nav"><button id="c-prev">← Previous block</button><button id="c-next">Next block →</button></div>
   </aside>
   <div id="time" class="glass"></div>
-  <div id="corner"><a href="index.html" class="glass">← Home</a><button id="home" class="glass">Overview</button><button id="tour" class="glass">▶ Tour highlights</button><button id="chain" class="glass">Show the chain</button></div>
+  <div id="corner"><a id="homelink" href="index.html" class="glass">← Home</a><a id="make" href="build.html" class="glass">✦ Make your own</a><button id="home" class="glass">Overview</button><button id="tour" class="glass">▶ Tour highlights</button><button id="chain" class="glass">Show the chain</button></div>
   <div id="hint">Click a galaxy to fly in · drag to orbit · scroll to zoom · ← → walk the chain</div>
   <div id="tip"></div>
   <div id="loading"><div class="ring"></div><div id="load-msg">Loading the universe…</div></div>

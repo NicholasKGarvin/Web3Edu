@@ -12,6 +12,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { decode, toContent } from './pow-data.js';
 
 const params = new URLSearchParams(location.search);
 const LOW = params.get('q') === 'low' || (matchMedia('(pointer:coarse)').matches && params.get('q') !== 'high');
@@ -23,7 +24,19 @@ addEventListener('error', (e) => setLoad('Something went wrong: ' + (e.message |
 addEventListener('unhandledrejection', (e) => setLoad('Something went wrong: ' + (e.reason && e.reason.message || e.reason)));
 
 // ---------- data ----------
-const content = await (await fetch('world/content.json')).json();
+// Nick's own universe by default; anyone else's from a share link (#u=…) or a JSON file (?src=…).
+let content;
+if (location.hash.startsWith('#u=')) content = await toContent(await decode(location.hash.slice(3)));
+else if (params.get('src')) content = await toContent(await (await fetch(params.get('src'))).json());
+else content = await (await fetch('world/content.json')).json();
+const CUSTOM = !!content.custom;
+if (CUSTOM) {
+  const who = content.owner;
+  document.title = `${who} · Proof of Work`;
+  $('owner').textContent = who;
+  $('homelink').textContent = '✎ Edit'; $('homelink').href = 'build.html' + location.hash;
+}
+if (!content.zones.some((z) => z.items.length)) { setLoad('This universe has no dated work yet. Add some in the builder.'); throw new Error('empty'); }
 const items = [];
 for (const z of content.zones) for (const it of z.items) if (typeof it.block === 'number') items.push({ ...it, zone: z });
 items.sort((a, b) => a.block - b.block);
@@ -145,7 +158,7 @@ zones.forEach((z, i) => {
   });
   galaxies.push({ zone: z, group, center, R, n, items: zi, spin: 0.012 + rng(i) * 0.012 });
 });
-const BIG = { books: 3.0, speaking: 2.0, builds: 1.6, courses: 1.6, podcasts: 1.3 };
+const BIG = CUSTOM ? {} : { books: 3.0, speaking: 2.0, builds: 1.6, courses: 1.6, podcasts: 1.3 };
 items.forEach((it) => { it.color = new THREE.Color(it.zone.color); it.size = BIG[it.zone.id] || 1; });
 
 // ---------- the mind at the centre: glass brain, neural network, 3D infinity pencil ----------
@@ -220,7 +233,7 @@ const brainRings = []; let pencil = null;
   net.renderOrder = 2; brain.add(net);
 
   // the infinity pencil (Blender model) floating inside, lit by a studio environment
-  const pg = await within(gltf.loadAsync(window.__PENCIL_URL || ASSETS + 'pencil.glb'), 20000).catch((e) => { console.warn('pencil', e); return null; });
+  const pg = CUSTOM ? null : await within(gltf.loadAsync(window.__PENCIL_URL || ASSETS + 'pencil.glb'), 20000).catch((e) => { console.warn('pencil', e); return null; });
   if (pg) {
     pencil = new THREE.Group();
     const inner = pg.scene;
@@ -418,12 +431,14 @@ search.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { search.value = ''; query = ''; applyDim(); renderList(); search.blur(); }
 });
 $('browse').onclick = () => document.body.classList.toggle('browsing');
-$('count').textContent = `${items.length} pieces of work · ${galaxies.length} galaxies · ${items[0].date.slice(0, 4)} to today`;
+if (CUSTOM) search.placeholder = 'Search ' + (content.owner === 'My' ? 'my' : content.owner.split(' ')[0] + "'s") + ' work…';
+$('count').textContent = (CUSTOM && content.tagline ? content.tagline + ' · ' : '') + `${items.length} pieces of work · ${galaxies.length} galaxies · ${items[0].date.slice(0, 4)} to today`;
 
 // timeline: a year filter across all galaxies
 const time = $('time');
 function markYears() { time.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.y === yearFilter)); }
-for (let y = 2015; y <= 2026; y++) {
+const y0 = +items[0].date.slice(0, 4), y1 = Math.max(+items[items.length - 1].date.slice(0, 4), new Date().getFullYear());
+for (let y = y0; y <= y1; y++) {
   const b = document.createElement('button'); b.dataset.y = y; b.textContent = y;
   const n = items.filter((i) => i.date.startsWith(String(y))).length; b.style.setProperty('--n', Math.min(1, n / 30));
   b.onclick = () => { stopTour(); yearFilter = yearFilter === String(y) ? null : String(y); markYears(); applyDim(); renderList(); document.body.classList.add('browsing'); };
@@ -433,6 +448,7 @@ for (let y = 2015; y <= 2026; y++) {
 // guided tour of highlights
 const featured = (() => {
   const by = (id, k, newest = true) => items.filter((i) => i.zone.id === id).sort((a, b) => (newest ? b.block - a.block : a.block - b.block)).slice(0, k);
+  if (CUSTOM) return galaxies.map((g) => g.items[g.items.length - 1]);
   return [...by('books', 2), ...by('speaking', 3), ...by('builds', 2), ...by('web3weekly', 1), ...by('podcasts', 1), ...by('writing', 1), ...by('courses', 1), ...by('travel', 1, false), ...by('blog', 1, false)];
 })();
 let tour = null;
