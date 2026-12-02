@@ -646,7 +646,7 @@
   },
   {
    "id": "speaking",
-   "name": "Speaking",
+   "name": "Talks & Workshops",
    "color": "#2fd38a",
    "style": "plaza",
    "total": 15,
@@ -1623,7 +1623,7 @@
    "name": "Published & Featured",
    "color": "#ffb86b",
    "style": "gallery",
-   "total": 3,
+   "total": 4,
    "items": [
     {
      "title": "HackerNoon: When Everyone Looks Qualified, Who Actually Is?",
@@ -1644,6 +1644,17 @@
      "block": 25,
      "hash": "4d7e65be005c52f3",
      "prev": "714a28cfe8aded0a"
+    },
+    {
+     "title": "Designing for AGENCY: A Playbook for Human-Centered Transformation in the AI Era",
+     "sub": "Book · 2026-04",
+     "area": "Designing for Agency",
+     "date": "2026-04",
+     "url": "https://www.amazon.com/DESIGNING-AGENCY-PLAYBOOK-HUMAN-CENTERED-TRANSFORMATION/dp/B0GYNX7FPS",
+     "star": true,
+     "block": 134,
+     "hash": "fb2a1376e6330e82",
+     "prev": "3e9d9ef6452c2840"
     },
     {
      "title": "The metaverse and gamification: a new era in health and wellness",
@@ -1822,25 +1833,6 @@
      "block": 123,
      "hash": "8a1a90c6750373a7",
      "prev": "efa4d3eb6737080e"
-    }
-   ]
-  },
-  {
-   "id": "books",
-   "name": "Books",
-   "color": "#ffd84d",
-   "style": "gallery",
-   "total": 1,
-   "items": [
-    {
-     "title": "Designing for AGENCY: A Playbook for Human-Centered Transformation in the AI Era",
-     "sub": "Book · 2026-04",
-     "area": "Designing for Agency",
-     "date": "2026-04",
-     "url": "https://www.amazon.com/DESIGNING-AGENCY-PLAYBOOK-HUMAN-CENTERED-TRANSFORMATION/dp/B0GYNX7FPS",
-     "block": 134,
-     "hash": "fb2a1376e6330e82",
-     "prev": "3e9d9ef6452c2840"
     }
    ]
   },

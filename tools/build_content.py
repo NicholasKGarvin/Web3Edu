@@ -24,15 +24,15 @@ UNFINISHED = ("draft", "unfinished", "planned", "outline", "notes")
 ZONES = [
     ("web3weekly", "Web3Weekly", "#4f9dff", "hall", {"newsletter issue", "newsletter draft", "compilation"}),
     ("podcasts", "Podcasts", "#ff4d6d", "gallery", {"podcast"}),
-    ("speaking", "Speaking", "#2fd38a", "plaza", {"speaking"}),
+    ("speaking", "Talks & Workshops", "#2fd38a", "plaza", {"speaking"}),  # Nick (2026-12-02): speaking + workshops in one galaxy
     ("writing", "Writing", "#b57bff", "gallery", {"article"}),
     # Nick (2026-12-02): the blog and the travel blog were both personal writing, so one galaxy
     # with two clusters (ARMS below keeps each source on its own arm)
     ("personal", "Personal Writing", "#7cf0c0", "hall", {"blog post", "travel"}),
-    ("featured", "Published & Featured", "#ffb86b", "gallery", {"publication", "feature"}),
+    # Nick (2026-12-02): his one book, Designing for AGENCY, is the centrepiece of Published & Featured
+    ("featured", "Published & Featured", "#ffb86b", "gallery", {"book", "publication", "feature"}),
     ("web3art", "Web3 Builds & Art", "#ff6fd8", "gallery", {"nft art", "metaverse world"}),
     ("builds", "Builds", "#3ed6e0", "hall", {"build / project"}),
-    ("books", "Books", "#ffd84d", "gallery", {"book"}),  # Nick (2026-12-02): his only book is Designing for AGENCY
     ("courses", "Courses", "#9bff5a", "plaza", {"course"}),
 ]
 
@@ -102,6 +102,8 @@ def main(path, blockfile=None):
                 # cleaned slide subset (no school names or student photos)
                 item["slides"] = [f"assets/korcos-2026/s-{i:02d}.jpg" for i in range(1, 16)]
             item["_type"] = r["type"]
+            if r["type"] == "book":
+                item["star"] = True  # drawn as the brightest star of its galaxy
             items.append(item)
         items.sort(key=lambda i: i["date"], reverse=True)
         groups = {}
