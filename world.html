@@ -109,6 +109,40 @@
       #corner a { display:none; }
       #time { bottom:14px; right:auto; left:50%; transform:translateX(-50%); }
     }
+    /* presenter mode: a full-screen talk opener (?present, or the Present button) */
+    body.presenting #top, body.presenting #panel, body.presenting #corner, body.presenting #time, body.presenting #hint, body.presenting #card, body.presenting #intro, body.presenting #tip { display:none !important; }
+    body.presenting canvas { cursor:none; }
+    body.presenting #labels { pointer-events:none; }
+    body.presenting #labels .sl { display:none !important; }
+    body.presenting #labels .gl { pointer-events:none; }
+    #pres { position:fixed; inset:0; pointer-events:none; display:none; z-index:6; }
+    body.presenting #pres { display:block; }
+    #p-cap { position:absolute; left:max(56px, 5vw); bottom:max(70px, 9vh); max-width:min(760px, 80vw); opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; }
+    #p-cap.on { opacity:1; transform:none; }
+    #p-kick { font:600 clamp(12px, 1.1vw, 16px)/1 Inter,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--z, var(--gold)); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+    #p-kick::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--z, var(--gold)); box-shadow:0 0 14px var(--z, var(--gold)); }
+    #p-title { font:700 clamp(40px, 5.6vw, 88px)/1.02 'Space Grotesk',sans-serif; letter-spacing:-.02em; margin:0 0 14px; text-shadow:0 4px 40px rgba(0,0,0,.6); }
+    #p-text { font:400 clamp(17px, 1.6vw, 24px)/1.45 Inter,sans-serif; color:#d5dbec; margin:0; text-shadow:0 2px 20px rgba(0,0,0,.8); }
+    #p-list { list-style:none; margin:18px 0 0; padding:0; font:500 clamp(14px, 1.2vw, 18px)/1.4 Inter,sans-serif; color:#c3cbe0; }
+    #p-list li { margin:6px 0; padding-left:18px; position:relative; text-shadow:0 2px 16px rgba(0,0,0,.9); }
+    #p-list li::before { content:""; position:absolute; left:0; top:.55em; width:6px; height:6px; border-radius:50%; background:var(--z, var(--gold)); }
+    #p-end { position:absolute; inset:0; display:grid; place-items:center; opacity:0; transition:opacity .8s; padding:24px; }
+    #p-end.on { opacity:1; pointer-events:auto; }
+    #p-end .box { display:flex; gap:clamp(28px, 4vw, 64px); align-items:center; padding:clamp(28px, 3.4vw, 52px); border-radius:28px; max-width:1040px; }
+    #p-end h2 { font:700 clamp(34px, 4.2vw, 64px)/1.04 'Space Grotesk',sans-serif; margin:0 0 14px; letter-spacing:-.02em; }
+    #p-end h2 span { color:var(--gold); }
+    #p-end p { font:400 clamp(16px, 1.4vw, 21px)/1.5 Inter,sans-serif; color:#d5dbec; margin:0 0 10px; }
+    #p-end .links { margin-top:20px; display:grid; gap:8px; font:500 clamp(14px, 1.2vw, 18px)/1.3 Inter,sans-serif; color:#c3cbe0; }
+    #p-end .links b { color:var(--gold); font-weight:600; }
+    #p-qr { flex:none; background:#fff; padding:14px; border-radius:18px; line-height:0; }
+    #p-qr svg { width:clamp(170px, 18vw, 260px); height:auto; display:block; }
+    #p-qr-cap { text-align:center; font:600 13px Inter,sans-serif; color:#141005; margin-top:8px; line-height:1.2; }
+    #p-bar { position:absolute; left:max(56px, 5vw); right:max(56px, 5vw); bottom:max(30px, 4vh); display:flex; gap:6px; }
+    #p-bar i { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.14); transition:background .4s; }
+    #p-bar i.done { background:rgba(255,207,92,.5); } #p-bar i.now { background:var(--gold); }
+    #p-help { position:absolute; right:max(56px, 5vw); top:28px; font:500 12px Inter,sans-serif; color:rgba(220,226,245,.5); transition:opacity 1s; }
+    #p-help.gone { opacity:0; }
+    @media (max-width:720px) { #p-end .box { flex-direction:column-reverse; text-align:center; } #p-cap { left:20px; right:20px; bottom:64px; } #p-bar { left:20px; right:20px; } #p-help { display:none; } }
   </style>
 </head>
 <body>
@@ -139,7 +173,7 @@
     <div class="nav"><button id="c-prev">← Previous block</button><button id="c-next">Next block →</button></div>
   </aside>
   <div id="time" class="glass"></div>
-  <div id="corner"><a id="homelink" href="index.html" class="glass">← Home</a><a id="make" href="build.html" class="glass">✦ Make your own</a><button id="home" class="glass">Overview</button><button id="tour" class="glass">▶ Tour highlights</button><button id="chain" class="glass">Show the chain</button></div>
+  <div id="corner"><a id="homelink" href="index.html" class="glass">← Home</a><a id="make" href="build.html" class="glass">✦ Make your own</a><button id="home" class="glass">Overview</button><button id="tour" class="glass">▶ Tour highlights</button><button id="chain" class="glass">Show the chain</button><button id="present" class="glass" title="Full-screen talk mode">⛶ Present</button></div>
   <div id="hint">Click a galaxy to fly in · drag to orbit · scroll to zoom · ← → walk the chain</div>
   <div id="tip"></div>
   <div id="intro"><div class="box glass">
@@ -152,6 +186,15 @@
     </ul>
     <button id="i-go">Start exploring</button>
   </div></div>
+  <div id="pres" aria-live="polite">
+    <div id="p-help">→ or clicker: next · ← back · F full screen · Esc exit</div>
+    <div id="p-cap"><div id="p-kick"></div><h2 id="p-title"></h2><p id="p-text"></p><ul id="p-list"></ul></div>
+    <div id="p-end"><div class="box glass">
+      <div><h2 id="p-end-t"></h2><p id="p-end-p"></p><div class="links" id="p-end-links"></div></div>
+      <div><div id="p-qr"></div></div>
+    </div></div>
+    <div id="p-bar"></div>
+  </div>
   <div id="loading"><div class="ring"></div><div id="load-msg">Loading the universe…</div></div>
 
   <script type="importmap">
@@ -160,6 +203,7 @@
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     } }
   </script>
+  <script src="world/vendor/qrcode.js"></script>
   <script type="module" src="world/galaxy.js"></script>
 </body>
 </html>

@@ -364,13 +364,15 @@ function applyDim() {
 
 let fly = null;
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-function flyTo(p, t, d = 1500) { fly = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p, t }, s: performance.now(), d }; controls.autoRotate = false; }
+function flyTo(p, t, d = 1500, spin = false) { fly = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p, t }, s: performance.now(), d, intro: spin }; controls.autoRotate = false; }
 function viewFor(target, dist) {
   // look at `target` from outside the universe, a little above
   const out = target.clone().setY(0); if (out.lengthSq() < 1) out.set(0, 0, 1); out.normalize();
   return target.clone().addScaledVector(out, dist * 0.8).add(new THREE.Vector3(0, dist * 0.5, 0)).addScaledVector(new THREE.Vector3(-out.z, 0, out.x), dist * 0.3);
 }
+let presenting = false;
 function frameOffset() {
+  if (presenting) { if (W() > 720) camera.setViewOffset(W(), H(), -W() * 0.13, H() * 0.05, W(), H()); else camera.setViewOffset(W(), H(), 0, H() * 0.12, W(), H()); return; }
   const open = $('card').classList.contains('open');
   if (open && W() > 720) camera.setViewOffset(W(), H(), 20, 0, W(), H());
   else if (W() > 720) camera.setViewOffset(W(), H(), -120, 0, W(), H());
@@ -590,7 +592,7 @@ if (STILL) {
   const cp = params.get('cam'); if (cp) { const [x, y, z, tx, ty, tz] = cp.split(',').map(Number); camera.position.set(x, y, z); controls.target.set(tx, ty, tz); }
   controls.update(); frame(); window.__ready = true;
 } else {
-  if (!params.has('nointro')) {
+  if (!params.has('nointro') && !params.has('present')) {
     camera.position.set(260, 380, -520); controls.target.set(0, 0, 0); controls.autoRotate = false;
     fly = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p: HOME.p.clone(), t: HOME.t.clone() }, s: performance.now() + 300, d: 5600, intro: true };
   }
@@ -605,10 +607,105 @@ if (STILL) {
   // first visit: a short welcome that says what this is and how to get around
   const seenKey = 'pow-intro-' + (CUSTOM ? content.owner : 'nick');
   let seen = false; try { seen = !!localStorage.getItem(seenKey); } catch {}
-  if (!seen && !deep && !params.has('nointro')) {
+  if (!seen && !deep && !params.has('nointro') && !params.has('present')) {
     if (CUSTOM) { $('i-owner').textContent = content.owner === 'My' ? 'my' : content.owner + "'s"; $('i-lede').textContent = (content.tagline ? content.tagline + '. ' : '') + 'Each galaxy is one kind of work, and each star is one piece, chained in time like blocks.'; }
     setTimeout(() => $('intro').classList.add('on'), 2600);
     $('i-go').onclick = () => { $('intro').classList.remove('on'); try { localStorage.setItem(seenKey, '1'); } catch {} };
   }
+}
+
+// ---------- presenter mode: a full-screen talk opener (?present, or the Present button) ----------
+// Arrow keys, Page Up/Down (most clickers), space or a click step through: title, brain, each galaxy, the chain, a closing QR card.
+// ?present&auto=12 advances on its own every 12 seconds and loops, for a booth or a lobby screen.
+{
+  const real = items.filter((i) => i.hash);
+  const years = (list) => { const ys = list.map((i) => i.date.slice(0, 4)).sort(); return ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]} to ${ys[ys.length - 1]}`; };
+  const short = (t) => (t.length > 72 ? t.slice(0, 70).trim() + '…' : t);
+  const first = real.map((i) => i.date).sort()[0].slice(0, 4);
+  const who = CUSTOM ? content.owner : 'Nick Garvin';
+  const shareUrl = (() => {
+    if (!CUSTOM) return 'https://nicholaskgarvin.github.io/Web3Edu/';
+    const u = new URL(location.href); u.searchParams.delete('present'); u.searchParams.delete('auto'); return u.href;
+  })();
+  const wide = HOME.p.clone().multiplyScalar(1.55);
+  const stops = [
+    { kick: 'Proof of Work', title: who, text: `${real.length} pieces of work. ${galaxies.length} galaxies. ${first} to today.`, cam: () => [wide, HOME.t.clone()] },
+    { kick: 'The centre', title: CUSTOM ? 'Where it all connects' : 'One thread through it all', text: 'Every galaxy is wired back to one mind. Each kind of work feeds the others.', cam: () => [new THREE.Vector3(0, 7, 50), new THREE.Vector3(0, 0, 0)] },
+    ...galaxies.map((gx, i) => {
+      const done = gx.items.filter((it) => it.hash);
+      return { kick: `Galaxy ${i + 1} of ${galaxies.length}`, z: gx.zone.color, title: gx.zone.name, text: `${done.length} ${done.length === 1 ? 'piece' : 'pieces'} · ${years(done)}`,
+        list: done.slice().sort((a, b) => b.block - a.block).slice(0, 3).map((it) => short(it.title)), cam: () => [viewFor(gx.center, gx.R * 2.3), gx.center.clone()] };
+    }),
+    { kick: 'The chain', title: 'Every piece is a block', text: `Chained in time order with SHA-256, the way a blockchain is: ${real.length} blocks since ${first}. That is the proof of work.`, chain: true, cam: () => [HOME.p.clone().multiplyScalar(1.2).setY(190), HOME.t.clone()] },
+    { end: true, cam: () => [wide.clone().multiplyScalar(1.1), HOME.t.clone()] },
+  ];
+  let k = 0, auto = null, chainWas = false;
+  const bar = $('p-bar'); bar.innerHTML = stops.map(() => '<i></i>').join('');
+  const qrDone = { v: false };
+  function drawQr() {
+    if (qrDone.v || typeof qrcode === 'undefined') return;
+    try { const q = qrcode(0, 'L'); q.addData(shareUrl); q.make(); $('p-qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'QR code for ' + shareUrl }) + '<div id="p-qr-cap">Scan to explore</div>'; qrDone.v = true; } catch (e) { $('p-qr').hidden = true; }
+  }
+  function endCard() {
+    if (CUSTOM) {
+      $('p-end-t').innerHTML = 'Explore <span></span> universe'; $('p-end-t').querySelector('span').textContent = who === 'My' ? 'my' : who + "'s";
+      $('p-end-p').textContent = 'Scan the code to fly through every piece yourself, then make your own.';
+      $('p-end-links').innerHTML = '';
+    } else {
+      $('p-end-t').innerHTML = 'Explore it <span>yourself</span>';
+      $('p-end-p').textContent = 'Scan the code to fly through every piece of work, or make a universe of your own.';
+      $('p-end-links').innerHTML = '<div><b>Book</b> · Designing for AGENCY, on Amazon</div><div><b>Newsletter</b> · consciousconcepts.substack.com</div><div><b>X</b> · @NicholasKGarvin</div><div><b>Web</b> · nicholaskgarvin.github.io/Web3Edu</div>';
+    }
+  }
+  function show(i) {
+    k = (i + stops.length) % stops.length; const st = stops[k];
+    bar.querySelectorAll('i').forEach((el, j) => { el.className = j < k ? 'done' : j === k ? 'now' : ''; });
+    const cap = $('p-cap'); cap.classList.remove('on');
+    $('p-end').classList.toggle('on', !!st.end);
+    chain.visible = !!st.chain;
+    const [p, t] = st.cam(); flyTo(p, t, k === 0 ? 2600 : 2200, true);
+    if (st.end) { drawQr(); return; }
+    setTimeout(() => {
+      if (stops[k] !== st) return;
+      cap.style.setProperty('--z', st.z || 'var(--gold)');
+      $('p-kick').textContent = st.kick; $('p-title').textContent = st.title; $('p-text').textContent = st.text;
+      const ul = $('p-list'); ul.innerHTML = ''; (st.list || []).forEach((x) => { const li = document.createElement('li'); li.textContent = x; ul.append(li); });
+      cap.classList.add('on');
+    }, 650);
+  }
+  function enter(full) {
+    if (presenting) return;
+    stopTour(); select(null); focusGx = null; renderList();
+    try { $('intro').classList.remove('on'); } catch {}
+    presenting = true; chainWas = chain.visible; document.body.classList.add('presenting'); controls.enabled = false; endCard();
+    if (full && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    frameOffset(); show(0);
+    setTimeout(() => $('p-help').classList.add('gone'), 6000);
+    const a = +params.get('auto'); if (a > 0) auto = setInterval(() => show(k + 1), a * 1000);
+  }
+  function exit() {
+    if (!presenting) return;
+    presenting = false; document.body.classList.remove('presenting'); controls.enabled = true; chain.visible = chainWas;
+    $('p-cap').classList.remove('on'); $('p-end').classList.remove('on'); clearInterval(auto); auto = null;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    frameOffset(); goHome();
+  }
+  const NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter', 'n'], BACK = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace', 'p'];
+  addEventListener('keydown', (e) => {
+    if (!presenting) return;
+    e.stopImmediatePropagation();
+    if (NEXT.includes(e.key)) { e.preventDefault(); show(k + 1); }
+    else if (BACK.includes(e.key)) { e.preventDefault(); show(k - 1); }
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(stops.length - 1);
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (e.key === 'Escape') exit();
+  }, true);
+  const inEnd = (e) => e.target.closest && e.target.closest('#p-end .box');
+  addEventListener('pointerdown', (e) => { if (presenting && !inEnd(e)) e.stopPropagation(); }, true);
+  addEventListener('pointerup', (e) => { if (!presenting || inEnd(e)) return; e.stopPropagation(); show(e.clientX < innerWidth * 0.25 ? k - 1 : k + 1); }, true);
+  addEventListener('wheel', (e) => { if (presenting) e.stopPropagation(); }, true);
+  $('present').onclick = () => enter(true);
+  if (params.has('present')) enter(false);
+  window.__present = { enter, exit, show, stops: () => stops.length, at: () => k };
 }
 window.__galaxy = { items, galaxies, camera, controls, select, focusGalaxy };
