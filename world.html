@@ -44,14 +44,52 @@
     .gl:hover { background:color-mix(in srgb, var(--z) 25%, rgba(8,10,22,.8)); }
     .sl { position:absolute; left:0; top:0; font-size:11px; color:rgba(235,240,255,.82); text-shadow:0 0 6px #000, 0 0 2px #000; white-space:nowrap; transition:opacity .2s; pointer-events:none; }
     .sl.on { color:var(--gold); font-weight:600; }
-    #card { position:fixed; right:24px; top:22px; width:min(380px, calc(100vw - 48px)); max-height:calc(100vh - 130px); overflow:auto; border-radius:18px; padding:20px 22px; box-sizing:border-box; transform:translateX(30px); opacity:0; pointer-events:none; transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+    #card { position:fixed; right:24px; top:22px; width:min(380px, calc(100vw - 48px)); perspective:1400px; transform:translateX(30px); opacity:0; pointer-events:none; transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
     #card.open { transform:none; opacity:1; pointer-events:auto; }
-    #c-tag { display:inline-flex; align-items:center; gap:7px; font-size:11px; letter-spacing:1.3px; text-transform:uppercase; color:var(--z); font-weight:600; }
-    #c-tag::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--z); box-shadow:0 0 10px var(--z); }
+    /* the card is two faces of one object: it turns over to show the back */
+    #flip { display:grid; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.3,.9,.25,1); }
+    #card.flipped #flip { transform:rotateY(180deg); }
+    .face { grid-area:1/1; align-self:start; position:relative; border-radius:18px; padding:20px 22px; box-sizing:border-box; max-height:calc(100vh - 130px); overflow:auto; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:rgba(12,14,28,.9); }
+    .face.back { transform:rotateY(180deg); background:linear-gradient(160deg, rgba(22,20,40,.94), rgba(10,12,24,.94)); }
+    #card:not(.flipped) .back, #card.flipped .front { pointer-events:none; }
+    @media (prefers-reduced-motion:reduce) { #flip { transition:none; } }
+    .tag { display:inline-flex; align-items:center; gap:7px; font-size:11px; letter-spacing:1.3px; text-transform:uppercase; color:var(--z); font-weight:600; }
+    .tag::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--z); box-shadow:0 0 10px var(--z); }
+    .flipbtn { display:flex; width:100%; justify-content:center; align-items:center; gap:8px; margin-top:14px; background:none; border:1px dashed rgba(255,207,92,.45); color:var(--gold); border-radius:10px; padding:9px 12px; font:600 13px Inter,sans-serif; cursor:pointer; }
+    .flipbtn:hover { background:rgba(255,207,92,.08); }
+    .flipbtn span { font-size:16px; line-height:1; }
+    #b-title { font:700 17px/1.25 'Space Grotesk',sans-serif; margin:8px 34px 10px 0; }
+    #b-about { font-size:13.5px; line-height:1.55; color:#c9cfe2; margin:0 0 14px; }
+    #b-facts { display:grid; grid-template-columns:auto 1fr; gap:7px 14px; margin:0 0 14px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:12.5px; }
+    #b-facts dt { color:var(--mute); }
+    #b-facts dd { margin:0; color:#e4e8f5; min-width:0; overflow-wrap:anywhere; }
+    #b-facts a { color:var(--gold); text-decoration:none; }
+    #b-near h4, #b-proof h4 { font:600 10.5px Inter,sans-serif; letter-spacing:1.4px; text-transform:uppercase; color:var(--mute); margin:0 0 7px; }
+    #b-near ul { list-style:none; margin:0 0 14px; padding:0; }
+    #b-near li button { display:flex; width:100%; gap:8px; align-items:baseline; text-align:left; background:rgba(255,255,255,.04); border:1px solid transparent; border-radius:8px; padding:6px 9px; margin-bottom:4px; cursor:pointer; font-size:12.5px; color:var(--ink); }
+    #b-near li button:hover { border-color:var(--line); background:rgba(255,255,255,.08); }
+    #b-near li i { width:7px; height:7px; border-radius:50%; background:var(--z); flex:none; transform:translateY(-1px); }
+    #b-near li span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #b-near li em { font-style:normal; color:var(--mute); font-size:11px; }
+    #b-proof { font:11px/1.7 ui-monospace,monospace; color:#7d87a6; }
+    #b-proof code { color:#aab3cf; overflow-wrap:anywhere; }
+    #b-proof b { color:var(--gold); font-weight:600; }
+    #b-verify { margin-top:8px; background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:8px; padding:5px 10px; cursor:pointer; font:600 11.5px Inter,sans-serif; color:var(--ink); }
+    #b-verify.ok { color:#7cf0a8; border-color:rgba(124,240,168,.4); }
+    #b-verify.bad { color:#ff8c8c; }
     #c-title { font:700 22px/1.2 'Space Grotesk',sans-serif; margin:10px 0 6px; }
     #c-sub { color:var(--mute); font-size:13px; }
     #c-body { font-size:14px; line-height:1.55; color:#c9cfe2; margin:12px 0 0; }
     #c-slides { margin-top:14px; }
+    #c-media { margin-top:14px; border-radius:10px; overflow:hidden; background:#000; }
+    #c-media img, #c-media iframe, #c-media video { width:100%; aspect-ratio:16/9; display:block; border:0; object-fit:cover; }
+    #c-media img.photo { object-fit:contain; max-height:260px; aspect-ratio:auto; background:#05060c; }
+    #c-media audio { width:100%; display:block; background:#0c0e1c; }
+    #c-media .play { position:relative; display:block; width:100%; padding:0; border:0; background:#000; cursor:pointer; }
+    #c-media .play::after { content:"▶"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:64px; height:44px; border-radius:12px; background:rgba(255,0,51,.92); color:#fff; font-size:20px; line-height:44px; text-align:center; box-shadow:0 4px 18px rgba(0,0,0,.5); }
+    #c-media .play:hover::after { background:#ff0033; }
+    #c-media .play span { position:absolute; left:10px; bottom:8px; font-size:12px; color:#fff; background:rgba(0,0,0,.6); padding:3px 8px; border-radius:6px; }
+    #c-media iframe.sound { aspect-ratio:auto; height:152px; }
     #c-img { width:100%; aspect-ratio:16/9; object-fit:contain; background:#000; border-radius:10px; display:block; }
     .sn { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:8px; font-size:12px; color:var(--mute); }
     .sn button, .nav button { background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:8px; padding:5px 12px; cursor:pointer; }
@@ -64,7 +102,7 @@
     .nav { display:flex; gap:8px; margin-top:14px; }
     .nav button { flex:1; font-size:12px; }
     .nav button:disabled { opacity:.35; cursor:default; }
-    #c-close { position:absolute; right:12px; top:12px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.08); border:0; cursor:pointer; font-size:16px; }
+    .x { position:absolute; right:12px; top:12px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.08); border:0; cursor:pointer; font-size:16px; }
     #time { position:fixed; right:24px; bottom:22px; display:flex; gap:2px; padding:5px; border-radius:14px; max-width:calc(100vw - 32px); overflow-x:auto; scrollbar-width:none; }
     #time button { background:none; border:0; padding:8px 10px 10px; border-radius:9px; cursor:pointer; font:500 12px 'Space Grotesk',sans-serif; color:var(--mute); position:relative; }
     #time button::after { content:""; position:absolute; left:50%; bottom:4px; width:calc(4px + 18px * var(--n)); height:2px; transform:translateX(-50%); background:var(--gold); opacity:.5; border-radius:2px; }
@@ -102,7 +140,8 @@
       #qwrap { padding-right:0; }
       #q { padding-right:80px; }
       .sl { display:none; }
-      #card { left:16px; right:16px; top:auto; bottom:76px; width:auto; max-height:55vh; transform:translateY(30px); }
+      #card { left:16px; right:16px; top:auto; bottom:76px; width:auto; transform:translateY(30px); }
+      .face { max-height:55vh; }
       #hint, #qwrap kbd { display:none; }
       #corner { left:16px; bottom:78px; }
       #corner button:not(#tour) { display:none; }
@@ -158,19 +197,34 @@
     </div>
     <div id="panel" class="glass"><header><button id="back" hidden>← All galaxies</button><span id="list-head">Galaxies</span></header><div id="list"></div></div>
   </div>
-  <aside id="card" class="glass" aria-live="polite">
-    <button id="c-close" aria-label="Close">×</button>
-    <div id="c-tag"></div>
+  <aside id="card" aria-live="polite">
+   <div id="flip">
+    <section class="face front glass">
+    <button id="c-close" class="x" aria-label="Close">×</button>
+    <div id="c-tag" class="tag"></div>
     <h2 id="c-title"></h2>
     <div id="c-sub"></div>
     <div id="c-slides" hidden>
       <img id="c-img" alt="Workshop slide">
       <div class="sn"><button id="s-prev" aria-label="Previous slide">←</button><span id="c-count"></span><button id="s-next" aria-label="Next slide">→</button></div>
     </div>
-    <p id="c-body"></p>
+    <div id="c-media" hidden></div>
     <a id="c-link" target="_blank" rel="noopener"></a>
     <div id="c-block"></div>
+    <button id="c-flip" class="flipbtn">More about this piece <span>↻</span></button>
     <div class="nav"><button id="c-prev">← Previous block</button><button id="c-next">Next block →</button></div>
+    </section>
+    <section class="face back glass" aria-label="More about this piece">
+    <button id="c-close2" class="x" aria-label="Close">×</button>
+    <div id="b-tag" class="tag"></div>
+    <h3 id="b-title"></h3>
+    <p id="b-about"></p>
+    <dl id="b-facts"></dl>
+    <div id="b-near"></div>
+    <div id="b-proof"></div>
+    <button id="c-unflip" class="flipbtn">Back to the front <span>↺</span></button>
+    </section>
+   </div>
   </aside>
   <div id="time" class="glass"></div>
   <div id="corner"><a id="homelink" href="index.html" class="glass">← Home</a><a id="make" href="build.html" class="glass">✦ Make your own</a><button id="home" class="glass">Overview</button><button id="tour" class="glass">▶ Tour highlights</button><button id="chain" class="glass">Show the chain</button><button id="present" class="glass" title="Full-screen talk mode">⛶ Present</button></div>
