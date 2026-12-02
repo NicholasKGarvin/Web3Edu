@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Build world/content.json from the virtual-brain catalog CSV.
+
+Usage: python3 tools/build_content.py path/to/catalog.csv [path/to/private-blocklist.txt]
+
+The CSV has columns: type,area,title,date,link,status,notes.
+Because this repository and its GitHub Pages site are public, only links to
+public sites are kept (Google Drive and Gmail links are dropped) and the
+notes column is never copied.
+"""
+import csv, hashlib, json, re, sys
+from urllib.parse import urlparse
+
+PRIVATE_HOSTS = {"drive.google.com", "docs.google.com", "mail.google.com"}
+
+# Job roles and coaching/workshop entries are never shown. Any row whose title or area
+# contains a word from the private blocklist (one per line, kept outside this public
+# repo and passed as the second argument) is skipped too.
+EXCLUDED_TYPES = {"role", "coaching / workshop", "newsletter draft", "draft manuscript", "promo material"}
+# Nick (2026-12-02): leave out newsletter drafts and anything unfinished
+UNFINISHED = ("draft", "unfinished", "planned", "outline", "notes")
+
+# zone id -> (name, colour, style, which catalog types go in it, blurb)
+ZONES = [
+    ("web3weekly", "Web3Weekly", "#4f9dff", "hall", {"newsletter issue", "newsletter draft", "compilation"}),
+    ("podcasts", "Podcasts", "#ff4d6d", "gallery", {"podcast"}),
+    ("speaking", "Speaking", "#2fd38a", "plaza", {"speaking"}),
+    ("writing", "Writing", "#b57bff", "gallery", {"article"}),
+    # Nick (2026-12-02): the blog and the travel blog were both personal writing, so one galaxy
+    # with two clusters (ARMS below keeps each source on its own arm)
+    ("personal", "Personal Writing", "#7cf0c0", "hall", {"blog post", "travel"}),
+    ("featured", "Published & Featured", "#ffb86b", "gallery", {"publication", "feature"}),
+    ("web3art", "Web3 Builds & Art", "#ff6fd8", "gallery", {"nft art", "metaverse world"}),
+    ("builds", "Builds", "#3ed6e0", "hall", {"build / project"}),
+    ("books", "Books", "#ffd84d", "gallery", {"book"}),  # Nick (2026-12-02): his only book is Designing for AGENCY
+    ("courses", "Courses", "#9bff5a", "plaza", {"course"}),
+]
+
+# Zones that keep each catalog type as its own cluster: type -> arm number
+ARMS = {"personal": {"blog post": 0, "travel": 1}}
+
+# Pins on the travel globe: places named as "Place: City, Country" in a row's notes.
+PLACES = {
+    "mui ne": (10.93, 108.29), "istanbul": (41.01, 28.98), "bagan": (21.17, 94.86),
+    "yangon": (16.84, 96.17), "udon thani": (17.41, 102.79), "dubai": (25.20, 55.27),
+    "vientiane": (17.97, 102.63), "bangkok": (13.76, 100.50), "seoul": (37.57, 126.98),
+}
+
+# Totals Nick gave (2026-12-02) where the catalog does not hold every piece yet.
+# Web3Weekly: 88 issues; the ones not in the catalog are on his LinkedIn.
+KNOWN_TOTALS = {"web3weekly": 88}
+
+# Very large zones show their newest items plus one panel linking to the full archive.
+MAX_ITEMS = 40
+
+LABEL = {"travel": "Travel post", "publication": "Publication", "blog post": "Blog post",
+    "newsletter issue": "Newsletter", "newsletter draft": "Newsletter draft",
+    "coaching / workshop": "Workshop", "role": "Role", "build / project": "Build",
+    "article": "Article", "blog": "Blog", "podcast": "Podcast", "speaking": "Talk",
+    "book": "Book", "course": "Course",
+}
+
+
+def status_label(s):
+    s = (s or "").lower()
+    if any(w in s for w in ("draft", "outline", "notes", "unfinished")):
+        return "Draft"
+    if "planned" in s:
+        return "Planned"
+    return ""
+
+
+def main(path, blockfile=None):
+    blocked = [w.strip().lower() for w in open(blockfile, encoding="utf-8")] if blockfile else []
+    blocked = [w for w in blocked if w]
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    total = len(rows)
+    rows = [r for r in rows if r["type"] not in EXCLUDED_TYPES
+            and not any(w in (r.get("status") or "").lower() for w in UNFINISHED)
+            and "private" not in (r.get("visibility") or "").lower()
+            and not any(w in (r["title"] + " " + r["area"]).lower() for w in blocked)]
+    print(f"left out {total - len(rows)} rows (work history / blocklist)")
+    zones = []
+    used = 0
+    for zid, name, color, style, types in ZONES:
+        items = []
+        for r in rows:
+            if r["type"] not in types:
+                continue
+            link = r["link"].strip()
+            if urlparse(link).netloc in PRIVATE_HOSTS:
+                link = ""
+            sub = " · ".join(x for x in (LABEL.get(r["type"], r["type"].title()), r["date"].strip(), status_label(r["status"])) if x)
+            item = {"title": r["title"].strip(), "sub": sub, "area": r["area"].strip(), "date": r["date"].strip(), "url": link}
+            place = re.search(r"Place:\s*([^;]+)", r.get("notes") or "")
+            if place:
+                item["sub"] += " · " + place.group(1).strip()
+                key = place.group(1).split(",")[0].strip().lower()
+                if key in PLACES:
+                    item["lat"], item["lon"] = PLACES[key]
+            if r["type"] == "speaking" and r["title"].strip().startswith("KORCOS 2026"):
+                # cleaned slide subset (no school names or student photos)
+                item["slides"] = [f"assets/korcos-2026/s-{i:02d}.jpg" for i in range(1, 16)]
+            item["_type"] = r["type"]
+            items.append(item)
+        items.sort(key=lambda i: i["date"], reverse=True)
+        groups = {}
+        for i in items:
+            groups.setdefault(i.pop("_type"), []).append(i)
+        items = []
+        for typ, group in groups.items():
+            arm = ARMS.get(zid, {}).get(typ)
+            if len(group) > MAX_ITEMS:
+                more = len(group) - (MAX_ITEMS - 1)
+                home = next((i["url"] for i in group if i["url"]), "")
+                home = "/".join(home.split("/")[:3]) if home else ""
+                group = group[:MAX_ITEMS - 1] + [{"title": f"+{more} more posts", "sub": "Full archive", "area": group[0]["area"], "date": "", "url": home}]
+            if arm is not None:
+                for i in group:
+                    i["arm"] = arm
+            items += group
+        total = max(len([i for i in items if not i["title"].startswith("+")]) + sum(int(re.match(r"\+(\d+)", i["title"]).group(1)) for i in items if i["title"].startswith("+")), KNOWN_TOTALS.get(zid, 0))
+        missing = total - len(items) + sum(1 for i in items if i["title"].startswith("+")) - sum(int(re.match(r"\+(\d+)", i["title"]).group(1)) for i in items if i["title"].startswith("+"))
+        if missing > 0 and zid in KNOWN_TOTALS:
+            items.append({"title": f"+{missing} more issues on LinkedIn", "sub": "Not mapped yet", "area": items[0]["area"], "date": "", "url": ""})
+        used += len(items)
+        if items:
+            zones.append({"id": zid, "name": name, "color": color, "style": style, "total": total, "items": items})
+    taken = set().union(*(z[4] for z in ZONES))
+    skipped = sum(1 for r in rows if r["type"] not in taken)
+    if skipped:
+        print(f"warning: {skipped} rows had a type no zone takes", file=sys.stderr)
+    # Proof of Work: chain every dated item in date order. Each block's hash covers the previous
+    # block's hash plus its own date, title and link, like a real blockchain.
+    chain = sorted((i for z in zones for i in z["items"] if i.get("date") and not i["title"].startswith("+")),
+                   key=lambda i: (i["date"], i["title"]))
+    prev = "0" * 64
+    for n, it in enumerate(chain):
+        h = hashlib.sha256(f"{prev}|{it['date']}|{it['title']}|{it['url']}".encode()).hexdigest()
+        it["block"], it["hash"], it["prev"] = n, h[:16], prev[:16]
+        prev = h
+    print(f"chain: {len(chain)} blocks from {chain[0]['date']} to {chain[-1]['date']}")
+
+    # Two portals behind the spawn point, for the origin story.
+    portals = [
+        {"title": "Embracing Web3", "sub": "My first metaverse world · 21st Century Learning workshop",
+         "body": "Built on oncyber.io for a 21st Century Learning workshop in Bangkok: where this virtual world began.",
+         "url": "https://oncyber.io/21clbkk", "color": "#8f7bff",
+         "slides": [f"assets/embracing-web3/s-{i:02d}.jpg" for i in range(1, 21)]},
+        {"title": "The After Party", "sub": "Embracing Web3, part 2",
+         "body": "The world workshop participants unlocked after completing the tasks in Embracing Web3.",
+         "url": "https://oncyber.io/nicksmetaverse", "color": "#ff5fcf"},
+    ]
+    out = {"portals": portals, "_readme": "Generated by tools/build_content.py from the virtual-brain catalog. Edit the catalog and re-run rather than editing by hand. style is hall, gallery or plaza.", "zones": zones}
+    json.dump(out, open("world/content.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{used} items in {len(zones)} zones")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof of Work Universe · Nick Garvin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#eef1fa; --mute:#8d96b3; --glass:rgba(12,14,28,.62); --line:rgba(255,255,255,.12); --gold:#ffcf5c; }
+    html, body { margin:0; height:100%; background:#02030a; color:var(--ink); font-family:Inter,system-ui,sans-serif; overflow:hidden; }
+    canvas { display:block; cursor:grab; touch-action:none; }
+    button { font:inherit; color:inherit; }
+    [hidden] { display:none !important; }
+    .glass { background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3); }
+    #labels { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    #top { position:fixed; left:24px; top:22px; width:min(340px, calc(100vw - 48px)); }
+    #top h1 { font:700 26px/1.1 'Space Grotesk',sans-serif; margin:0; letter-spacing:-.4px; }
+    #top h1 span { color:var(--gold); }
+    #top h1 b { font-weight:700; }
+    #count { color:var(--mute); font-size:13px; margin:5px 0 14px; }
+    #qwrap { position:relative; }
+    #q { width:100%; box-sizing:border-box; padding:11px 14px 11px 38px; border-radius:12px; color:var(--ink); font:14px Inter,sans-serif; outline:none; }
+    #q:focus { border-color:rgba(255,207,92,.6); }
+    #qwrap svg { position:absolute; left:13px; top:12px; opacity:.6; }
+    #qwrap kbd { position:absolute; right:10px; top:9px; font:11px ui-monospace,monospace; color:var(--mute); border:1px solid var(--line); border-radius:5px; padding:2px 6px; }
+    #panel { margin-top:10px; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; max-height:calc(100vh - 250px); }
+    #panel header { display:flex; align-items:center; gap:8px; padding:10px 14px 6px; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--mute); }
+    #panel header button { background:none; border:0; color:var(--gold); cursor:pointer; font-size:12px; padding:0; letter-spacing:0; text-transform:none; }
+    #list { overflow-y:auto; padding:0 6px 8px; scrollbar-width:thin; }
+    #list button { display:flex; gap:10px; align-items:center; width:100%; text-align:left; background:none; border:0; padding:8px 8px; border-radius:9px; cursor:pointer; font-size:13px; }
+    #list button:hover, #list button.on { background:rgba(255,255,255,.08); }
+    #list i { width:8px; height:8px; border-radius:50%; background:var(--z); box-shadow:0 0 8px var(--z); flex:none; }
+    #list .gx { font-size:14px; padding:10px 8px; }
+    #list .gx i { width:11px; height:11px; }
+    #list .t { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #list .d { color:var(--mute); font-size:11px; }
+    #list .go { color:var(--mute); font-size:16px; }
+    #list .none { padding:10px; color:var(--mute); font-size:13px; }
+    #browse { display:none; }
+    .gl { position:absolute; left:0; top:0; display:flex; gap:6px; align-items:baseline; background:rgba(8,10,22,.55); border:1px solid color-mix(in srgb, var(--z) 55%, transparent); color:var(--ink); border-radius:999px; padding:5px 12px; cursor:pointer; transition:opacity .3s; white-space:nowrap; backdrop-filter:blur(6px); }
+    .gl b { font:600 13px 'Space Grotesk',sans-serif; }
+    .gl span { font-size:11px; color:var(--mute); }
+    .gl:hover { background:color-mix(in srgb, var(--z) 25%, rgba(8,10,22,.8)); }
+    .sl { position:absolute; left:0; top:0; font-size:11px; color:rgba(235,240,255,.82); text-shadow:0 0 6px #000, 0 0 2px #000; white-space:nowrap; transition:opacity .2s; pointer-events:none; }
+    .sl.on { color:var(--gold); font-weight:600; }
+    #card { position:fixed; right:24px; top:22px; width:min(380px, calc(100vw - 48px)); max-height:calc(100vh - 130px); overflow:auto; border-radius:18px; padding:20px 22px; box-sizing:border-box; transform:translateX(30px); opacity:0; pointer-events:none; transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+    #card.open { transform:none; opacity:1; pointer-events:auto; }
+    #c-tag { display:inline-flex; align-items:center; gap:7px; font-size:11px; letter-spacing:1.3px; text-transform:uppercase; color:var(--z); font-weight:600; }
+    #c-tag::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--z); box-shadow:0 0 10px var(--z); }
+    #c-title { font:700 22px/1.2 'Space Grotesk',sans-serif; margin:10px 0 6px; }
+    #c-sub { color:var(--mute); font-size:13px; }
+    #c-body { font-size:14px; line-height:1.55; color:#c9cfe2; margin:12px 0 0; }
+    #c-slides { margin-top:14px; }
+    #c-img { width:100%; aspect-ratio:16/9; object-fit:contain; background:#000; border-radius:10px; display:block; }
+    .sn { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:8px; font-size:12px; color:var(--mute); }
+    .sn button, .nav button { background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:8px; padding:5px 12px; cursor:pointer; }
+    .sn button:hover, .nav button:hover:not(:disabled) { background:rgba(255,255,255,.16); }
+    #c-link { display:inline-block; margin-top:16px; background:var(--gold); color:#141005; font-weight:600; font-size:14px; padding:10px 16px; border-radius:10px; text-decoration:none; }
+    #c-link:hover { filter:brightness(1.1); }
+    #c-block { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); font:11px/1.8 ui-monospace,monospace; color:#7d87a6; }
+    #c-block b { color:var(--gold); font-weight:600; }
+    #c-block code { color:#aab3cf; }
+    .nav { display:flex; gap:8px; margin-top:14px; }
+    .nav button { flex:1; font-size:12px; }
+    .nav button:disabled { opacity:.35; cursor:default; }
+    #c-close { position:absolute; right:12px; top:12px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.08); border:0; cursor:pointer; font-size:16px; }
+    #time { position:fixed; right:24px; bottom:22px; display:flex; gap:2px; padding:5px; border-radius:14px; max-width:calc(100vw - 32px); overflow-x:auto; scrollbar-width:none; }
+    #time button { background:none; border:0; padding:8px 10px 10px; border-radius:9px; cursor:pointer; font:500 12px 'Space Grotesk',sans-serif; color:var(--mute); position:relative; }
+    #time button::after { content:""; position:absolute; left:50%; bottom:4px; width:calc(4px + 18px * var(--n)); height:2px; transform:translateX(-50%); background:var(--gold); opacity:.5; border-radius:2px; }
+    #time button:hover { color:var(--ink); background:rgba(255,255,255,.06); }
+    #time button.on { color:#141005; background:var(--gold); }
+    #time button.on::after { background:#141005; }
+    #corner { position:fixed; left:24px; bottom:24px; display:flex; gap:8px; }
+    #corner button.on { background:var(--gold); color:#141005; }
+    #corner a, #corner button { font-size:12px; padding:8px 12px; border-radius:10px; text-decoration:none; color:var(--ink); cursor:pointer; }
+    #hint { position:fixed; right:28px; bottom:78px; font-size:11px; color:var(--mute); letter-spacing:.3px; }
+    #tip { position:fixed; left:0; top:0; pointer-events:none; transform:translate(14px, -50%); font-size:12px; padding:5px 10px; border-radius:8px; background:rgba(8,10,20,.85); border:1px solid color-mix(in srgb, var(--z) 50%, transparent); opacity:0; transition:opacity .15s; white-space:nowrap; max-width:360px; overflow:hidden; text-overflow:ellipsis; }
+    #tip.on { opacity:1; }
+    #loading { position:fixed; inset:0; display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; background:#02030a; transition:opacity .9s; z-index:10; }
+    #loading.done { opacity:0; pointer-events:none; }
+    #loading .ring { width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,207,92,.15); border-top-color:var(--gold); animation:spin 1s linear infinite; }
+    #load-msg { font-size:13px; color:var(--mute); letter-spacing:.5px; }
+    #intro { position:fixed; inset:0; display:grid; place-items:center; background:rgba(2,3,10,.55); z-index:8; padding:16px; opacity:0; pointer-events:none; transition:opacity .5s; }
+    #intro.on { opacity:1; pointer-events:auto; }
+    #intro .box { max-width:460px; border-radius:20px; padding:26px 26px 22px; }
+    #intro h2 { font:700 24px/1.2 'Space Grotesk',sans-serif; margin:0 0 8px; }
+    #intro h2 span { color:var(--gold); }
+    #intro p { color:#c9cfe2; margin:0 0 14px; font-size:14px; line-height:1.55; }
+    #intro ul { margin:0 0 18px; padding:0; list-style:none; font-size:14px; color:#dfe4f3; }
+    #intro li { display:flex; gap:10px; margin:9px 0; }
+    #intro li b { color:var(--gold); width:18px; flex:none; text-align:center; }
+    #intro button { font:600 15px Inter,sans-serif; background:var(--gold); color:#141005; border:0; border-radius:10px; padding:11px 18px; cursor:pointer; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:1240px) { #hint { display:none; } }
+    @media (max-width:720px) {
+      #top { left:16px; top:14px; width:calc(100vw - 32px); }
+      #top h1 { font-size:21px; }
+      #panel { display:none; max-height:42vh; }
+      body.browsing #panel { display:flex; }
+      #browse { display:block; position:absolute; right:6px; top:6px; background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:12px; cursor:pointer; }
+      #qwrap { padding-right:0; }
+      #q { padding-right:80px; }
+      .sl { display:none; }
+      #card { left:16px; right:16px; top:auto; bottom:76px; width:auto; max-height:55vh; transform:translateY(30px); }
+      #hint, #qwrap kbd { display:none; }
+      #corner { left:16px; bottom:78px; }
+      #corner button:not(#tour) { display:none; }
+      #corner a { display:none; }
+      #time { bottom:14px; right:auto; left:50%; transform:translateX(-50%); }
+    }
+    /* presenter mode: a full-screen talk opener (?present, or the Present button) */
+    body.presenting #top, body.presenting #panel, body.presenting #corner, body.presenting #time, body.presenting #hint, body.presenting #card, body.presenting #intro, body.presenting #tip { display:none !important; }
+    body.presenting canvas { cursor:none; }
+    body.presenting #labels { pointer-events:none; }
+    body.presenting #labels .sl { display:none !important; }
+    body.presenting #labels .gl { pointer-events:none; }
+    #pres { position:fixed; inset:0; pointer-events:none; display:none; z-index:6; }
+    body.presenting #pres { display:block; }
+    #p-cap { position:absolute; left:max(56px, 5vw); bottom:max(70px, 9vh); max-width:min(760px, 80vw); opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; }
+    #p-cap.on { opacity:1; transform:none; }
+    #p-kick { font:600 clamp(12px, 1.1vw, 16px)/1 Inter,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--z, var(--gold)); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+    #p-kick::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--z, var(--gold)); box-shadow:0 0 14px var(--z, var(--gold)); }
+    #p-title { font:700 clamp(40px, 5.6vw, 88px)/1.02 'Space Grotesk',sans-serif; letter-spacing:-.02em; margin:0 0 14px; text-shadow:0 4px 40px rgba(0,0,0,.6); }
+    #p-text { font:400 clamp(17px, 1.6vw, 24px)/1.45 Inter,sans-serif; color:#d5dbec; margin:0; text-shadow:0 2px 20px rgba(0,0,0,.8); }
+    #p-list { list-style:none; margin:18px 0 0; padding:0; font:500 clamp(14px, 1.2vw, 18px)/1.4 Inter,sans-serif; color:#c3cbe0; }
+    #p-list li { margin:6px 0; padding-left:18px; position:relative; text-shadow:0 2px 16px rgba(0,0,0,.9); }
+    #p-list li::before { content:""; position:absolute; left:0; top:.55em; width:6px; height:6px; border-radius:50%; background:var(--z, var(--gold)); }
+    #p-end { position:absolute; inset:0; display:grid; place-items:center; opacity:0; transition:opacity .8s; padding:24px; }
+    #p-end.on { opacity:1; pointer-events:auto; }
+    #p-end .box { display:flex; gap:clamp(28px, 4vw, 64px); align-items:center; padding:clamp(28px, 3.4vw, 52px); border-radius:28px; max-width:1040px; }
+    #p-end h2 { font:700 clamp(34px, 4.2vw, 64px)/1.04 'Space Grotesk',sans-serif; margin:0 0 14px; letter-spacing:-.02em; }
+    #p-end h2 span { color:var(--gold); }
+    #p-end p { font:400 clamp(16px, 1.4vw, 21px)/1.5 Inter,sans-serif; color:#d5dbec; margin:0 0 10px; }
+    #p-end .links { margin-top:20px; display:grid; gap:8px; font:500 clamp(14px, 1.2vw, 18px)/1.3 Inter,sans-serif; color:#c3cbe0; }
+    #p-end .links b { color:var(--gold); font-weight:600; }
+    #p-qr { flex:none; background:#fff; padding:14px; border-radius:18px; line-height:0; }
+    #p-qr svg { width:clamp(170px, 18vw, 260px); height:auto; display:block; }
+    #p-qr-cap { text-align:center; font:600 13px Inter,sans-serif; color:#141005; margin-top:8px; line-height:1.2; }
+    #p-bar { position:absolute; left:max(56px, 5vw); right:max(56px, 5vw); bottom:max(30px, 4vh); display:flex; gap:6px; }
+    #p-bar i { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.14); transition:background .4s; }
+    #p-bar i.done { background:rgba(255,207,92,.5); } #p-bar i.now { background:var(--gold); }
+    #p-help { position:absolute; right:max(56px, 5vw); top:28px; font:500 12px Inter,sans-serif; color:rgba(220,226,245,.5); transition:opacity 1s; }
+    #p-help.gone { opacity:0; }
+    @media (max-width:720px) { #p-end .box { flex-direction:column-reverse; text-align:center; } #p-cap { left:20px; right:20px; bottom:64px; } #p-bar { left:20px; right:20px; } #p-help { display:none; } }
+  </style>
+</head>
+<body>
+  <div id="labels"></div>
+  <div id="top">
+    <h1><b id="owner">Nick Garvin</b> · <span>Proof of Work</span></h1>
+    <div id="count"></div>
+    <div id="qwrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" class="glass" placeholder="Search: agency, podcast, Bangkok…" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <button id="browse">Browse</button>
+    </div>
+    <div id="panel" class="glass"><header><button id="back" hidden>← All galaxies</button><span id="list-head">Galaxies</span></header><div id="list"></div></div>
+  </div>
+  <aside id="card" class="glass" aria-live="polite">
+    <button id="c-close" aria-label="Close">×</button>
+    <div id="c-tag"></div>
+    <h2 id="c-title"></h2>
+    <div id="c-sub"></div>
+    <div id="c-slides" hidden>
+      <img id="c-img" alt="Workshop slide">
+      <div class="sn"><button id="s-prev" aria-label="Previous slide">←</button><span id="c-count"></span><button id="s-next" aria-label="Next slide">→</button></div>
+    </div>
+    <p id="c-body"></p>
+    <a id="c-link" target="_blank" rel="noopener"></a>
+    <div id="c-block"></div>
+    <div class="nav"><button id="c-prev">← Previous block</button><button id="c-next">Next block →</button></div>
+  </aside>
+  <div id="time" class="glass"></div>
+  <div id="corner"><a id="homelink" href="index.html" class="glass">← Home</a><a id="make" href="build.html" class="glass">✦ Make your own</a><button id="home" class="glass">Overview</button><button id="tour" class="glass">▶ Tour highlights</button><button id="chain" class="glass">Show the chain</button><button id="present" class="glass" title="Full-screen talk mode">⛶ Present</button></div>
+  <div id="hint">Click a galaxy to fly in · drag to orbit · scroll to zoom · ← → walk the chain</div>
+  <div id="tip"></div>
+  <div id="intro"><div class="box glass">
+    <h2>Welcome to <span id="i-owner">Nick's</span> Proof of Work</h2>
+    <p id="i-lede">Every piece of work I've made since 2015, from newsletters and podcasts to talks, books and builds, mapped as a universe. Each galaxy is one kind of work, and each star is one piece.</p>
+    <ul>
+      <li><b>✦</b><span>Click a galaxy, or pick one on the left, to fly in.</span></li>
+      <li><b>⌕</b><span>Search anything, or tap a year to see what happened then.</span></li>
+      <li><b>▶</b><span>Short on time? Press <i>Tour highlights</i>.</span></li>
+    </ul>
+    <button id="i-go">Start exploring</button>
+  </div></div>
+  <div id="pres" aria-live="polite">
+    <div id="p-help">→ or clicker: next · ← back · F full screen · Esc exit</div>
+    <div id="p-cap"><div id="p-kick"></div><h2 id="p-title"></h2><p id="p-text"></p><ul id="p-list"></ul></div>
+    <div id="p-end"><div class="box glass">
+      <div><h2 id="p-end-t"></h2><p id="p-end-p"></p><div class="links" id="p-end-links"></div></div>
+      <div><div id="p-qr"></div></div>
+    </div></div>
+    <div id="p-bar"></div>
+  </div>
+  <div id="loading"><div class="ring"></div><div id="load-msg">Loading the universe…</div></div>
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script src="world/vendor/qrcode.js"></script>
+  <script type="module" src="world/galaxy.js"></script>
+</body>
+</html>
