@@ -25,13 +25,19 @@ ZONES = [
     ("web3weekly", "Web3Weekly", "#4f9dff", "hall", {"newsletter issue", "newsletter draft", "compilation"}),
     ("podcasts", "Podcasts", "#ff4d6d", "gallery", {"podcast"}),
     ("speaking", "Speaking", "#2fd38a", "plaza", {"speaking"}),
-    ("writing", "Writing", "#b57bff", "gallery", {"article", "publication"}),
-    ("travel", "Travel", "#ff9d5c", "globe", {"travel"}),
-    ("blog", "Conscious Classroom", "#7cf0c0", "hall", {"blog post"}),
+    ("writing", "Writing", "#b57bff", "gallery", {"article"}),
+    # Nick (2026-12-02): the blog and the travel blog were both personal writing, so one galaxy
+    # with two clusters (ARMS below keeps each source on its own arm)
+    ("personal", "Personal Writing", "#7cf0c0", "hall", {"blog post", "travel"}),
+    ("featured", "Published & Featured", "#ffb86b", "gallery", {"publication", "feature"}),
+    ("web3art", "Web3 Builds & Art", "#ff6fd8", "gallery", {"nft art", "metaverse world"}),
     ("builds", "Builds", "#3ed6e0", "hall", {"build / project"}),
     ("books", "Books", "#ffd84d", "gallery", {"book"}),  # Nick (2026-12-02): his only book is Designing for AGENCY
     ("courses", "Courses", "#9bff5a", "plaza", {"course"}),
 ]
+
+# Zones that keep each catalog type as its own cluster: type -> arm number
+ARMS = {"personal": {"blog post": 0, "travel": 1}}
 
 # Pins on the travel globe: places named as "Place: City, Country" in a row's notes.
 PLACES = {
@@ -95,13 +101,24 @@ def main(path, blockfile=None):
             if r["type"] == "speaking" and r["title"].strip().startswith("KORCOS 2026"):
                 # cleaned slide subset (no school names or student photos)
                 item["slides"] = [f"assets/korcos-2026/s-{i:02d}.jpg" for i in range(1, 16)]
+            item["_type"] = r["type"]
             items.append(item)
         items.sort(key=lambda i: i["date"], reverse=True)
-        if len(items) > MAX_ITEMS:
-            more = len(items) - (MAX_ITEMS - 1)
-            home = next((i["url"] for i in items if i["url"]), "")
-            home = "/".join(home.split("/")[:3]) if home else ""
-            items = items[:MAX_ITEMS - 1] + [{"title": f"+{more} more posts", "sub": "Full archive", "area": items[0]["area"], "date": "", "url": home}]
+        groups = {}
+        for i in items:
+            groups.setdefault(i.pop("_type"), []).append(i)
+        items = []
+        for typ, group in groups.items():
+            arm = ARMS.get(zid, {}).get(typ)
+            if len(group) > MAX_ITEMS:
+                more = len(group) - (MAX_ITEMS - 1)
+                home = next((i["url"] for i in group if i["url"]), "")
+                home = "/".join(home.split("/")[:3]) if home else ""
+                group = group[:MAX_ITEMS - 1] + [{"title": f"+{more} more posts", "sub": "Full archive", "area": group[0]["area"], "date": "", "url": home}]
+            if arm is not None:
+                for i in group:
+                    i["arm"] = arm
+            items += group
         total = max(len([i for i in items if not i["title"].startswith("+")]) + sum(int(re.match(r"\+(\d+)", i["title"]).group(1)) for i in items if i["title"].startswith("+")), KNOWN_TOTALS.get(zid, 0))
         missing = total - len(items) + sum(1 for i in items if i["title"].startswith("+")) - sum(int(re.match(r"\+(\d+)", i["title"]).group(1)) for i in items if i["title"].startswith("+"))
         if missing > 0 and zid in KNOWN_TOTALS:

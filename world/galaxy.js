@@ -139,7 +139,7 @@ zones.forEach((z, i) => {
   group.rotation.set(0.35 + rng(i) * 0.5, rng(i + 4) * Math.PI * 2, (rng(i + 7) - 0.5) * 0.6);
   scene.add(group); group.updateMatrixWorld();
   const col = new THREE.Color(z.color), warm = new THREE.Color('#ffe6c0'), deep = col.clone().lerp(new THREE.Color('#1b1f5a'), 0.35);
-  const arms = n > 20 ? 3 : 2, twist = 1.25;
+  const arms = zi.some((it) => it.arm != null) ? 2 : n > 20 ? 3 : 2, twist = 1.25;
   const armAt = (t, arm) => { const r = R * (0.12 + 0.88 * t); const ang = t * Math.PI * 2 * twist + arm * (Math.PI * 2 / arms); return new THREE.Vector3(Math.cos(ang) * r, 0, Math.sin(ang) * r); };
   // particles
   const N = Math.round((LOW ? 2600 : 9000) * (0.6 + Math.min(1.4, n / 25)));
@@ -169,15 +169,19 @@ zones.forEach((z, i) => {
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: 0.14, depthWrite: false, blending: THREE.AdditiveBlending }));
   halo.scale.setScalar(R * 2.6); group.add(halo);
   // the work: oldest near the core, newest at the rim, along the first arm
+  // items tagged with an arm (e.g. blog vs travel in Personal Writing) keep to their own arm as a cluster
+  const clustered = zi.some((it) => it.arm != null);
+  const byArm = {}; zi.forEach((it) => (byArm[it.arm ?? 0] = byArm[it.arm ?? 0] || []).push(it));
   zi.forEach((it, k) => {
-    const t = n === 1 ? 0.3 : 0.12 + 0.86 * (k / (n - 1));
-    const p = armAt(t, k % arms);
+    const grp = clustered ? byArm[it.arm ?? 0] : zi, kk = clustered ? grp.indexOf(it) : k, m = grp.length;
+    const t = m === 1 ? 0.3 : 0.12 + 0.86 * (kk / (m - 1));
+    const p = armAt(t, clustered ? (it.arm ?? 0) : k % arms);
     p.x += (rng(it.block) - 0.5) * R * 0.08; p.z += (rng(it.block + 5) - 0.5) * R * 0.08; p.y = (rng(it.block + 9) - 0.5) * R * 0.04;
     it.pos = p.applyMatrix4(group.matrixWorld); it.galaxy = i;
   });
   galaxies.push({ zone: z, group, center, R, n, items: zi, spin: 0.012 + rng(i) * 0.012 });
 });
-const BIG = CUSTOM ? {} : { books: 3.0, speaking: 2.0, builds: 1.6, courses: 1.6, podcasts: 1.3 };
+const BIG = CUSTOM ? {} : { books: 3.0, featured: 2.2, speaking: 2.0, web3art: 1.8, builds: 1.6, courses: 1.6, podcasts: 1.3 };
 items.forEach((it) => { it.color = new THREE.Color(it.zone.color); it.size = BIG[it.zone.id] || 1; });
 
 // ---------- the mind at the centre: glass brain, neural network, 3D infinity pencil ----------
@@ -470,7 +474,7 @@ for (let y = y0; y <= y1; y++) {
 const featured = (() => {
   const by = (id, k, newest = true) => items.filter((i) => i.zone.id === id).sort((a, b) => (newest ? b.block - a.block : a.block - b.block)).slice(0, k);
   if (CUSTOM) return galaxies.map((g) => g.items[g.items.length - 1]);
-  return [...by('books', 2), ...by('speaking', 3), ...by('builds', 2), ...by('web3weekly', 1), ...by('podcasts', 1), ...by('writing', 1), ...by('courses', 1), ...by('travel', 1, false), ...by('blog', 1, false)];
+  return [...by('books', 2), ...by('speaking', 3), ...by('builds', 2), ...by('web3weekly', 1), ...by('podcasts', 1), ...by('writing', 1), ...by('courses', 1), ...by('featured', 2), ...by('web3art', 2), ...by('personal', 1, false)];
 })();
 let tour = null;
 function stopTour() { if (tour) { clearInterval(tour); tour = null; $('tour').classList.remove('on'); $('tour').textContent = '▶ Tour highlights'; } }
