@@ -148,7 +148,7 @@ setLoad('Waking the brain…');
 const brainUniforms = { uTime: { value: 0 }, uPulse: { value: 0 } };
 const brain = new THREE.Group(); scene.add(brain);
 {
-  const g = await gltf.loadAsync(ASSETS + 'brain.glb');
+  const g = await gltf.loadAsync(window.__BRAIN_URL || ASSETS + 'brain.glb');
   const mesh = g.scene.getObjectByProperty('type', 'Mesh');
   const mat = new THREE.ShaderMaterial({
     uniforms: brainUniforms, vertexColors: true,
