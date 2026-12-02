@@ -44,7 +44,7 @@ BLURBS = {
     "web3weekly": "This is one issue of Web3Weekly, the newsletter I've written since 2022 on Web3, AI and building with agency. Each one is me thinking out loud about what's changing and what it means for people who learn and build.",
     "podcasts": "From the live shows and podcasts I've hosted, and the times other people kindly had me on theirs. I love a real conversation more than a polished script.",
     "speaking": "From the talks, panels and workshops I've led or moderated, in person and online. My favourite part is always the room: the questions people bring.",
-    "writing": "My writing and reflections: articles (many for the Qualoo community on LinkedIn), my Conscious Classroom blog (2016 to 2024), and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
+    "writing": "My writing and reflections: articles, including my Qualoo Connects newsletter on LinkedIn, my Conscious Classroom blog (2016 to 2024), and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
     "featured": "Work published by others, and pieces other people wrote about me. Designing for AGENCY, my book, sits at the centre.",
     "web3art": "Art and worlds I made: NFT collections, drops and metaverse spaces. This is the playful side of my Web3 work.",
     "builds": "Something I built, often with AI as my pair. I make things to learn how they work, then share them so others can too.",
@@ -67,7 +67,7 @@ KNOWN_TOTALS = {"web3weekly": 88}
 
 # Talk slides shown in the card (cleaned: no school names or student photos).
 # Nick (2026-12-02): KORCOS, EARCOS and the Bangkok Web3 workshop slides can be public.
-# EARCOS used the same deck as KORCOS. AIFE: 10 of 19 slides (title, blank, branded and closing slides left out).
+# EARCOS used the same deck as KORCOS. AIFE: 14 of 19 slides (title names a school, blanks, and the closing slide left out).
 SLIDES = {"KORCOS 2026": "korcos-2026", "EARCOS 2026": "korcos-2026", "Embracing Web3, Disruption": "embracing-web3",
           "AIFE Yokohama 2026": "aife-2026"}
 
