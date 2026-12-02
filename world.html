@@ -81,6 +81,16 @@
     #loading.done { opacity:0; pointer-events:none; }
     #loading .ring { width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,207,92,.15); border-top-color:var(--gold); animation:spin 1s linear infinite; }
     #load-msg { font-size:13px; color:var(--mute); letter-spacing:.5px; }
+    #intro { position:fixed; inset:0; display:grid; place-items:center; background:rgba(2,3,10,.55); z-index:8; padding:16px; opacity:0; pointer-events:none; transition:opacity .5s; }
+    #intro.on { opacity:1; pointer-events:auto; }
+    #intro .box { max-width:460px; border-radius:20px; padding:26px 26px 22px; }
+    #intro h2 { font:700 24px/1.2 'Space Grotesk',sans-serif; margin:0 0 8px; }
+    #intro h2 span { color:var(--gold); }
+    #intro p { color:#c9cfe2; margin:0 0 14px; font-size:14px; line-height:1.55; }
+    #intro ul { margin:0 0 18px; padding:0; list-style:none; font-size:14px; color:#dfe4f3; }
+    #intro li { display:flex; gap:10px; margin:9px 0; }
+    #intro li b { color:var(--gold); width:18px; flex:none; text-align:center; }
+    #intro button { font:600 15px Inter,sans-serif; background:var(--gold); color:#141005; border:0; border-radius:10px; padding:11px 18px; cursor:pointer; }
     @keyframes spin { to { transform:rotate(360deg); } }
     @media (max-width:1240px) { #hint { display:none; } }
     @media (max-width:720px) {
@@ -132,6 +142,16 @@
   <div id="corner"><a id="homelink" href="index.html" class="glass">← Home</a><a id="make" href="build.html" class="glass">✦ Make your own</a><button id="home" class="glass">Overview</button><button id="tour" class="glass">▶ Tour highlights</button><button id="chain" class="glass">Show the chain</button></div>
   <div id="hint">Click a galaxy to fly in · drag to orbit · scroll to zoom · ← → walk the chain</div>
   <div id="tip"></div>
+  <div id="intro"><div class="box glass">
+    <h2>Welcome to <span id="i-owner">Nick's</span> Proof of Work</h2>
+    <p id="i-lede">Every piece of work I've made since 2015, from newsletters and podcasts to talks, books and builds, mapped as a universe. Each galaxy is one kind of work, and each star is one piece.</p>
+    <ul>
+      <li><b>✦</b><span>Click a galaxy, or pick one on the left, to fly in.</span></li>
+      <li><b>⌕</b><span>Search anything, or tap a year to see what happened then.</span></li>
+      <li><b>▶</b><span>Short on time? Press <i>Tour highlights</i>.</span></li>
+    </ul>
+    <button id="i-go">Start exploring</button>
+  </div></div>
   <div id="loading"><div class="ring"></div><div id="load-msg">Loading the universe…</div></div>
 
   <script type="importmap">

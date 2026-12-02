@@ -24,7 +24,7 @@ export async function decode(s) {
   return JSON.parse(new TextDecoder().decode(json));
 }
 
-const sha256 = async (text) => {
+export const sha256 = async (text) => {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
   return Array.from(h, (b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
 };

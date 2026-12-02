@@ -12,7 +12,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { decode, toContent } from './pow-data.js';
+import { decode, toContent, sha256 } from './pow-data.js';
 
 const params = new URLSearchParams(location.search);
 const LOW = params.get('q') === 'low' || (matchMedia('(pointer:coarse)').matches && params.get('q') !== 'high');
@@ -23,12 +23,31 @@ const setLoad = (t) => { const el = $('load-msg'); if (el) el.textContent = t; }
 addEventListener('error', (e) => setLoad('Something went wrong: ' + (e.message || 'unknown error')));
 addEventListener('unhandledrejection', (e) => setLoad('Something went wrong: ' + (e.reason && e.reason.message || e.reason)));
 
+// never let one slow or blocked asset hold the whole page on the loading screen
+const within = (p, ms = 15000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+
 // ---------- data ----------
 // Nick's own universe by default; anyone else's from a share link (#u=…) or a JSON file (?src=…).
 let content;
 if (location.hash.startsWith('#u=')) content = await toContent(await decode(location.hash.slice(3)));
 else if (params.get('src')) content = await toContent(await (await fetch(params.get('src'))).json());
-else content = await (await fetch('world/content.json')).json();
+else {
+  content = await (await fetch('world/content.json')).json();
+  // newest Substack issues, refreshed daily by .github/workflows/feed.yml, join the chain
+  try {
+    const feed = await within((await fetch('world/feed.json', { cache: 'no-cache' })).json(), 5000);
+    const zone = content.zones.find((z) => z.id === feed.zone);
+    const all = content.zones.flatMap((z) => z.items).filter((i) => typeof i.block === 'number');
+    const known = new Set(all.map((i) => (i.url || '').split('?')[0]));
+    let last = all.reduce((a, b) => (b.block > a.block ? b : a), all[0]);
+    for (const f of feed.items || []) {
+      if (!zone || known.has(f.url) || f.date <= last.date) continue;
+      const hash = await sha256(`${last.hash}|${f.date}|${f.title}|${f.url}`);
+      const it = { title: f.title, sub: f.sub || 'Newsletter', date: f.date, url: f.url, block: last.block + 1, hash, prev: last.hash, fresh: true };
+      zone.items.unshift(it); known.add(f.url); last = it;
+    }
+  } catch (e) { /* no feed yet: fine */ }
+}
 const CUSTOM = !!content.custom;
 if (CUSTOM) {
   const who = content.owner;
@@ -70,8 +89,6 @@ const glowTex = (() => {
 })();
 const loader = new THREE.TextureLoader();
 const gltf = new GLTFLoader();
-// never let one slow or blocked asset hold the whole page on the loading screen
-const within = (p, ms = 15000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); };
 const rng = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
 
@@ -578,5 +595,20 @@ if (STILL) {
     fly = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p: HOME.p.clone(), t: HOME.t.clone() }, s: performance.now() + 300, d: 5600, intro: true };
   }
   requestAnimationFrame(frame); window.__ready = true;
+  // deep links from the front door: ?gx=<galaxy id>, ?sel=<block>, ?find=<search text>
+  const dGx = galaxies.find((g) => g.zone.id === params.get('gx')), dSel = params.has('sel') && items.find((i) => i.block === +params.get('sel')), dFind = params.get('find');
+  const deep = !!(dGx || dSel || dFind);
+  if (deep) setTimeout(() => {
+    if (dSel) select(dSel); else if (dGx) focusGalaxy(dGx);
+    if (dFind) { search.value = dFind; search.dispatchEvent(new Event('input')); document.body.classList.add('browsing'); }
+  }, params.has('nointro') ? 0 : 2400);
+  // first visit: a short welcome that says what this is and how to get around
+  const seenKey = 'pow-intro-' + (CUSTOM ? content.owner : 'nick');
+  let seen = false; try { seen = !!localStorage.getItem(seenKey); } catch {}
+  if (!seen && !deep && !params.has('nointro')) {
+    if (CUSTOM) { $('i-owner').textContent = content.owner === 'My' ? 'my' : content.owner + "'s"; $('i-lede').textContent = (content.tagline ? content.tagline + '. ' : '') + 'Each galaxy is one kind of work, and each star is one piece, chained in time like blocks.'; }
+    setTimeout(() => $('intro').classList.add('on'), 2600);
+    $('i-go').onclick = () => { $('intro').classList.remove('on'); try { localStorage.setItem(seenKey, '1'); } catch {} };
+  }
 }
 window.__galaxy = { items, galaxies, camera, controls, select, focusGalaxy };
