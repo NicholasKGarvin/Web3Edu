@@ -564,6 +564,38 @@ ZONES.forEach((zone, i) => {
 });
 
 // ---------------------------------------------------------------------------
+// Portal: the origin story (Nick's first metaverse world), behind the spawn point
+// ---------------------------------------------------------------------------
+let portalMat = null;
+if (content.portal) {
+  const P = content.portal, col = 0x8f7bff;
+  const zone = { name: 'Origin', color: col };
+  const a = new Area();
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.09, 16, 128), glowMat(col, 1.5));
+  ring.position.y = 2.2;
+  portalMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+    uniforms: { t: { value: 0 }, c: { value: new THREE.Color(col) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform float t; uniform vec3 c; varying vec2 vUv;
+      void main(){ vec2 p = vUv - 0.5; float r = length(p) * 2.0; float a = atan(p.y, p.x);
+        float swirl = sin(a * 5.0 + r * 12.0 - t * 2.5) * 0.5 + 0.5;
+        float glow = smoothstep(1.0, 0.0, r);
+        vec3 col = mix(c * 0.35, vec3(0.55, 0.65, 1.0), swirl * 0.45) * (0.35 + 0.5 * glow);
+        gl_FragColor = vec4(col * 0.8, smoothstep(1.0, 0.9, r) * (0.55 + 0.35 * swirl)); }`,
+  });
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.65, 64), portalMat);
+  disc.position.y = 2.2;
+  disc.userData = ring.userData = { zone, item: P };
+  clickables.push(disc, ring);
+  a.add(ring); a.add(disc);
+  a.box(1.6, 0.4, 0.8, 0, 0.2, 0, darkMetal);
+  a.sign(P.title, col, 0, 4.6, 0, 0, 5);
+  a.light(col, 0, 2.2, 1.5, 6, 8);
+  a.place(0, HUB_R + 3, 0);
+}
+
+// ---------------------------------------------------------------------------
 // Player movement and looking
 // ---------------------------------------------------------------------------
 const player = { pos: new THREE.Vector3(0, 0, 7), yaw: 0, pitch: 0.16, r: 0.4 };
@@ -727,6 +759,7 @@ renderer.setAnimationLoop(() => {
   cloud.rotation.y += dt * 0.08;
   dust.rotation.y += dt * 0.004;
   for (const g of globes) g.rotation.y += dt * 0.06;
+  if (portalMat) portalMat.uniforms.t.value = t;
   for (const s of spinners) { s.rotation.y += dt * 0.8; s.rotation.x += dt * 0.3; }
   for (const p of pulses) {
     p.t = (p.t + dt * p.speed) % 1;
