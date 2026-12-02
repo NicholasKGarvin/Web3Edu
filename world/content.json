@@ -44,6 +44,7 @@
    "name": "Web3Weekly",
    "color": "#4f9dff",
    "style": "hall",
+   "total": 88,
    "items": [
     {
      "title": "Issue 87 ♾️ Starting Again Is the Easy Part",
@@ -384,6 +385,13 @@
      "block": 21,
      "hash": "7ea662d89471feea",
      "prev": "8a05ea4579c83dbd"
+    },
+    {
+     "title": "+54 more issues on LinkedIn",
+     "sub": "Not mapped yet",
+     "area": "Web3Weekly / Conscious Concepts",
+     "date": "",
+     "url": ""
     }
    ]
   },
@@ -392,6 +400,7 @@
    "name": "Podcasts",
    "color": "#ff4d6d",
    "style": "gallery",
+   "total": 24,
    "items": [
     {
      "title": "Web3 Weekly: Affi Network on-chain incentives",
@@ -640,6 +649,7 @@
    "name": "Speaking",
    "color": "#2fd38a",
    "style": "plaza",
+   "total": 15,
    "items": [
     {
      "title": "The Navigation Blueprint",
@@ -815,6 +825,7 @@
    "name": "Writing",
    "color": "#b57bff",
    "style": "gallery",
+   "total": 13,
    "items": [
     {
      "title": "Qualoo Connects LinkedIn Articles (collection)",
@@ -953,6 +964,7 @@
    "name": "Travel",
    "color": "#ff9d5c",
    "style": "globe",
+   "total": 19,
    "items": [
     {
      "title": "The Art of Journalism",
@@ -1165,6 +1177,7 @@
    "name": "Conscious Classroom",
    "color": "#7cf0c0",
    "style": "hall",
+   "total": 184,
    "items": [
     {
      "title": "The 2024 Southeast Asia Blockchain Week 🇹🇭",
@@ -1570,6 +1583,7 @@
    "name": "Builds",
    "color": "#3ed6e0",
    "style": "hall",
+   "total": 14,
    "items": [
     {
      "title": "lfg-redesign (app code)",
@@ -1718,6 +1732,7 @@
    "name": "Books",
    "color": "#ffd84d",
    "style": "gallery",
+   "total": 1,
    "items": [
     {
      "title": "Designing for AGENCY: A Playbook for Human-Centered Transformation in the AI Era",
@@ -1736,6 +1751,7 @@
    "name": "Courses",
    "color": "#9bff5a",
    "style": "plaza",
+   "total": 1,
    "items": [
     {
      "title": "Web3Weekly 7 Day Challenge for Solopreneurs",

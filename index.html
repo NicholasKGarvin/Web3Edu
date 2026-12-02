@@ -108,9 +108,12 @@
       <a class="btn ghost" href="build.html">✦ Make your own</a>
     </div>
     <div class="stats" id="stats">
-      <div><b id="s-n">160+</b>pieces of work</div>
+      <div><b id="s-n">350+</b>pieces of work</div>
       <div><b id="s-g">9</b>galaxies</div>
-      <div><b id="s-y">11</b>years</div>
+      <div><b id="s-y">12</b>years</div>
+      <div><b>88</b>Web3Weekly issues</div>
+      <div><b>11K</b>followers on X</div>
+      <div><b>13K+</b>on LinkedIn</div>
     </div>
   </div>
 </header>
@@ -202,7 +205,7 @@
       const known = new Set(items.map((i) => i.url).filter(Boolean));
       const extra = ((f && f.items) || []).filter((i) => i.url && !known.has(i.url));
       const first = Math.min(...items.map((i) => +String(i.date).slice(0, 4)).filter(Boolean));
-      document.getElementById('s-n').textContent = items.length + extra.length;
+      document.getElementById('s-n').textContent = c.zones.reduce((a, z) => a + Math.max(z.total || 0, z.items.filter((i) => i.hash).length), 0) + extra.length;
       document.getElementById('s-g').textContent = c.zones.length;
       document.getElementById('s-y').textContent = new Date().getFullYear() - first + 1;
     }
@@ -211,7 +214,7 @@
     if (news) {
       document.getElementById('f-news').href = news.url;
       document.getElementById('f-news-t').textContent = news.title;
-      document.getElementById('f-news-d').textContent = 'Published ' + new Date(news.date + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) + '. A new issue appears here on its own every week.';
+      document.getElementById('f-news-d').textContent = 'Published ' + new Date(news.date + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) + '. 88 issues so far; each new one appears here on its own.';
     }
   });
 </script>

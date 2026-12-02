@@ -40,6 +40,10 @@ PLACES = {
     "vientiane": (17.97, 102.63), "bangkok": (13.76, 100.50), "seoul": (37.57, 126.98),
 }
 
+# Totals Nick gave (2026-12-02) where the catalog does not hold every piece yet.
+# Web3Weekly: 88 issues; the ones not in the catalog are on his LinkedIn.
+KNOWN_TOTALS = {"web3weekly": 88}
+
 # Very large zones show their newest items plus one panel linking to the full archive.
 MAX_ITEMS = 40
 
@@ -98,9 +102,13 @@ def main(path, blockfile=None):
             home = next((i["url"] for i in items if i["url"]), "")
             home = "/".join(home.split("/")[:3]) if home else ""
             items = items[:MAX_ITEMS - 1] + [{"title": f"+{more} more posts", "sub": "Full archive", "area": items[0]["area"], "date": "", "url": home}]
+        total = max(len([i for i in items if not i["title"].startswith("+")]) + sum(int(re.match(r"\+(\d+)", i["title"]).group(1)) for i in items if i["title"].startswith("+")), KNOWN_TOTALS.get(zid, 0))
+        missing = total - len(items) + sum(1 for i in items if i["title"].startswith("+")) - sum(int(re.match(r"\+(\d+)", i["title"]).group(1)) for i in items if i["title"].startswith("+"))
+        if missing > 0 and zid in KNOWN_TOTALS:
+            items.append({"title": f"+{missing} more issues on LinkedIn", "sub": "Not mapped yet", "area": items[0]["area"], "date": "", "url": ""})
         used += len(items)
         if items:
-            zones.append({"id": zid, "name": name, "color": color, "style": style, "items": items})
+            zones.append({"id": zid, "name": name, "color": color, "style": style, "total": total, "items": items})
     taken = set().union(*(z[4] for z in ZONES))
     skipped = sum(1 for r in rows if r["type"] not in taken)
     if skipped:

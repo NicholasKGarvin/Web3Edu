@@ -44,7 +44,7 @@ else {
       if (!zone || known.has(f.url) || f.date <= last.date) continue;
       const hash = await sha256(`${last.hash}|${f.date}|${f.title}|${f.url}`);
       const it = { title: f.title, sub: f.sub || 'Newsletter', date: f.date, url: f.url, block: last.block + 1, hash, prev: last.hash, fresh: true };
-      zone.items.unshift(it); known.add(f.url); last = it;
+      zone.items.unshift(it); known.add(f.url); last = it; if (zone.total) zone.total++;
     }
   } catch (e) { /* no feed yet: fine */ }
 }
@@ -56,6 +56,8 @@ if (CUSTOM) {
   $('homelink').textContent = '✎ Edit'; $('homelink').href = 'build.html' + location.hash;
 }
 if (!content.zones.some((z) => z.items.length)) { setLoad('This universe has no dated work yet. Add some in the builder.'); throw new Error('empty'); }
+// how many pieces a galaxy holds, counting ones not mapped as stars yet (zone.total)
+const totalOf = (z) => Math.max(z.total || 0, z.items.filter((i) => typeof i.block === 'number').length);
 const items = [];
 for (const z of content.zones) for (const it of z.items) if (typeof it.block === 'number') items.push({ ...it, zone: z });
 items.sort((a, b) => a.block - b.block);
@@ -427,7 +429,7 @@ function renderList() {
   if (!filtering && !focusGx) {
     for (const gx of galaxies) {
       const b = document.createElement('button'); b.className = 'gx'; b.style.setProperty('--z', gx.zone.color);
-      b.innerHTML = `<i></i><span class="t">${gx.zone.name}</span><span class="d">${gx.n}</span><span class="go">›</span>`;
+      b.innerHTML = `<i></i><span class="t">${gx.zone.name}</span><span class="d">${totalOf(gx.zone)}</span><span class="go">›</span>`;
       b.onclick = () => { stopTour(); focusGalaxy(gx); };
       list.append(b);
     }
@@ -451,7 +453,7 @@ search.addEventListener('keydown', (e) => {
 });
 $('browse').onclick = () => document.body.classList.toggle('browsing');
 if (CUSTOM) search.placeholder = 'Search ' + (content.owner === 'My' ? 'my' : content.owner.split(' ')[0] + "'s") + ' work…';
-$('count').textContent = (CUSTOM && content.tagline ? content.tagline + ' · ' : '') + `${items.length} pieces of work · ${galaxies.length} galaxies · ${items[0].date.slice(0, 4)} to today`;
+$('count').textContent = (CUSTOM && content.tagline ? content.tagline + ' · ' : '') + `${content.zones.reduce((a, z) => a + totalOf(z), 0)} pieces of work · ${galaxies.length} galaxies · ${items[0].date.slice(0, 4)} to today`;
 
 // timeline: a year filter across all galaxies
 const time = $('time');
@@ -495,7 +497,7 @@ addEventListener('keydown', (e) => {
 const lbl = $('labels'), v = new THREE.Vector3();
 for (const gx of galaxies) {
   const el = document.createElement('button'); el.className = 'gl'; el.style.setProperty('--z', gx.zone.color);
-  el.innerHTML = `<b></b><span>${gx.n}</span>`; el.querySelector('b').textContent = gx.zone.name;
+  el.innerHTML = `<b></b><span>${totalOf(gx.zone)}</span>`; el.querySelector('b').textContent = gx.zone.name;
   el.onclick = () => { stopTour(); focusGalaxy(gx); };
   lbl.append(el); gx.label = el;
 }
@@ -629,11 +631,11 @@ if (STILL) {
   })();
   const wide = HOME.p.clone().multiplyScalar(1.55);
   const stops = [
-    { kick: 'Proof of Work', title: who, text: `${real.length} pieces of work. ${galaxies.length} galaxies. ${first} to today.`, cam: () => [wide, HOME.t.clone()] },
+    { kick: 'Proof of Work', title: who, text: `${content.zones.reduce((a, z) => a + totalOf(z), 0)} pieces of work. ${galaxies.length} galaxies. ${first} to today.` + (CUSTOM ? '' : ' 11,000 followers on X. 13,000+ on LinkedIn.'), cam: () => [wide, HOME.t.clone()] },
     { kick: 'The centre', title: CUSTOM ? 'Where it all connects' : 'One thread through it all', text: 'Every galaxy is wired back to one mind. Each kind of work feeds the others.', cam: () => [new THREE.Vector3(0, 7, 50), new THREE.Vector3(0, 0, 0)] },
     ...galaxies.map((gx, i) => {
       const done = gx.items.filter((it) => it.hash);
-      return { kick: `Galaxy ${i + 1} of ${galaxies.length}`, z: gx.zone.color, title: gx.zone.name, text: `${done.length} ${done.length === 1 ? 'piece' : 'pieces'} · ${years(done)}`,
+      return { kick: `Galaxy ${i + 1} of ${galaxies.length}`, z: gx.zone.color, title: gx.zone.name, text: `${totalOf(gx.zone)} ${totalOf(gx.zone) === 1 ? 'piece' : 'pieces'} · ${years(done)}`,
         list: done.slice().sort((a, b) => b.block - a.block).slice(0, 3).map((it) => short(it.title)), cam: () => [viewFor(gx.center, gx.R * 2.3), gx.center.clone()] };
     }),
     { kick: 'The chain', title: 'Every piece is a block', text: `Chained in time order with SHA-256, the way a blockchain is: ${real.length} blocks since ${first}. That is the proof of work.`, chain: true, cam: () => [HOME.p.clone().multiplyScalar(1.2).setY(190), HOME.t.clone()] },
@@ -654,7 +656,7 @@ if (STILL) {
     } else {
       $('p-end-t').innerHTML = 'Explore it <span>yourself</span>';
       $('p-end-p').textContent = 'Scan the code to fly through every piece of work, or make a universe of your own.';
-      $('p-end-links').innerHTML = '<div><b>Book</b> · Designing for AGENCY, on Amazon</div><div><b>Newsletter</b> · consciousconcepts.substack.com</div><div><b>X</b> · @NicholasKGarvin</div><div><b>Web</b> · nicholaskgarvin.github.io/Web3Edu</div>';
+      $('p-end-links').innerHTML = '<div><b>Book</b> · Designing for AGENCY, on Amazon</div><div><b>Newsletter</b> · Web3Weekly, 88 issues · consciousconcepts.substack.com</div><div><b>X</b> · @NicholasKGarvin · 11,000 followers</div><div><b>LinkedIn</b> · 13,000+ followers</div><div><b>Web</b> · nicholaskgarvin.github.io/Web3Edu</div>';
     }
   }
   function show(i) {
