@@ -65,6 +65,12 @@ PLACES = {
 # Web3Weekly: 88 issues; the ones not in the catalog are on his LinkedIn.
 KNOWN_TOTALS = {"web3weekly": 88}
 
+# Talk slides shown in the card (cleaned: no school names or student photos).
+# Nick (2026-12-02): KORCOS, EARCOS and the Bangkok Web3 workshop slides can be public.
+# EARCOS used the same deck as KORCOS. AIFE: 10 of 19 slides (title, blank, branded and closing slides left out).
+SLIDES = {"KORCOS 2026": "korcos-2026", "EARCOS 2026": "korcos-2026", "Embracing Web3, Disruption": "embracing-web3",
+          "AIFE Yokohama 2026": "aife-2026"}
+
 # Very large zones show their newest items plus one panel linking to the full archive.
 MAX_ITEMS = 40
 
@@ -127,6 +133,9 @@ def main(path, blockfile=None):
                 for k, v in (("body", "about"), ("media", "media"), ("photo", "photo")):
                     if (note.get(v) or "").strip():
                         item[k] = note[v].strip()
+            for start, folder in SLIDES.items():
+                if r["title"].strip().startswith(start):
+                    item["slides"] = sorted(f"assets/{folder}/{f}" for f in os.listdir(f"assets/{folder}") if f.endswith(".jpg"))
             item["_type"] = r["type"]
             if r["type"] == "book":
                 item["star"] = True  # drawn as the brightest star of its galaxy

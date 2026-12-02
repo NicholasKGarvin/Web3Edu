@@ -414,7 +414,7 @@ function renderMedia(it) {
     else if (/vimeo\.com\/(\d+)/.test(u)) u = `https://player.vimeo.com/video/${/vimeo\.com\/(\d+)/.exec(u)[1]}`;
     const f = add(document.createElement('iframe')); f.src = u; f.title = it.title; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; fullscreen';
     if (!/vimeo/.test(u)) f.className = 'sound';
-  } else if (it.photo || /\.(jpe?g|png|webp|gif)(\?|$)/i.test(src)) {
+  } else if (!(it.slides && it.slides.length) && it.photo || /\.(jpe?g|png|webp|gif)(\?|$)/i.test(src)) {
     const img = add(document.createElement('img')); img.className = 'photo'; img.alt = it.title; img.loading = 'lazy'; img.src = it.photo || src;
     img.onerror = () => { box.hidden = true; };
   }
