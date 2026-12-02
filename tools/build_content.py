@@ -8,7 +8,7 @@ Because this repository and its GitHub Pages site are public, only links to
 public sites are kept (Google Drive and Gmail links are dropped) and the
 notes column is never copied.
 """
-import csv, json, re, sys
+import csv, hashlib, json, re, sys
 from urllib.parse import urlparse
 
 PRIVATE_HOSTS = {"drive.google.com", "docs.google.com", "mail.google.com"}
@@ -101,6 +101,17 @@ def main(path, blockfile=None):
     skipped = sum(1 for r in rows if r["type"] not in taken)
     if skipped:
         print(f"warning: {skipped} rows had a type no zone takes", file=sys.stderr)
+    # Proof of Work: chain every dated item in date order. Each block's hash covers the previous
+    # block's hash plus its own date, title and link, like a real blockchain.
+    chain = sorted((i for z in zones for i in z["items"] if i.get("date") and not i["title"].startswith("+")),
+                   key=lambda i: (i["date"], i["title"]))
+    prev = "0" * 64
+    for n, it in enumerate(chain):
+        h = hashlib.sha256(f"{prev}|{it['date']}|{it['title']}|{it['url']}".encode()).hexdigest()
+        it["block"], it["hash"], it["prev"] = n, h[:16], prev[:16]
+        prev = h
+    print(f"chain: {len(chain)} blocks from {chain[0]['date']} to {chain[-1]['date']}")
+
     # Two portals behind the spawn point, for the origin story.
     portals = [
         {"title": "Embracing Web3", "sub": "My first metaverse world · 21st Century Learning workshop",

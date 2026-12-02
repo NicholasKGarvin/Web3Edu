@@ -423,8 +423,9 @@ ZONES.forEach((z, i) => {
   RING = Math.max(RING, HUB_R + z.radius + 6);
   if (N > 1) RING = Math.max(RING, (z.radius + next.radius + 5) / (2 * Math.sin(Math.PI / N)));
 });
-const WORLD_R = RING + Math.max(...ZONES.map((z) => z.radius)) + 10;
-scene.fog.density = 2.6 / WORLD_R;
+const CHAIN_R = RING + Math.max(...ZONES.map((z) => z.radius)) + 7; // the Proof of Work chain circles everything
+const WORLD_R = CHAIN_R + 9;
+scene.fog.density = 2.2 / WORLD_R;
 
 // ground: dark glossy floor with a faint glowing grid
 {
@@ -649,6 +650,73 @@ const portalMats = [];
 });
 
 // ---------------------------------------------------------------------------
+// Proof of Work: every dated item as a block on a chain that circles the world,
+// oldest (the genesis block) at north, running clockwise to today.
+// ---------------------------------------------------------------------------
+const blocks = [];
+{
+  const all = [];
+  for (const zone of ZONES) for (const item of zone.items) if (typeof item.block === 'number') all.push({ zone, item });
+  all.sort((a, b) => a.item.block - b.item.block);
+  const n = all.length, SPAN = Math.PI * 2 * 0.95; // leave a gap for the block being mined
+  const pos = (k) => { const a = (k / n) * SPAN; return new THREE.Vector3(Math.sin(a) * CHAIN_R, 1.25, -Math.cos(a) * CHAIN_R); };
+  const geo = new THREE.BoxGeometry(0.8, 0.8, 0.8);
+  const edges = new THREE.EdgesGeometry(geo);
+  const mats = new Map(), cores = new Map();
+  const coreGeo = new THREE.OctahedronGeometry(0.2);
+  const coreMat = (col) => { if (!cores.has(col)) cores.set(col, glowMat(col, 1.8)); return cores.get(col); };
+  const blockMat = (col) => {
+    if (!mats.has(col)) mats.set(col, new THREE.MeshStandardMaterial({ color: 0x0c0f18, emissive: col, emissiveIntensity: 0.05, roughness: 0.1, metalness: 0.5, transparent: true, opacity: 0.55 }));
+    return mats.get(col);
+  };
+  const linkPts = [];
+  let lastYear = '';
+  all.forEach(({ zone, item }, k) => {
+    const p = pos(k);
+    const m = new THREE.Mesh(geo, blockMat(zone.color));
+    m.position.copy(p);
+    m.rotation.y = -(k / n) * SPAN;
+    m.castShadow = HIGH;
+    const e = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: new THREE.Color(zone.color).multiplyScalar(2.2), toneMapped: false }));
+    const core = new THREE.Mesh(coreGeo, coreMat(zone.color));
+    m.add(e, core);
+    m.userData = { zone, item };
+    scene.add(m);
+    clickables.push(m);
+    blocks.push(m);
+    colliders.push({ cx: p.x, cz: p.z, cos: 1, sin: 0, hw: 0.55, hd: 0.55 });
+    if (k > 0) linkPts.push(pos(k - 1), p);
+    // a neon year marker where each new year starts
+    const year = item.date.slice(0, 4);
+    if (year !== lastYear) {
+      lastYear = year;
+      const a = (k / n) * SPAN, out = new THREE.Vector3(Math.sin(a), 0, -Math.cos(a));
+      const mk = new Area();
+      mk.box(0.35, 4.2, 0.35, 0, 2.1, 0, darkMetal);
+      mk.box(0.4, 0.06, 0.4, 0, 4.2, 0, glowMat(0xffffff, 2), { collide: false, shadow: false });
+      mk.sign(k === 0 ? `${year} · Genesis` : year, 0xffd27a, 0, 4.9, 0, 0, k === 0 ? 4.6 : 2.6);
+      const mp = out.clone().multiplyScalar(CHAIN_R + 1.6);
+      mk.place(mp.x, mp.z, Math.atan2(-out.x, -out.z));
+    }
+  });
+  const lg = new THREE.BufferGeometry().setFromPoints(linkPts);
+  scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: new THREE.Color(0xffd27a).multiplyScalar(1.6), toneMapped: false })));
+  // walkway ring under the chain
+  for (const r of [CHAIN_R - 1.6, CHAIN_R + 1.6]) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.04, r + 0.04, 256), glowMat(0xffd27a, 1.4));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03;
+    scene.add(ring);
+  }
+  // the next block, still being mined
+  const next = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd27a).multiplyScalar(1.5), wireframe: true, toneMapped: false }));
+  next.position.copy(pos(n + 2));
+  scene.add(next);
+  spinners.push(next);
+  next.userData = { zone: { name: 'Proof of Work', color: 0xffd27a }, item: { title: `Block #${n}: being mined`, sub: 'What comes next', body: `${n} blocks so far, from ${all[0].item.date} to ${all[n - 1].item.date}.` } };
+  clickables.push(next);
+}
+
+// ---------------------------------------------------------------------------
 // Player movement and looking
 // ---------------------------------------------------------------------------
 const player = { pos: new THREE.Vector3(0, 0, 7), yaw: 0, pitch: 0.16, r: 0.4 };
@@ -765,6 +833,12 @@ let currentZone = null;
 function updateZone() {
   let name = player.pos.length() < HUB_R ? 'Web3Edu' : '';
   for (const z of ZONES) if (player.pos.distanceTo(z.center) < z.radius) name = `${z.name} · ${z.items.length}`;
+  if (blocks.length && Math.abs(player.pos.length() - CHAIN_R) < 4) {
+    const a = (Math.atan2(player.pos.x, -player.pos.z) + Math.PI * 2) % (Math.PI * 2);
+    const k = Math.min(blocks.length - 1, Math.round((a / (Math.PI * 2 * 0.95)) * blocks.length));
+    const it = blocks[k].userData.item;
+    name = `Proof of Work · block #${it.block} · ${it.date.slice(0, 7)}`;
+  }
   if (name !== currentZone) {
     currentZone = name;
     zoneEl.textContent = name;
@@ -793,7 +867,8 @@ function openModal({ zone, item, screen }) {
   tag.textContent = zone.name;
   tag.style.background = hex(zone.color);
   document.getElementById('m-title').textContent = item.title;
-  document.getElementById('m-body').textContent = [item.sub, item.area && item.area !== zone.name ? item.area : ''].filter(Boolean).join(' · ') + (item.body ? '\n' + item.body : '');
+  document.getElementById('m-body').textContent = [item.sub, item.area && item.area !== zone.name ? item.area : ''].filter(Boolean).join(' · ') + (item.body ? '\n' + item.body : '')
+    + (typeof item.block === 'number' ? `\nBlock #${item.block} · hash ${item.hash} · previous ${item.prev}` : '');
   const link = document.getElementById('m-link');
   link.style.display = item.url ? 'inline-block' : 'none';
   if (item.url) link.href = item.url;
@@ -831,6 +906,7 @@ renderer.setAnimationLoop(() => {
   dust.rotation.y += dt * 0.004;
   for (const g of globes) g.rotation.y += dt * 0.06;
   for (const m of portalMats) m.uniforms.t.value = t;
+  for (let k = 0; k < blocks.length; k++) blocks[k].position.y = 1.25 + Math.sin(t * 1.2 + k * 0.45) * 0.08;
   for (const sc of screens) if (t > sc.next) { sc.next = t + 6; if (t > 1) sc.show(sc.i + 1); }
   for (const s of spinners) { s.rotation.y += dt * 0.8; s.rotation.x += dt * 0.3; }
   for (const p of pulses) {
@@ -841,4 +917,4 @@ renderer.setAnimationLoop(() => {
 });
 
 // test hook: lets an automated check move the player
-window.__world = { player, zones: ZONES, camera, quality: HIGH ? 'high' : 'low' };
+window.__world = { player, zones: ZONES, camera, chainR: CHAIN_R, quality: HIGH ? 'high' : 'low' };
