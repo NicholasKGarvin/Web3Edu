@@ -45,5 +45,5 @@ mod = ob.modifiers.new('dec', 'DECIMATE'); mod.ratio = float(os.environ.get('DEC
 bpy.ops.object.modifier_apply(modifier='dec')
 mat = bpy.data.materials.new('brain'); ob.data.materials.append(mat)
 print('faces', len(ob.data.polygons))
-bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_selection=True, export_vertex_color='ACTIVE', export_normals=True, export_materials='PLACEHOLDER', export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=10, export_draco_position_quantization=14, export_draco_normal_quantization=10)
+bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_selection=True, export_vertex_color='ACTIVE', export_normals=True, export_materials='PLACEHOLDER', export_draco_mesh_compression_enable=False)
 print('done', OUT)

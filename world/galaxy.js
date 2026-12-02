@@ -5,7 +5,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -18,6 +17,8 @@ const STILL = params.has('still');
 const ASSETS = 'assets/galaxy/';
 const $ = (id) => document.getElementById(id);
 const setLoad = (t) => { const el = $('load-msg'); if (el) el.textContent = t; };
+addEventListener('error', (e) => setLoad('Something went wrong: ' + (e.message || 'unknown error')));
+addEventListener('unhandledrejection', (e) => setLoad('Something went wrong: ' + (e.reason && e.reason.message || e.reason)));
 
 // ---------- data ----------
 const content = await (await fetch('world/content.json')).json();
@@ -69,16 +70,19 @@ const glowTex = (() => {
 })();
 
 const loader = new THREE.TextureLoader();
-const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
-const gltf = new GLTFLoader().setDRACOLoader(draco);
+const gltf = new GLTFLoader();
+// never let one slow or blocked asset hold the whole page on the loading screen
+const within = (p, ms = 15000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
 // ---------- sky: Cycles-rendered volumetric nebula ----------
 setLoad('Rendering the sky…');
-const sky = await loader.loadAsync(ASSETS + 'nebula.jpg');
+const sky = await within(loader.loadAsync(ASSETS + 'nebula.jpg')).catch(() => null);
+if (sky) {
 sky.mapping = THREE.EquirectangularReflectionMapping; sky.colorSpace = THREE.SRGBColorSpace;
 scene.background = sky; scene.backgroundIntensity = 0.9;
 scene.backgroundRotation = new THREE.Euler(0.25, 0, 0.12);
 scene.environment = sky;
+} else scene.background = new THREE.Color('#02030a');
 
 // ---------- the galaxy disk: tens of thousands of stars and dust ----------
 const diskUniforms = { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() } };
@@ -126,7 +130,7 @@ const diskUniforms = { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio
 
 // glowing gas along the arms (cloud sprites, additive)
 setLoad('Lighting the arms…');
-const cloudTex = await loader.loadAsync(ASSETS + 'cloud.webp');
+const cloudTex = await within(loader.loadAsync(ASSETS + 'cloud.webp')).catch(() => glowTex);
 cloudTex.colorSpace = THREE.SRGBColorSpace;
 {
   const tints = ['#5a3cff', '#ff4f9a', '#2fb5ff', '#9d5cff', '#ffb35a'];
@@ -148,8 +152,9 @@ setLoad('Waking the brain…');
 const brainUniforms = { uTime: { value: 0 }, uPulse: { value: 0 } };
 const brain = new THREE.Group(); scene.add(brain);
 {
-  const g = await gltf.loadAsync(window.__BRAIN_URL || ASSETS + 'brain.glb');
-  const mesh = g.scene.getObjectByProperty('type', 'Mesh');
+  const g = await within(gltf.loadAsync(window.__BRAIN_URL || ASSETS + 'brain.glb'), 30000).catch((e) => { console.warn('brain', e); return { scene: new THREE.Mesh(new THREE.IcosahedronGeometry(1, 6)) }; });
+  const mesh = g.scene.isMesh ? g.scene : g.scene.getObjectByProperty('type', 'Mesh');
+  if (!mesh.geometry.getAttribute('color')) mesh.geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Array(mesh.geometry.getAttribute('position').count * 3).fill(0.8), 3));
   const mat = new THREE.ShaderMaterial({
     uniforms: brainUniforms, vertexColors: true,
     vertexShader: `varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vCav;
