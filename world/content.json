@@ -1,0 +1,72 @@
+{
+  "_readme": "Everything the world shows comes from this file. Add a zone or an item and it appears in the world on the next load. style is hall, gallery or plaza. url is optional. ALL items below are placeholders until real content replaces them.",
+  "zones": [
+    {
+      "id": "web3edu", "name": "Web3Edu", "color": "#4f9dff", "style": "hall",
+      "items": [
+        { "title": "Courses", "sub": "Web3Edu", "body": "Placeholder. Web3 and AI courses will be listed here.", "url": "" },
+        { "title": "Concepts", "sub": "Web3Edu", "body": "Placeholder. Blockchain, wallets, LLMs, prompting and agents, explained." },
+        { "title": "Community", "sub": "Web3Edu", "body": "Placeholder. Where learners meet and ask questions." },
+        { "title": "Web3Weekly", "sub": "Newsletter", "body": "Placeholder. The Web3Weekly archive will live here." }
+      ]
+    },
+    {
+      "id": "projects", "name": "Projects", "color": "#ffb347", "style": "hall",
+      "items": [
+        { "title": "Project One", "sub": "Project", "body": "Placeholder project." },
+        { "title": "Project Two", "sub": "Project", "body": "Placeholder project." },
+        { "title": "Project Three", "sub": "Project", "body": "Placeholder project." }
+      ]
+    },
+    {
+      "id": "writing", "name": "Writing", "color": "#b57bff", "style": "gallery",
+      "items": [
+        { "title": "Essay One", "sub": "Article", "body": "Placeholder article." },
+        { "title": "Essay Two", "sub": "Article", "body": "Placeholder article." },
+        { "title": "Essay Three", "sub": "Article", "body": "Placeholder article." },
+        { "title": "Essay Four", "sub": "Article", "body": "Placeholder article." }
+      ]
+    },
+    {
+      "id": "publications", "name": "Publications", "color": "#ff6b8b", "style": "gallery",
+      "items": [
+        { "title": "Publication One", "sub": "Publication", "body": "Placeholder publication." },
+        { "title": "Publication Two", "sub": "Publication", "body": "Placeholder publication." },
+        { "title": "Publication Three", "sub": "Publication", "body": "Placeholder publication." }
+      ]
+    },
+    {
+      "id": "speaking", "name": "Speaking", "color": "#2fd38a", "style": "plaza",
+      "items": [
+        { "title": "Talk One", "sub": "Talk", "body": "Placeholder speaking event." },
+        { "title": "Talk Two", "sub": "Talk", "body": "Placeholder speaking event." },
+        { "title": "Talk Three", "sub": "Talk", "body": "Placeholder speaking event." },
+        { "title": "Talk Four", "sub": "Talk", "body": "Placeholder speaking event." }
+      ]
+    },
+    {
+      "id": "podcasts", "name": "Podcasts", "color": "#ff8a3d", "style": "plaza",
+      "items": [
+        { "title": "Podcast One", "sub": "Podcast", "body": "Placeholder podcast you hosted." },
+        { "title": "Podcast Two", "sub": "Podcast", "body": "Placeholder podcast you hosted." }
+      ]
+    },
+    {
+      "id": "books", "name": "Books", "color": "#ffd84d", "style": "gallery",
+      "items": [
+        { "title": "Book One", "sub": "Book", "body": "Placeholder book." },
+        { "title": "Book Two", "sub": "Book", "body": "Placeholder book." }
+      ]
+    },
+    {
+      "id": "builds", "name": "Builds", "color": "#3ed6e0", "style": "hall",
+      "items": [
+        { "title": "Build One", "sub": "Build", "body": "Placeholder previous build." },
+        { "title": "Build Two", "sub": "Build", "body": "Placeholder previous build." },
+        { "title": "Build Three", "sub": "Build", "body": "Placeholder previous build." },
+        { "title": "Build Four", "sub": "Build", "body": "Placeholder previous build." },
+        { "title": "Build Five", "sub": "Build", "body": "Placeholder previous build." }
+      ]
+    }
+  ]
+}
