@@ -825,11 +825,11 @@
   },
   {
    "id": "writing",
-   "name": "Writing",
+   "name": "Writing & Reflections",
    "color": "#b57bff",
-   "style": "gallery",
-   "blurb": "One of my articles, many of them written for the Qualoo community on LinkedIn, where I try to make sense of AI, Web3 and learning for people who are busy doing the work.",
-   "total": 12,
+   "style": "hall",
+   "blurb": "My writing and reflections: articles (many for the Qualoo community on LinkedIn), my Conscious Classroom blog (2016 to 2024), and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
+   "total": 215,
    "items": [
     {
      "title": "Qualoo Connects LinkedIn Articles (collection)",
@@ -837,6 +837,7 @@
      "area": "Qualoo",
      "date": "2026-11-07",
      "url": "",
+     "arm": 0,
      "block": 156,
      "hash": "14b1bc2c789ee4882dfbac8b88f3ee3c32d798e602ea66f2f71c2f7c98d3015c",
      "prev": "abf1d0512c48e44b1f220dc7506398fd1b4a9016e7ee0ef2c001fef4c50392ea"
@@ -847,6 +848,7 @@
      "area": "Qualoo",
      "date": "2025-01-01",
      "url": "",
+     "arm": 0,
      "block": 119,
      "hash": "07bfd4e0c484d7fec5243022f238399ea2611ef0b51f71366691b91e499da704",
      "prev": "898f91b689a7cc990ec53b1acd71d484ca7d10bb5217b3542f3a79c22cea84ec"
@@ -857,6 +859,7 @@
      "area": "Qualoo",
      "date": "2024-12-04",
      "url": "",
+     "arm": 0,
      "block": 116,
      "hash": "70c6c545a1b755c4d6303cd539203107c0c53501b1832085eeab9eb817a611d0",
      "prev": "9e5f22a43d6037ea06e1741d0203c7c95552cb4ca540cd08200b248e179a1350"
@@ -867,6 +870,7 @@
      "area": "Qualoo",
      "date": "2024-12-01",
      "url": "",
+     "arm": 0,
      "block": 115,
      "hash": "9e5f22a43d6037ea06e1741d0203c7c95552cb4ca540cd08200b248e179a1350",
      "prev": "9fca5503273001e711d6495eade41809fd5f91c17d7af9c97af3afc8a21b4c69"
@@ -877,6 +881,7 @@
      "area": "Qualoo",
      "date": "2024-10-21",
      "url": "",
+     "arm": 0,
      "block": 109,
      "hash": "5bcdc16e5776b3f07bb5f94a954a80c29e3b3bfb7fb0fe797c830d4f565170ae",
      "prev": "5ac3efe2bf63f6ac4989c94359187b26ee3c8fbc896944b32826b425497e61f3"
@@ -887,6 +892,7 @@
      "area": "Qualoo",
      "date": "2024-10-20",
      "url": "",
+     "arm": 0,
      "block": 108,
      "hash": "5ac3efe2bf63f6ac4989c94359187b26ee3c8fbc896944b32826b425497e61f3",
      "prev": "2624bd15e6a50712041b5324b35ea3768dc22a5c597370a84f7e81efd6d44372"
@@ -897,6 +903,7 @@
      "area": "Qualoo",
      "date": "2024-09-10",
      "url": "",
+     "arm": 0,
      "block": 104,
      "hash": "480f1aec3dfa40a55ba7444866537f13bd122ad0387bb8de6ffa428c54675be2",
      "prev": "98453f7e32ff5456891e208b7c8cef9bbc081a1e8437efbcc8c63ec182ca3c0b"
@@ -907,6 +914,7 @@
      "area": "Qualoo",
      "date": "2024-09-09",
      "url": "",
+     "arm": 0,
      "block": 103,
      "hash": "98453f7e32ff5456891e208b7c8cef9bbc081a1e8437efbcc8c63ec182ca3c0b",
      "prev": "e542a50d551415b51f6793548c333374f825e549b093857d900a6dacedd97e85"
@@ -917,6 +925,7 @@
      "area": "Qualoo",
      "date": "2024-09-01",
      "url": "",
+     "arm": 0,
      "block": 102,
      "hash": "e542a50d551415b51f6793548c333374f825e549b093857d900a6dacedd97e85",
      "prev": "d3132bb13c979984044a29838700dfa81ee77f1138d314eb7ff1ddbc6f8da3e3"
@@ -927,6 +936,7 @@
      "area": "Qualoo",
      "date": "2024-08-16",
      "url": "",
+     "arm": 0,
      "block": 99,
      "hash": "a58b4ceedd77c57dde349517496e3c5543b85bdefd7750cfd67b35da564e7489",
      "prev": "5e84ccea6d69d4a709cbfb2b2f0a65f34fcfd548680c3283266c295e859a05b2"
@@ -937,6 +947,7 @@
      "area": "Qualoo",
      "date": "2024-07-06",
      "url": "",
+     "arm": 0,
      "block": 97,
      "hash": "552fc734879eee784b0176533573d766dfd0a179d4814b0cc2b5ba9cbd5fc1cd",
      "prev": "7bbd1e6b3dd9a0a7983b5f6ada6375ef419d91a4ce4f7c26d7a6f508f3a56e39"
@@ -947,27 +958,18 @@
      "area": "Qualoo",
      "date": "2024-07-06",
      "url": "",
+     "arm": 0,
      "block": 98,
      "hash": "5e84ccea6d69d4a709cbfb2b2f0a65f34fcfd548680c3283266c295e859a05b2",
      "prev": "552fc734879eee784b0176533573d766dfd0a179d4814b0cc2b5ba9cbd5fc1cd"
-    }
-   ]
-  },
-  {
-   "id": "personal",
-   "name": "Personal Writing",
-   "color": "#7cf0c0",
-   "style": "hall",
-   "blurb": "Personal writing: my Conscious Classroom blog (2016 to 2024) and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
-   "total": 203,
-   "items": [
+    },
     {
      "title": "The 2024 Southeast Asia Blockchain Week 🇹🇭",
      "sub": "Blog post · 2024-05-05",
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2024-05-05",
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/the-2024-southeast-asia-blockchain-week-%f0%9f%87%b9%f0%9f%87%ad/",
-     "arm": 0,
+     "arm": 1,
      "block": 95,
      "hash": "de4f2b5784d576221f1bd53dc191030291b1aa68bb0a1199b72e651946bdbaf1",
      "prev": "2a17b9e8805f1d64bafb01e346dfe21e17f625475e85e8b5a8e46e4693c3d384"
@@ -978,7 +980,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2024-05-05",
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/network-effects-%f0%9f%93%b6/",
-     "arm": 0,
+     "arm": 1,
      "block": 94,
      "hash": "2a17b9e8805f1d64bafb01e346dfe21e17f625475e85e8b5a8e46e4693c3d384",
      "prev": "7741a3d9cdb9fbead3d2f59b2bf27a7ad755a16f7b3b2743d238895212bab871"
@@ -989,7 +991,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2024-05-05",
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/from-rekt-to-rescued-with-claimrecov/",
-     "arm": 0,
+     "arm": 1,
      "block": 93,
      "hash": "7741a3d9cdb9fbead3d2f59b2bf27a7ad755a16f7b3b2743d238895212bab871",
      "prev": "7b9ed6ea7d07060aa18c0a479e4182b495e72ac78f53276430e2fefa75b6af06"
@@ -1000,7 +1002,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2024-05-05",
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/token-2022-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 96,
      "hash": "7bbd1e6b3dd9a0a7983b5f6ada6375ef419d91a4ce4f7c26d7a6f508f3a56e39",
      "prev": "de4f2b5784d576221f1bd53dc191030291b1aa68bb0a1199b72e651946bdbaf1"
@@ -1011,7 +1013,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2024-02-11",
      "url": "https://consciousclassroom.wordpress.com/2024/02/11/web3-how-we-got-here/",
-     "arm": 0,
+     "arm": 1,
      "block": 87,
      "hash": "e0663c4465d4dfaf76d14e7cf640ace84f3e612623778cdf329cbc928d71f42c",
      "prev": "1ff3f54c335bc2b4e532e379399a472f19e17e5a6038eda8b09dbe3244784396"
@@ -1022,7 +1024,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2024-01-23",
      "url": "https://consciousclassroom.wordpress.com/2024/01/23/armada-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 86,
      "hash": "1ff3f54c335bc2b4e532e379399a472f19e17e5a6038eda8b09dbe3244784396",
      "prev": "43dbb973e42b9382e5cc97292e1a2d646ae9a2b1f9cd6c0472c293360a7edd0a"
@@ -1033,7 +1035,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-12-18",
      "url": "https://consciousclassroom.wordpress.com/2023/12/18/explain-it-to-me-like-im-5-impairment-loss/",
-     "arm": 0,
+     "arm": 1,
      "block": 85,
      "hash": "43dbb973e42b9382e5cc97292e1a2d646ae9a2b1f9cd6c0472c293360a7edd0a",
      "prev": "ead1b2ec44d0675e70e8c4ee8512b74a244a9bc2472e8fccc2d7cf31258acb9a"
@@ -1044,7 +1046,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-12-03",
      "url": "https://consciousclassroom.wordpress.com/2023/12/03/explain-it-to-me-like-im-5-the-bitcoin-halving/",
-     "arm": 0,
+     "arm": 1,
      "block": 83,
      "hash": "b6d931d6d4adcac33188a95ddf13b3858aaf6e1e7086708f404cbfe3223cc301",
      "prev": "c4b49f3b551a01990419c4aee53d75737baeb25cd69ff627646d98a942b47bd4"
@@ -1055,7 +1057,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-10-21",
      "url": "https://consciousclassroom.wordpress.com/2023/10/21/growing-web3edu-%f0%9f%8c%90-ecosystem-%f0%9f%8c%b1-%e2%88%9e/",
-     "arm": 0,
+     "arm": 1,
      "block": 80,
      "hash": "822811d1e8026acf63abed515cb8258299bf40ff1ba2f2844a1fe351d5e3e89e",
      "prev": "4df01beaa44db5a400b4bb275317128e7567464c68b5afcb808661832d20f3b1"
@@ -1066,7 +1068,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-10-15",
      "url": "https://consciousclassroom.wordpress.com/2023/10/15/gamifying-wellness-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 75,
      "hash": "ab1a1156f10dfe58ca6f36e0dcd6a13e6eee36680112a61defde52341eecc7b1",
      "prev": "8115836736a8102064e8180d9e21808137815ea15b50aa49b488e7a1f7df862a"
@@ -1077,7 +1079,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-10-10",
      "url": "https://consciousclassroom.wordpress.com/2023/10/10/embracing-agility-the-pros-of-cutting-through-red-tape-in-dynamic-working-environments/",
-     "arm": 0,
+     "arm": 1,
      "block": 70,
      "hash": "c2ab92bdab8cc18de4799c8bf663366e84163e381b43b353b881a73d44d37c7e",
      "prev": "b0a55527d1e66b2d48fefe54aeb91e6f4166c507c2b1dd9d7ed482b81bd774f5"
@@ -1088,7 +1090,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-10-07",
      "url": "https://consciousclassroom.wordpress.com/2023/10/07/embracing-change-why-universities-need-to-evolve-for-the-digital-age/",
-     "arm": 0,
+     "arm": 1,
      "block": 69,
      "hash": "b0a55527d1e66b2d48fefe54aeb91e6f4166c507c2b1dd9d7ed482b81bd774f5",
      "prev": "b9ee8292afeb7e75e961ae99e0bc9ca8470718106b75acd04700b9cc0bcbcc91"
@@ -1099,7 +1101,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-10-04",
      "url": "https://consciousclassroom.wordpress.com/2023/10/04/breaking-free-from-internet-woes-the-qualoo-revolution/",
-     "arm": 0,
+     "arm": 1,
      "block": 68,
      "hash": "b9ee8292afeb7e75e961ae99e0bc9ca8470718106b75acd04700b9cc0bcbcc91",
      "prev": "540daaa0806fe0dbc40f404d4202fc2aafcc168ee0971c2a45b7103d5df86135"
@@ -1110,7 +1112,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-10-02",
      "url": "https://consciousclassroom.wordpress.com/2023/10/02/explain-it-to-me-like-im-5-network-effects/",
-     "arm": 0,
+     "arm": 1,
      "block": 67,
      "hash": "540daaa0806fe0dbc40f404d4202fc2aafcc168ee0971c2a45b7103d5df86135",
      "prev": "ee98904e2c565898a635a8232dc4b62521ed9d2a4f885251edec5896b92eca54"
@@ -1121,7 +1123,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-09-26",
      "url": "https://consciousclassroom.wordpress.com/2023/09/26/the-benefits-of-web3-education/",
-     "arm": 0,
+     "arm": 1,
      "block": 62,
      "hash": "09cf517dbeafabf95eb5bda2d942acec01585b91b3816f1469bc823fa6eb427c",
      "prev": "01c23b2f246dc9ad652ffab07cb8cc165f506ed7b0eecdb6241edfd4aa3f6280"
@@ -1132,7 +1134,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-09-21",
      "url": "https://consciousclassroom.wordpress.com/2023/09/21/nfts-are-ded-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 61,
      "hash": "01c23b2f246dc9ad652ffab07cb8cc165f506ed7b0eecdb6241edfd4aa3f6280",
      "prev": "76936e6e567db32fad5f120a89747613ab4cc430a045d0699f0401609a576563"
@@ -1143,7 +1145,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-09-16",
      "url": "https://consciousclassroom.wordpress.com/2023/09/16/etfs-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 60,
      "hash": "76936e6e567db32fad5f120a89747613ab4cc430a045d0699f0401609a576563",
      "prev": "796114c8a72cfb88ab7ab7025da092b3a9de61eb590c4760437a7cd90e7e2f75"
@@ -1154,7 +1156,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-09-09",
      "url": "https://consciousclassroom.wordpress.com/2023/09/09/explain-nft-memberships-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 59,
      "hash": "796114c8a72cfb88ab7ab7025da092b3a9de61eb590c4760437a7cd90e7e2f75",
      "prev": "f3218a4bdece33ee204cb3f55660b99ba4aa9f032075759f4084d3a12d19c4ac"
@@ -1165,7 +1167,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-19",
      "url": "https://consciousclassroom.wordpress.com/2023/07/19/daos-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 58,
      "hash": "f3218a4bdece33ee204cb3f55660b99ba4aa9f032075759f4084d3a12d19c4ac",
      "prev": "ad392d02d94b60db5151110033d20d6af938eb2f7d86c877be16f3f4cd94cd25"
@@ -1176,7 +1178,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-17",
      "url": "https://consciousclassroom.wordpress.com/2023/07/17/proof-of-stake-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 57,
      "hash": "ad392d02d94b60db5151110033d20d6af938eb2f7d86c877be16f3f4cd94cd25",
      "prev": "c8273edf55682e3f750c5f963b79f8443999795dc259398fa9c1649d040f7d0d"
@@ -1187,7 +1189,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-16",
      "url": "https://consciousclassroom.wordpress.com/2023/07/16/gwei-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 56,
      "hash": "c8273edf55682e3f750c5f963b79f8443999795dc259398fa9c1649d040f7d0d",
      "prev": "bc18b3ef3ae5d22a0454012b34abebe40fda34e698c07ad6199ee0ddf358d91e"
@@ -1198,7 +1200,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-15",
      "url": "https://consciousclassroom.wordpress.com/2023/07/15/xrp-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 55,
      "hash": "bc18b3ef3ae5d22a0454012b34abebe40fda34e698c07ad6199ee0ddf358d91e",
      "prev": "afb663a6bb3ba584dae0c776d3ef9fc0146b866dc9d657b1dce6d5f6aabc645e"
@@ -1209,7 +1211,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-14",
      "url": "https://consciousclassroom.wordpress.com/2023/07/14/tokenization-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 54,
      "hash": "afb663a6bb3ba584dae0c776d3ef9fc0146b866dc9d657b1dce6d5f6aabc645e",
      "prev": "bad5e8eafc14ab9eee494209fb3b1547dd134eee8c48940ec6787cda17d3b236"
@@ -1220,7 +1222,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-13",
      "url": "https://consciousclassroom.wordpress.com/2023/07/13/cbdcs-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 53,
      "hash": "bad5e8eafc14ab9eee494209fb3b1547dd134eee8c48940ec6787cda17d3b236",
      "prev": "1c6aa67df6a631b303c4e9b3388ab4dcb5fbcfd9ad7d61b8beac5de9aa556741"
@@ -1231,7 +1233,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-12",
      "url": "https://consciousclassroom.wordpress.com/2023/07/12/solona-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 52,
      "hash": "1c6aa67df6a631b303c4e9b3388ab4dcb5fbcfd9ad7d61b8beac5de9aa556741",
      "prev": "2507d058fcb909aa4133c8203912a9db228bcbe383ca734ebb1888353bd38c63"
@@ -1242,7 +1244,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-11",
      "url": "https://consciousclassroom.wordpress.com/2023/07/11/eth-smart-contracts-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 51,
      "hash": "2507d058fcb909aa4133c8203912a9db228bcbe383ca734ebb1888353bd38c63",
      "prev": "bff04e95e73f311b57f77bd65593414bc5c420bae39c05469ad6bfe750190fdb"
@@ -1253,7 +1255,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-09",
      "url": "https://consciousclassroom.wordpress.com/2023/07/09/cultivating-creativity-in-the-age-of-the-algorithm/",
-     "arm": 0,
+     "arm": 1,
      "block": 50,
      "hash": "bff04e95e73f311b57f77bd65593414bc5c420bae39c05469ad6bfe750190fdb",
      "prev": "c0a1d0f2c033fd5511277247e73d5f2244a4cf191bc60b8c0bfb070a53979762"
@@ -1264,7 +1266,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-09",
      "url": "https://consciousclassroom.wordpress.com/2023/07/09/bitcoin-mining-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 49,
      "hash": "c0a1d0f2c033fd5511277247e73d5f2244a4cf191bc60b8c0bfb070a53979762",
      "prev": "34456c07c65cca5d29ce5016cfb9dd37d857fcfae66c5978a54434f4433294d1"
@@ -1275,7 +1277,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-08",
      "url": "https://consciousclassroom.wordpress.com/2023/07/08/work-flowleveraging-altered-states/",
-     "arm": 0,
+     "arm": 1,
      "block": 48,
      "hash": "34456c07c65cca5d29ce5016cfb9dd37d857fcfae66c5978a54434f4433294d1",
      "prev": "ce2c18bff2d80812d93b18b4a9c6fbc03d5f1eda2acedd1a502390a918f663bd"
@@ -1286,7 +1288,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-07",
      "url": "https://consciousclassroom.wordpress.com/2023/07/07/hashrate-explain-it-to-me-like-im-5/",
-     "arm": 0,
+     "arm": 1,
      "block": 47,
      "hash": "ce2c18bff2d80812d93b18b4a9c6fbc03d5f1eda2acedd1a502390a918f663bd",
      "prev": "e22823709beb8b829cdca3a407c4fe6e5ec52f322e4592219a24b34712f60e0a"
@@ -1297,7 +1299,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-04",
      "url": "https://consciousclassroom.wordpress.com/2023/07/04/3329/",
-     "arm": 0,
+     "arm": 1,
      "block": 46,
      "hash": "e22823709beb8b829cdca3a407c4fe6e5ec52f322e4592219a24b34712f60e0a",
      "prev": "7a089cbce30a601db5a254494858a94aee5f6fe65ef4ebba71dee9bebc4a179f"
@@ -1308,7 +1310,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-04",
      "url": "https://consciousclassroom.wordpress.com/2023/07/04/the-blockchain-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 45,
      "hash": "7a089cbce30a601db5a254494858a94aee5f6fe65ef4ebba71dee9bebc4a179f",
      "prev": "e78f67022e1faf2894d9dac2d37ec887aa26ccbe9bbe5cc6f7d722acc2df19ce"
@@ -1319,7 +1321,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-03",
      "url": "https://consciousclassroom.wordpress.com/2023/07/03/dapps-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 44,
      "hash": "e78f67022e1faf2894d9dac2d37ec887aa26ccbe9bbe5cc6f7d722acc2df19ce",
      "prev": "768573d5867f6a0f94272cc1097dec19e888285bbd463ff4227e7835729f30c2"
@@ -1330,7 +1332,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-07-01",
      "url": "https://consciousclassroom.wordpress.com/2023/07/01/usdt-tether-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 43,
      "hash": "768573d5867f6a0f94272cc1097dec19e888285bbd463ff4227e7835729f30c2",
      "prev": "fa1d991125493c9156cb982218fddff27d85f08b83ab548487eee8053a3fc8ae"
@@ -1341,7 +1343,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-06-30",
      "url": "https://consciousclassroom.wordpress.com/2023/06/30/oncyber-metaverse-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 42,
      "hash": "fa1d991125493c9156cb982218fddff27d85f08b83ab548487eee8053a3fc8ae",
      "prev": "71e637d73a3ccbf045e83bfa7dbc94f0cf5be6f51a4c9685ffacf9a3d59a9412"
@@ -1352,7 +1354,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-06-28",
      "url": "https://consciousclassroom.wordpress.com/2023/06/28/the-bitcoin-halving-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 41,
      "hash": "71e637d73a3ccbf045e83bfa7dbc94f0cf5be6f51a4c9685ffacf9a3d59a9412",
      "prev": "541ff4c9abc0a93c1e3aa7573af7d9f75ec45a7324a45344d10c951c26b1c3db"
@@ -1363,7 +1365,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-06-26",
      "url": "https://consciousclassroom.wordpress.com/2023/06/26/daos-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 40,
      "hash": "541ff4c9abc0a93c1e3aa7573af7d9f75ec45a7324a45344d10c951c26b1c3db",
      "prev": "24b53647425de9791f6728ad27f5854fff51594b9d93d891efa03d9673c0bd95"
@@ -1374,7 +1376,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-06-22",
      "url": "https://consciousclassroom.wordpress.com/2023/06/22/the-global-liquidity-crisis-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 39,
      "hash": "24b53647425de9791f6728ad27f5854fff51594b9d93d891efa03d9673c0bd95",
      "prev": "bc3b23f02f7f2ce93628311b78de32a90edc81010fe5a5b7faffe84706719060"
@@ -1385,7 +1387,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "2023-06-21",
      "url": "https://consciousclassroom.wordpress.com/2023/06/21/the-blackrock-bitcoin-etf-explain-it-to-me-like-im/",
-     "arm": 0,
+     "arm": 1,
      "block": 38,
      "hash": "bc3b23f02f7f2ce93628311b78de32a90edc81010fe5a5b7faffe84706719060",
      "prev": "ae23af66a898b4d640a19e0e7c3fd2a6066bcbc42e780fd5df3bea5cd7344a3a"
@@ -1396,7 +1398,7 @@
      "area": "Conscious Classroom blog (WordPress)",
      "date": "",
      "url": "https://consciousclassroom.wordpress.com",
-     "arm": 0
+     "arm": 1
     },
     {
      "title": "The Art of Journalism",
@@ -1404,7 +1406,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2018-10-31",
      "url": "https://theartofassimilating.wordpress.com/2018/10/31/the-art-of-journalism/",
-     "arm": 1,
+     "arm": 2,
      "block": 18,
      "hash": "b34420106c0699095ab6104cd8b45ffdc2eb99acf08d680ccce6f88a8893303a",
      "prev": "5108cec2e24e44fbe8f82ac50220b97a2766e1a567fd80dd164628b79881a2fc"
@@ -1417,7 +1419,7 @@
      "url": "https://theartofassimilating.wordpress.com/2017/10/29/tour-istanbul/",
      "lat": 41.01,
      "lon": 28.98,
-     "arm": 1,
+     "arm": 2,
      "block": 17,
      "hash": "5108cec2e24e44fbe8f82ac50220b97a2766e1a567fd80dd164628b79881a2fc",
      "prev": "954d5fe478e301f98a9028b9301b2ee88238323deded7eabda8413fb0bc1ae7e"
@@ -1428,7 +1430,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2017-09-28",
      "url": "https://theartofassimilating.wordpress.com/2017/09/28/the-most-instagrammable-city-in-the-world-2/",
-     "arm": 1,
+     "arm": 2,
      "block": 16,
      "hash": "954d5fe478e301f98a9028b9301b2ee88238323deded7eabda8413fb0bc1ae7e",
      "prev": "eeb8e3625bd2f04a117ba17dca6c0c08937d2814e1a94096a4102fb6911d67b1"
@@ -1439,7 +1441,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2017-09-23",
      "url": "https://theartofassimilating.wordpress.com/2017/09/23/my-first-passport/",
-     "arm": 1,
+     "arm": 2,
      "block": 15,
      "hash": "eeb8e3625bd2f04a117ba17dca6c0c08937d2814e1a94096a4102fb6911d67b1",
      "prev": "84cfed3161e2cc546700d40adeef94c03adb8ca0a5e24aaba38c55b67c39c114"
@@ -1450,7 +1452,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2017-09-09",
      "url": "https://theartofassimilating.wordpress.com/2017/09/09/f-a-i-l-our-summer-blogging-series-16/",
-     "arm": 1,
+     "arm": 2,
      "block": 14,
      "hash": "84cfed3161e2cc546700d40adeef94c03adb8ca0a5e24aaba38c55b67c39c114",
      "prev": "f7960e92e963522de70f1a4fa8e2a6c627d663d771acd7a76ae6af184c76ec9e"
@@ -1461,7 +1463,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2017-09-05",
      "url": "https://theartofassimilating.wordpress.com/2017/09/05/were-back/",
-     "arm": 1,
+     "arm": 2,
      "block": 12,
      "hash": "b2e779265741535ed39c4ad1f926d79fafa3333547662c1aa733de4a7aa29875",
      "prev": "1e2255692cd313a40244c95337e56f56cda3038c28151278e0b9e29ed2980f07"
@@ -1472,7 +1474,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2017-09-05",
      "url": "https://theartofassimilating.wordpress.com/2017/09/05/what-a-different-look-at-language/",
-     "arm": 1,
+     "arm": 2,
      "block": 13,
      "hash": "f7960e92e963522de70f1a4fa8e2a6c627d663d771acd7a76ae6af184c76ec9e",
      "prev": "b2e779265741535ed39c4ad1f926d79fafa3333547662c1aa733de4a7aa29875"
@@ -1483,7 +1485,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2016-06-17",
      "url": "https://theartofassimilating.wordpress.com/2016/06/17/50-50-summer-vlogging-series/",
-     "arm": 1,
+     "arm": 2,
      "block": 11,
      "hash": "1e2255692cd313a40244c95337e56f56cda3038c28151278e0b9e29ed2980f07",
      "prev": "254284369a34ca05547eb0f45d3fdc9da311317a195781a9781bf83510e7f689"
@@ -1496,7 +1498,7 @@
      "url": "https://theartofassimilating.wordpress.com/2016/01/21/bagan-myanmar/",
      "lat": 21.17,
      "lon": 94.86,
-     "arm": 1,
+     "arm": 2,
      "block": 9,
      "hash": "f3efee5c23d9029f4242e335f5b927aed55c98b802ea517d21d2b639cbea6c09",
      "prev": "1d1c13d00d06949ca3340c176de06f046a17fc0e9f059ca98b27545ed93ecd1e"
@@ -1509,7 +1511,7 @@
      "url": "https://theartofassimilating.wordpress.com/2016/01/21/yangon-myanmar/",
      "lat": 16.84,
      "lon": 96.17,
-     "arm": 1,
+     "arm": 2,
      "block": 10,
      "hash": "254284369a34ca05547eb0f45d3fdc9da311317a195781a9781bf83510e7f689",
      "prev": "f3efee5c23d9029f4242e335f5b927aed55c98b802ea517d21d2b639cbea6c09"
@@ -1522,7 +1524,7 @@
      "url": "https://theartofassimilating.wordpress.com/2015/12/19/float-on-part-2-float-or-bust/",
      "lat": 17.41,
      "lon": 102.79,
-     "arm": 1,
+     "arm": 2,
      "block": 7,
      "hash": "e7158c7b09f362256a89ba42db955088c6c79894021e8d913acb4143b226cac1",
      "prev": "2f732140a75bb3e15c85cc9ca80a2e3f08a12247d792240391f1794a1c464665"
@@ -1535,7 +1537,7 @@
      "url": "https://theartofassimilating.wordpress.com/2015/12/19/float-on/",
      "lat": 17.41,
      "lon": 102.79,
-     "arm": 1,
+     "arm": 2,
      "block": 8,
      "hash": "1d1c13d00d06949ca3340c176de06f046a17fc0e9f059ca98b27545ed93ecd1e",
      "prev": "e7158c7b09f362256a89ba42db955088c6c79894021e8d913acb4143b226cac1"
@@ -1546,7 +1548,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2015-11-10",
      "url": "https://theartofassimilating.wordpress.com/2015/11/10/18-alternative-date-ideas-around-the-world/",
-     "arm": 1,
+     "arm": 2,
      "block": 6,
      "hash": "2f732140a75bb3e15c85cc9ca80a2e3f08a12247d792240391f1794a1c464665",
      "prev": "46258c47a2d7266c588810329aed6f12d8c3dc97ed17056f53b6764e15691892"
@@ -1559,7 +1561,7 @@
      "url": "https://theartofassimilating.wordpress.com/2015/11/08/24-hours-in-dubai-uae/",
      "lat": 25.2,
      "lon": 55.27,
-     "arm": 1,
+     "arm": 2,
      "block": 5,
      "hash": "46258c47a2d7266c588810329aed6f12d8c3dc97ed17056f53b6764e15691892",
      "prev": "e2830090cfe7ea1f78ddaf753d366c7211ecd204171837eef14c5a74b369ea6e"
@@ -1570,7 +1572,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2015-11-01",
      "url": "https://theartofassimilating.wordpress.com/2015/11/01/2015-the-year-in-review/",
-     "arm": 1,
+     "arm": 2,
      "block": 3,
      "hash": "559bc1f930730d2b0bdd33365f9c5ff9eb09ebdd6894acdcac942ec19c44af05",
      "prev": "ae2a7b431430af0d1e9452d5c0c15cb823eb5d1ee0a43391245845a7c260f8a8"
@@ -1583,7 +1585,7 @@
      "url": "https://theartofassimilating.wordpress.com/2015/11/01/mui-ne-vietnam/",
      "lat": 10.93,
      "lon": 108.29,
-     "arm": 1,
+     "arm": 2,
      "block": 4,
      "hash": "e2830090cfe7ea1f78ddaf753d366c7211ecd204171837eef14c5a74b369ea6e",
      "prev": "559bc1f930730d2b0bdd33365f9c5ff9eb09ebdd6894acdcac942ec19c44af05"
@@ -1594,7 +1596,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2015-08-31",
      "url": "https://theartofassimilating.wordpress.com/2015/08/31/top-50-adventures/",
-     "arm": 1,
+     "arm": 2,
      "block": 2,
      "hash": "ae2a7b431430af0d1e9452d5c0c15cb823eb5d1ee0a43391245845a7c260f8a8",
      "prev": "94f60836cd87ce738c477cb257bc25204a2cb63dc9daddec543c18f44b025bed"
@@ -1605,7 +1607,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2015-08-31",
      "url": "https://theartofassimilating.wordpress.com/2015/08/31/eastern-yearns-western-concerns/",
-     "arm": 1,
+     "arm": 2,
      "block": 1,
      "hash": "94f60836cd87ce738c477cb257bc25204a2cb63dc9daddec543c18f44b025bed",
      "prev": "bf84ff64f8ec2a034fc86b82db10909ba8a120291a564a8b1e53a5f43fddb521"
@@ -1616,7 +1618,7 @@
      "area": "The Art of Assimilating (travel brand)",
      "date": "2015-08-31",
      "url": "https://theartofassimilating.wordpress.com/2015/08/31/30-by-30/",
-     "arm": 1,
+     "arm": 2,
      "block": 0,
      "hash": "bf84ff64f8ec2a034fc86b82db10909ba8a120291a564a8b1e53a5f43fddb521",
      "prev": "0000000000000000000000000000000000000000000000000000000000000000"
@@ -1750,7 +1752,7 @@
   },
   {
    "id": "builds",
-   "name": "Builds",
+   "name": "Projects",
    "color": "#3ed6e0",
    "style": "hall",
    "blurb": "Something I built, often with AI as my pair. I make things to learn how they work, then share them so others can too.",
