@@ -1623,17 +1623,17 @@
    "name": "Published & Featured",
    "color": "#ffb86b",
    "style": "gallery",
-   "total": 2,
+   "total": 3,
    "items": [
     {
-     "title": "The metaverse and gamification: a new era in health and wellness",
-     "sub": "Publication · 2025-12",
+     "title": "HackerNoon: When Everyone Looks Qualified, Who Actually Is?",
+     "sub": "Feature · 2026-11-26",
      "area": "Published & Featured",
-     "date": "2025-12",
-     "url": "https://doi.org/10.1016/j.glohj.2025.11.007",
-     "block": 130,
-     "hash": "ef2d575bdce9b203",
-     "prev": "f268ac8be640ad6e"
+     "date": "2026-11-26",
+     "url": "https://hackernoon.com/when-everyone-looks-qualified-who-actually-is",
+     "block": 162,
+     "hash": "cf7df01152c56e64",
+     "prev": "cf7e2ab7ce1f48e3"
     },
     {
      "title": "Red Lion: Meet Nick, multi-talented artist and educator",
@@ -1644,6 +1644,16 @@
      "block": 25,
      "hash": "4d7e65be005c52f3",
      "prev": "714a28cfe8aded0a"
+    },
+    {
+     "title": "The metaverse and gamification: a new era in health and wellness",
+     "sub": "Publication · 2025-12",
+     "area": "Published & Featured",
+     "date": "2025-12",
+     "url": "https://doi.org/10.1016/j.glohj.2025.11.007",
+     "block": 130,
+     "hash": "ef2d575bdce9b203",
+     "prev": "f268ac8be640ad6e"
     }
    ]
   },

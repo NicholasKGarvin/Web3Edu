@@ -660,7 +660,7 @@ if (STILL) {
     } else {
       $('p-end-t').innerHTML = 'Explore it <span>yourself</span>';
       $('p-end-p').textContent = 'Scan the code to fly through every piece of work, or make a universe of your own.';
-      $('p-end-links').innerHTML = '<div><b>Book</b> · Designing for AGENCY, on Amazon</div><div><b>Newsletter</b> · Web3Weekly, 88 issues · consciousconcepts.substack.com</div><div><b>X</b> · @NicholasKGarvin · 11,000 followers</div><div><b>LinkedIn</b> · 13,000+ followers</div><div><b>Web</b> · nicholaskgarvin.github.io/Web3Edu</div>';
+      $('p-end-links').innerHTML = '<div><b>Book</b> · Designing for AGENCY, on Amazon</div><div><b>Newsletter</b> · Web3Weekly, 88 issues · consciousconcepts.substack.com</div><div><b>X</b> · @NicholasKGarvin · 11,000 followers</div><div><b>LinkedIn</b> · in/nick-garvin · 13,000+ followers</div><div><b>Web</b> · nicholaskgarvin.github.io/Web3Edu</div>';
     }
   }
   function show(i) {
