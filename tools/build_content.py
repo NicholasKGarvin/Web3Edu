@@ -29,14 +29,13 @@ ZONES = [
     ("web3weekly", "Web3Weekly", "#4f9dff", "hall", {"newsletter issue", "newsletter draft", "compilation"}),
     ("podcasts", "Podcasts", "#ff4d6d", "gallery", {"podcast"}),
     ("speaking", "Talks & Workshops", "#2fd38a", "plaza", {"speaking"}),  # Nick (2026-12-02): speaking + workshops in one galaxy
-    ("writing", "Writing", "#b57bff", "gallery", {"article"}),
-    # Nick (2026-12-02): the blog and the travel blog were both personal writing, so one galaxy
-    # with two clusters (ARMS below keeps each source on its own arm)
-    ("personal", "Personal Writing", "#7cf0c0", "hall", {"blog post", "travel"}),
+    # Nick (2026-12-02): articles, the Conscious Classroom blog and the travel blog are one galaxy,
+    # "Writing & Reflections", with one cluster each (ARMS below)
+    ("writing", "Writing & Reflections", "#b57bff", "hall", {"article", "blog post", "travel"}),
     # Nick (2026-12-02): his one book, Designing for AGENCY, is the centrepiece of Published & Featured
     ("featured", "Published & Featured", "#ffb86b", "gallery", {"book", "publication", "feature"}),
     ("web3art", "Web3 Builds & Art", "#ff6fd8", "gallery", {"nft art", "metaverse world"}),
-    ("builds", "Builds", "#3ed6e0", "hall", {"build / project"}),
+    ("builds", "Projects", "#3ed6e0", "hall", {"build / project"}),
     ("courses", "Courses", "#9bff5a", "plaza", {"course"}),
 ]
 
@@ -45,8 +44,7 @@ BLURBS = {
     "web3weekly": "This is one issue of Web3Weekly, the newsletter I've written since 2022 on Web3, AI and building with agency. Each one is me thinking out loud about what's changing and what it means for people who learn and build.",
     "podcasts": "From the live shows and podcasts I've hosted, and the times other people kindly had me on theirs. I love a real conversation more than a polished script.",
     "speaking": "From the talks, panels and workshops I've led or moderated, in person and online. My favourite part is always the room: the questions people bring.",
-    "writing": "One of my articles, many of them written for the Qualoo community on LinkedIn, where I try to make sense of AI, Web3 and learning for people who are busy doing the work.",
-    "personal": "Personal writing: my Conscious Classroom blog (2016 to 2024) and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
+    "writing": "My writing and reflections: articles (many for the Qualoo community on LinkedIn), my Conscious Classroom blog (2016 to 2024), and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
     "featured": "Work published by others, and pieces other people wrote about me. Designing for AGENCY, my book, sits at the centre.",
     "web3art": "Art and worlds I made: NFT collections, drops and metaverse spaces. This is the playful side of my Web3 work.",
     "builds": "Something I built, often with AI as my pair. I make things to learn how they work, then share them so others can too.",
@@ -54,7 +52,7 @@ BLURBS = {
 }
 
 # Zones that keep each catalog type as its own cluster: type -> arm number
-ARMS = {"personal": {"blog post": 0, "travel": 1}}
+ARMS = {"writing": {"article": 0, "blog post": 1, "travel": 2}}
 
 # Pins on the travel globe: places named as "Place: City, Country" in a row's notes.
 PLACES = {
