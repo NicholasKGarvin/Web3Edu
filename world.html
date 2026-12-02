@@ -26,11 +26,22 @@
     #card .note { font-size:12px; color:#888; margin-bottom:18px; }
     #card .btn { display:none; font-weight:700; color:#000; background:#fff; padding:8px 18px; border-radius:8px; text-decoration:none; margin-right:8px; }
     #card button { font:inherit; background:#fff; color:#000; border:0; border-radius:8px; padding:8px 18px; cursor:pointer; font-weight:700; }
-    #pad { position:fixed; left:16px; bottom:16px; display:none; grid-template-columns:repeat(3,56px); grid-template-rows:repeat(2,56px); gap:6px; }
-    #pad button { font-size:22px; background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:12px; touch-action:none; user-select:none; -webkit-user-select:none; }
-    #pad .up { grid-column:2; grid-row:1; } #pad .left { grid-column:1; grid-row:2; } #pad .down { grid-column:2; grid-row:2; } #pad .right { grid-column:3; grid-row:2; }
-    @media (max-width:600px) { #zone { top:auto; bottom:150px; } }
-    @media (pointer:coarse) { #pad { display:grid; } #hud .desk { display:none; } }
+    #hud span { display:block; opacity:.85; font-size:13px; }
+    #crosshair { position:fixed; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:#fff; box-shadow:0 0 6px #7fd4ff; display:none; pointer-events:none; }
+    body.locked #crosshair { display:block; }
+    #prompt { position:fixed; left:50%; bottom:110px; transform:translateX(-50%); display:flex; gap:10px; align-items:center; background:rgba(8,10,18,.8); border:1px solid rgba(127,212,255,.5); padding:8px 14px; border-radius:12px; font-size:15px; opacity:0; transition:opacity .2s; pointer-events:none; max-width:calc(100vw - 64px); }
+    #prompt b { background:#7fd4ff; color:#000; border-radius:6px; padding:2px 8px; font-size:13px; }
+    #toast { position:fixed; left:50%; top:64px; transform:translateX(-50%); font-size:22px; font-weight:700; text-shadow:0 0 12px rgba(127,212,255,.8); opacity:0; transition:opacity .4s; pointer-events:none; }
+    #minimap { position:fixed; right:16px; bottom:16px; width:180px; height:180px; pointer-events:none; }
+    #legend { position:fixed; right:16px; bottom:204px; display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+    #legend button { font:inherit; font-size:12px; color:#fff; background:rgba(8,10,18,.7); border:1px solid; border-radius:8px; padding:3px 8px; cursor:pointer; }
+    #legend button:hover { background:rgba(255,255,255,.15); }
+    #stick { position:fixed; width:120px; height:120px; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(255,255,255,.06); display:none; pointer-events:none; }
+    #knob { position:absolute; left:36px; top:36px; width:48px; height:48px; border-radius:50%; background:rgba(127,212,255,.6); }
+    #tbtns { position:fixed; right:16px; bottom:210px; display:none; flex-direction:column; gap:10px; }
+    #tbtns button { width:64px; height:64px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(8,10,18,.6); color:#fff; font:inherit; font-weight:700; touch-action:none; user-select:none; -webkit-user-select:none; }
+    @media (max-width:600px) { #zone { top:auto; bottom:200px; } #minimap { width:120px; height:120px; } #legend { display:none; } #hud span { display:none; } #hud span.touch { display:block; } }
+    @media (pointer:coarse) { #tbtns { display:flex; } #legend { display:none; } #hud .desk { display:none; } #prompt { bottom:150px; } }
     @media (pointer:fine) { #hud .touch { display:none; } }
     #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; font-size:18px; background:#000; }
   </style>
@@ -38,18 +49,19 @@
 <body>
   <div id="loading">Loading the world…</div>
   <div id="hud">
-    <b>Nick's Virtual Brain</b><br>
-    <span class="desk">WASD or arrow keys to walk · drag to look · click a panel to open it</span>
-    <span class="touch">Arrows to walk · drag to look · tap a panel to open it</span>
+    <b>Nick's Virtual Brain</b>
+    <span class="desk">Click to grab the mouse · WASD move · Shift sprint · Space jump · F hoverboard · E open · 1-9 travel · Esc frees the mouse</span>
+    <span class="touch">Left thumb moves · drag right side to look · tap a panel to open it</span>
   </div>
   <div id="zone"></div>
   <a id="back" href="index.html">← Home</a>
-  <div id="pad">
-    <button class="up" data-k="f">▲</button>
-    <button class="left" data-k="l">◀</button>
-    <button class="down" data-k="b">▼</button>
-    <button class="right" data-k="r">▶</button>
-  </div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <canvas id="minimap" width="180" height="180"></canvas>
+  <div id="legend"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tbtns"><button id="b-use">Use</button><button id="b-board">Board</button><button id="b-jump">Jump</button></div>
   <div id="modal" role="dialog" aria-modal="true">
     <div id="card">
       <span class="tag" id="m-tag"></span>

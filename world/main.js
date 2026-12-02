@@ -717,61 +717,172 @@ const blocks = [];
 }
 
 // ---------------------------------------------------------------------------
-// Player movement and looking
+// City skyline: lit towers beyond the edge of the world, so it feels like a place
 // ---------------------------------------------------------------------------
-const player = { pos: new THREE.Vector3(0, 0, 7), yaw: 0, pitch: 0.16, r: 0.4 };
+{
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 64, 128);
+  for (let y = 4; y < 128; y += 8) for (let x = 4; x < 64; x += 8) {
+    if (Math.random() < 0.38) {
+      g.fillStyle = ['#ffd9a0', '#9fd0ff', '#ffffff', '#ffb36b'][Math.floor(Math.random() * 4)];
+      g.globalAlpha = 0.4 + Math.random() * 0.6;
+      g.fillRect(x, y, 4, 5);
+    }
+  }
+  g.globalAlpha = 1;
+  const win = new THREE.CanvasTexture(c);
+  win.colorSpace = THREE.SRGBColorSpace;
+  win.wrapS = win.wrapT = THREE.RepeatWrapping;
+  win.repeat.set(2, 3);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x0a0c14, roughness: 0.4, metalness: 0.6, emissive: 0xffffff, emissiveMap: win, emissiveIntensity: 0.9 });
+  const n = HIGH ? 260 : 140;
+  const towers = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, n);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, r = WORLD_R + 18 + Math.random() * 70;
+    const h = 12 + Math.pow(Math.random(), 2) * 90, w = 6 + Math.random() * 12;
+    p.set(Math.cos(a) * r, h / 2, Math.sin(a) * r);
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * Math.PI);
+    sc.set(w, h, w * (0.6 + Math.random() * 0.8));
+    towers.setMatrixAt(i, m4.compose(p, q, sc));
+  }
+  scene.add(towers);
+  // red aircraft lights on the tallest towers
+  const beacons = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: new THREE.Color(3, 0.4, 0.4), size: 3, sizeAttenuation: false, toneMapped: false }));
+  const bp = [];
+  for (let i = 0; i < n; i++) { towers.getMatrixAt(i, m4); m4.decompose(p, q, sc); if (sc.y > 60) bp.push(p.x, sc.y + 0.5, p.z); }
+  beacons.geometry.setAttribute('position', new THREE.Float32BufferAttribute(bp, 3));
+  scene.add(beacons);
+}
+
+// ---------------------------------------------------------------------------
+// The player: a third-person avatar with walk, sprint, jump and a hoverboard
+// ---------------------------------------------------------------------------
+const ACCENT = 0x7fd4ff;
+const avatar = (() => {
+  const root = new THREE.Group();
+  const suit = new THREE.MeshStandardMaterial({ color: 0x1b2030, roughness: 0.35, metalness: 0.6 });
+  const skin = new THREE.MeshStandardMaterial({ color: 0xd9dde8, roughness: 0.3, metalness: 0.2 });
+  const glow = glowMat(ACCENT, 2.2);
+  const part = (geo, mat, x, y, z, parent = root) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = HIGH; parent.add(m); return m; };
+  const body = new THREE.Group(); root.add(body);
+  part(new THREE.CapsuleGeometry(0.26, 0.5, 6, 12), suit, 0, 1.15, 0, body);
+  part(new THREE.BoxGeometry(0.36, 0.05, 0.3), glow, 0, 1.0, 0, body);          // belt light
+  const head = part(new THREE.SphereGeometry(0.2, 20, 14), skin, 0, 1.72, 0, body);
+  part(new THREE.BoxGeometry(0.3, 0.08, 0.12), glow, 0, 1.74, -0.15, body);     // visor
+  const limb = (x, y, len, w, mat) => {
+    const pivot = new THREE.Group(); pivot.position.set(x, y, 0); body.add(pivot);
+    part(new THREE.CapsuleGeometry(w, len, 4, 8), mat, 0, -len / 2 - w, 0, pivot);
+    return pivot;
+  };
+  const armL = limb(-0.36, 1.45, 0.42, 0.08, suit), armR = limb(0.36, 1.45, 0.42, 0.08, suit);
+  const legL = limb(-0.14, 0.82, 0.5, 0.1, suit), legR = limb(0.14, 0.82, 0.5, 0.1, suit);
+  part(new THREE.SphereGeometry(0.05, 8, 6), glow, -0.36, 0.9, 0, body);
+  part(new THREE.SphereGeometry(0.05, 8, 6), glow, 0.36, 0.9, 0, body);
+  // hoverboard
+  const board = new THREE.Group();
+  const deck = part(new THREE.BoxGeometry(0.55, 0.07, 1.5), new THREE.MeshStandardMaterial({ color: 0x10131c, roughness: 0.2, metalness: 0.8 }), 0, 0, 0, board);
+  part(new THREE.BoxGeometry(0.5, 0.02, 1.4), glowMat(0xff5fcf, 2.5), 0, -0.05, 0, board);
+  const thrust = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite, color: new THREE.Color(2.5, 0.6, 2), blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  thrust.scale.set(1.6, 0.6, 1); thrust.position.y = -0.12; board.add(thrust);
+  board.position.y = 0.25; board.visible = false;
+  root.add(board);
+  scene.add(root);
+  return { root, body, head, armL, armR, legL, legR, board, deck };
+})();
+
+const player = {
+  pos: new THREE.Vector3(0, 0, 8), vel: new THREE.Vector3(), vy: 0, ground: true,
+  heading: Math.PI, camYaw: 0, camPitch: 0.28, camDist: 6.5, riding: false, r: 0.45, phase: 0,
+};
 const keys = new Set();
-const SPEED = 6.5;
 const modal = document.getElementById('modal');
+const canvas = renderer.domElement;
+
+const promptEl = document.getElementById('prompt');
+const toastEl = document.getElementById('toast');
+let toastTimer = 0;
+function toast(t) { toastEl.textContent = t; toastEl.style.opacity = 1; clearTimeout(toastTimer); toastTimer = setTimeout(() => (toastEl.style.opacity = 0), 1800); }
+
+function toggleBoard() {
+  player.riding = !player.riding;
+  avatar.board.visible = player.riding;
+  toast(player.riding ? 'Hoverboard on · F to step off' : 'Walking');
+}
+function jump() { if (player.ground) { player.vy = player.riding ? 9 : 7.5; player.ground = false; } }
+
+// fast travel: 1-9 jumps to a zone's entrance, 0 back to the logo
+function travel(i) {
+  let target, look;
+  if (i === 0) { target = new THREE.Vector3(0, 0, 8); look = new THREE.Vector3(); }
+  else {
+    const z = ZONES[i - 1]; if (!z) return;
+    const dir = z.center.clone().normalize();
+    target = z.center.clone().addScaledVector(dir, -(z.radius + 2)); look = z.center;
+  }
+  player.pos.copy(target); player.vel.set(0, 0, 0);
+  player.camYaw = Math.atan2(-(look.x - target.x), -(look.z - target.z));
+  player.heading = player.camYaw;
+  camera.position.set(target.x, 3, target.z + 6);
+  toast(i === 0 ? 'Web3Edu' : ZONES[i - 1].name);
+}
 
 addEventListener('keydown', (e) => {
   if (modal.classList.contains('open')) {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape' || e.key.toLowerCase() === 'e') closeModal();
     if (modalSlides && e.key === 'ArrowRight') showSlide(modalSlides.i + 1);
     if (modalSlides && e.key === 'ArrowLeft') showSlide(modalSlides.i - 1);
     return;
   }
-  keys.add(e.key.toLowerCase());
+  const k = e.key.toLowerCase();
+  if (k === ' ') { jump(); e.preventDefault(); }
+  if (k === 'f' && !e.repeat) toggleBoard();
+  if (k === 'e' && !e.repeat && nearest) openModal(nearest.userData);
+  if (/^[0-9]$/.test(k)) travel(Number(k));
+  if (k === 'tab') e.preventDefault();
+  keys.add(k);
 });
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => keys.clear());
 
-// on-screen pad for touch devices
-document.querySelectorAll('#pad button').forEach((b) => {
-  const k = 'pad-' + b.dataset.k;
-  b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys.add(k); });
-  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => keys.delete(k));
+// mouse: click to grab the mouse (pointer lock) and steer the camera; wheel zooms
+const locked = () => document.pointerLockElement === canvas;
+canvas.addEventListener('mousemove', (e) => {
+  if (!locked()) return;
+  player.camYaw -= e.movementX * 0.0025;
+  player.camPitch = Math.max(-0.35, Math.min(1.2, player.camPitch + e.movementY * 0.0022));
 });
+canvas.addEventListener('wheel', (e) => { player.camDist = Math.max(2.5, Math.min(14, player.camDist + e.deltaY * 0.005)); }, { passive: true });
+document.addEventListener('pointerlockchange', () => document.body.classList.toggle('locked', locked()));
 
-// drag to look, click (without dragging) to open a panel
-const canvas = renderer.domElement;
+// pointer: unlocked mouse and touch drag to orbit; a tap/click opens what's under it
 let drag = null;
 canvas.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.45) return; // left side is the joystick
   drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, id: e.pointerId };
-  canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', (e) => {
-  if (drag && drag.id === e.pointerId) {
-    const k = e.pointerType === 'touch' ? 0.006 : 0.004;
-    player.yaw -= (e.clientX - drag.x) * k;
-    player.pitch = Math.max(-1.2, Math.min(1.2, player.pitch - (e.clientY - drag.y) * k));
-    drag.x = e.clientX; drag.y = e.clientY;
-  } else if (e.pointerType === 'mouse') {
-    setHover(pick(e.clientX, e.clientY));
-  }
+  if (!drag || drag.id !== e.pointerId || locked()) return;
+  const k = e.pointerType === 'touch' ? 0.007 : 0.005;
+  player.camYaw -= (e.clientX - drag.x) * k;
+  player.camPitch = Math.max(-0.35, Math.min(1.2, player.camPitch + (e.clientY - drag.y) * k));
+  drag.x = e.clientX; drag.y = e.clientY;
 });
 canvas.addEventListener('pointerup', (e) => {
-  if (!drag) return;
+  if (!drag || drag.id !== e.pointerId) return;
   const moved = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
   drag = null;
-  if (moved < 6) {
-    const hit = pick(e.clientX, e.clientY);
-    if (hit) openModal(hit.userData);
-  }
+  if (moved > 6) return;
+  if (locked()) { const hit = pick(innerWidth / 2, innerHeight / 2); if (hit) { document.exitPointerLock(); openModal(hit.userData); } return; }
+  const hit = pick(e.clientX, e.clientY);
+  if (hit) openModal(hit.userData);
+  else if (e.pointerType === 'mouse') canvas.requestPointerLock?.()?.catch?.(() => {});
 });
 
 const ray = new THREE.Raycaster();
-ray.far = 16; // only things reasonably close can be opened
+ray.far = 30;
 const ndc = new THREE.Vector2();
 function pick(x, y) {
   ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
@@ -780,16 +891,29 @@ function pick(x, y) {
   return hit ? hit.object : null;
 }
 
-// hovered panels lift slightly toward you
-let hovered = null;
-function setHover(obj) {
-  const g = obj && obj.parent && obj.parent.type === 'Group' && !spinners.includes(obj) ? obj.parent : null;
-  canvas.style.cursor = obj ? 'pointer' : 'grab';
-  if (g === hovered) return;
-  if (hovered) hovered.scale.setScalar(1);
-  hovered = g;
-  if (hovered) hovered.scale.setScalar(1.06);
-}
+// touch: virtual joystick on the left, buttons on the right
+const stick = { id: null, x: 0, y: 0, dx: 0, dy: 0 };
+const stickEl = document.getElementById('stick'), knobEl = document.getElementById('knob');
+canvas.addEventListener('touchstart', (e) => {
+  for (const t of e.changedTouches) if (t.clientX < innerWidth * 0.45 && stick.id === null) {
+    stick.id = t.identifier; stick.x = t.clientX; stick.y = t.clientY; stick.dx = stick.dy = 0;
+    stickEl.style.display = 'block'; stickEl.style.left = t.clientX - 60 + 'px'; stickEl.style.top = t.clientY - 60 + 'px';
+    knobEl.style.transform = 'translate(0px,0px)';
+  }
+}, { passive: true });
+canvas.addEventListener('touchmove', (e) => {
+  for (const t of e.changedTouches) if (t.identifier === stick.id) {
+    let dx = t.clientX - stick.x, dy = t.clientY - stick.y;
+    const l = Math.hypot(dx, dy); if (l > 50) { dx *= 50 / l; dy *= 50 / l; }
+    stick.dx = dx / 50; stick.dy = dy / 50;
+    knobEl.style.transform = `translate(${dx}px,${dy}px)`;
+  }
+}, { passive: true });
+const endStick = (e) => { for (const t of e.changedTouches) if (t.identifier === stick.id) { stick.id = null; stick.dx = stick.dy = 0; stickEl.style.display = 'none'; } };
+canvas.addEventListener('touchend', endStick); canvas.addEventListener('touchcancel', endStick);
+document.getElementById('b-jump').addEventListener('pointerdown', (e) => { e.preventDefault(); jump(); });
+document.getElementById('b-board').addEventListener('pointerdown', (e) => { e.preventDefault(); toggleBoard(); });
+document.getElementById('b-use').addEventListener('pointerdown', (e) => { e.preventDefault(); if (nearest) openModal(nearest.userData); });
 
 function collides(x, z) {
   for (const b of colliders) {
@@ -800,32 +924,138 @@ function collides(x, z) {
   return Math.hypot(x, z) > WORLD_R;
 }
 
-const fwd = new THREE.Vector3(), right = new THREE.Vector3(), move = new THREE.Vector3();
-let bob = 0;
-function updatePlayer(dt) {
-  let f = 0, s = 0;
-  if (keys.has('w') || keys.has('arrowup') || keys.has('pad-f')) f += 1;
-  if (keys.has('s') || keys.has('arrowdown') || keys.has('pad-b')) f -= 1;
-  if (keys.has('d')) s += 1;
-  if (keys.has('a')) s -= 1;
-  // left/right arrows (and the touch pad's side buttons) turn
-  if (keys.has('arrowleft') || keys.has('pad-l')) player.yaw += 2 * dt;
-  if (keys.has('arrowright') || keys.has('pad-r')) player.yaw -= 2 * dt;
-  if (f || s) {
-    fwd.set(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
-    right.set(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
-    move.copy(fwd).multiplyScalar(f).addScaledVector(right, s).normalize().multiplyScalar(SPEED * dt * (keys.has('shift') ? 1.8 : 1));
-    // move each axis separately so you slide along walls
-    if (!collides(player.pos.x + move.x, player.pos.z)) player.pos.x += move.x;
-    if (!collides(player.pos.x, player.pos.z + move.z)) player.pos.z += move.z;
-    bob += dt * 9;
+// the closest thing you can open, within reach and roughly in front of you
+let nearest = null;
+const tmpV = new THREE.Vector3();
+function findNearest() {
+  let best = null, bd = 4.2;
+  const fx = -Math.sin(player.heading), fz = -Math.cos(player.heading);
+  for (const o of clickables) {
+    o.getWorldPosition(tmpV);
+    const dx = tmpV.x - player.pos.x, dz = tmpV.z - player.pos.z, d = Math.hypot(dx, dz);
+    const facing = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
+    const score = d - facing * 1.2;
+    if (d < 4.2 && facing > -0.2 && score < bd) { bd = score; best = o; }
   }
-  camera.position.set(player.pos.x, EYE + Math.sin(bob) * 0.03, player.pos.z);
-  camera.rotation.set(player.pitch, player.yaw, 0, 'YXZ');
+  if (best !== nearest) {
+    nearest = best;
+    if (nearest) {
+      const it = nearest.userData.item;
+      promptEl.innerHTML = '';
+      const key = document.createElement('b'); key.textContent = touch ? 'Use' : 'E';
+      const label = document.createElement('span'); label.textContent = it.title.length > 60 ? it.title.slice(0, 58) + '…' : it.title;
+      promptEl.append(key, label);
+    }
+    promptEl.style.opacity = nearest ? 1 : 0;
+  }
+}
+
+const wish = new THREE.Vector3(), camFwd = new THREE.Vector3(), camRight = new THREE.Vector3();
+const camTarget = new THREE.Vector3(), camWant = new THREE.Vector3();
+const GRAV = 24;
+function updatePlayer(dt, t) {
+  // input in camera space
+  let f = 0, s = 0;
+  if (keys.has('w') || keys.has('arrowup')) f += 1;
+  if (keys.has('s') || keys.has('arrowdown')) f -= 1;
+  if (keys.has('d') || keys.has('arrowright')) s += 1;
+  if (keys.has('a') || keys.has('arrowleft')) s -= 1;
+  if (stick.id !== null) { f = -stick.dy; s = stick.dx; }
+  camFwd.set(-Math.sin(player.camYaw), 0, -Math.cos(player.camYaw));
+  camRight.set(Math.cos(player.camYaw), 0, -Math.sin(player.camYaw));
+  wish.copy(camFwd).multiplyScalar(f).addScaledVector(camRight, s);
+  const amt = Math.min(1, wish.length());
+  if (amt > 0.01) wish.normalize();
+  const sprint = keys.has('shift') || (stick.id !== null && amt > 0.95);
+  const top = player.riding ? 24 : sprint ? 12 : 6;
+  const accel = player.riding ? 2.2 : 12; // the board drifts, feet grip
+  const want = wish.clone().multiplyScalar(top * amt);
+  player.vel.lerp(want, 1 - Math.exp(-accel * dt));
+
+  // move with wall sliding
+  const mx = player.vel.x * dt, mz = player.vel.z * dt;
+  if (!collides(player.pos.x + mx, player.pos.z)) player.pos.x += mx; else player.vel.x *= -0.2;
+  if (!collides(player.pos.x, player.pos.z + mz)) player.pos.z += mz; else player.vel.z *= -0.2;
+
+  // jump and gravity
+  player.vy -= GRAV * dt;
+  player.pos.y += player.vy * dt;
+  const floor = player.riding ? 0.35 : 0;
+  if (player.pos.y <= floor) { player.pos.y = floor; player.vy = 0; player.ground = true; }
+
+  // avatar faces where it's going and animates
+  const speed = Math.hypot(player.vel.x, player.vel.z);
+  let turn = 0;
+  if (speed > 0.3) {
+    const target = Math.atan2(-player.vel.x, -player.vel.z);
+    let d = target - player.heading; d = Math.atan2(Math.sin(d), Math.cos(d));
+    player.heading += d * (1 - Math.exp(-(player.riding ? 4 : 12) * dt));
+    turn = d;
+  }
+  avatar.root.position.copy(player.pos);
+  avatar.root.rotation.y = player.heading;
+  player.phase += dt * (player.riding ? 0 : speed * 1.9);
+  const sw = player.riding ? 0 : Math.min(1, speed / 6) * 0.8;
+  const air = player.ground ? 0 : 0.5;
+  avatar.legL.rotation.x = Math.sin(player.phase) * sw - air * 0.6 + (player.riding ? 0.35 : 0);
+  avatar.legR.rotation.x = -Math.sin(player.phase) * sw + air * 0.3 + (player.riding ? -0.35 : 0);
+  avatar.armL.rotation.x = -Math.sin(player.phase) * sw * 0.9 - air;
+  avatar.armR.rotation.x = Math.sin(player.phase) * sw * 0.9 - air;
+  avatar.armL.rotation.z = player.riding ? -0.9 : 0.08;
+  avatar.armR.rotation.z = player.riding ? 0.9 : -0.08;
+  avatar.body.rotation.x = player.riding ? -0.08 - Math.min(speed / 24, 1) * 0.15 : -Math.min(speed / 12, 1) * 0.12;
+  avatar.body.rotation.z = player.riding ? Math.max(-0.35, Math.min(0.35, (turn || 0) * 0.6)) : 0;
+  avatar.body.position.y = player.riding ? 0.15 + Math.sin(t * 3) * 0.03 : Math.abs(Math.sin(player.phase)) * 0.04 * sw;
+  if (player.riding) avatar.board.rotation.z = avatar.body.rotation.z * 0.6;
+
+  // chase camera
+  camTarget.set(player.pos.x, player.pos.y + 1.6, player.pos.z);
+  const cp = Math.cos(player.camPitch), dist = player.camDist + (player.riding ? 1.5 : 0);
+  camWant.set(
+    camTarget.x + Math.sin(player.camYaw) * cp * dist,
+    camTarget.y + Math.sin(player.camPitch) * dist,
+    camTarget.z + Math.cos(player.camYaw) * cp * dist
+  );
+  if (camWant.y < 0.4) camWant.y = 0.4;
+  camera.position.lerp(camWant, 1 - Math.exp(-10 * dt));
+  camera.lookAt(camTarget);
+  const fov = 62 + Math.min(speed / 24, 1) * 16;
+  if (Math.abs(camera.fov - fov) > 0.1) { camera.fov += (fov - camera.fov) * (1 - Math.exp(-4 * dt)); camera.updateProjectionMatrix(); }
+
   // keep the shadow area centred on the player
   moon.position.set(player.pos.x + 30, 50, player.pos.z + 20);
   moon.target.position.set(player.pos.x, 0, player.pos.z);
 }
+
+// minimap: north-up, zones, chain and you
+const mini = document.getElementById('minimap'), mg = mini.getContext('2d');
+function drawMinimap() {
+  const W = mini.width, S = (W / 2 - 6) / WORLD_R;
+  mg.clearRect(0, 0, W, W);
+  mg.save(); mg.translate(W / 2, W / 2);
+  mg.fillStyle = 'rgba(8,10,18,0.78)'; mg.beginPath(); mg.arc(0, 0, W / 2 - 2, 0, Math.PI * 2); mg.fill();
+  mg.strokeStyle = 'rgba(255,210,122,0.7)'; mg.lineWidth = 2; mg.beginPath(); mg.arc(0, 0, CHAIN_R * S, 0, Math.PI * 2); mg.stroke();
+  mg.fillStyle = '#ffffff'; mg.beginPath(); mg.arc(0, 0, 4, 0, Math.PI * 2); mg.fill();
+  mg.font = '700 10px Satoshi, system-ui, sans-serif'; mg.textAlign = 'center';
+  ZONES.forEach((z, i) => {
+    mg.fillStyle = hex(z.color); mg.globalAlpha = 0.85;
+    mg.beginPath(); mg.arc(z.center.x * S, z.center.z * S, Math.max(5, z.radius * S), 0, Math.PI * 2); mg.fill();
+    mg.globalAlpha = 1; mg.fillStyle = '#000'; mg.fillText(String(i + 1), z.center.x * S, z.center.z * S + 3.5);
+  });
+  // you
+  mg.translate(player.pos.x * S, player.pos.z * S); mg.rotate(-player.heading);
+  mg.fillStyle = '#7fd4ff'; mg.strokeStyle = '#000'; mg.lineWidth = 1.5;
+  mg.beginPath(); mg.moveTo(0, -8); mg.lineTo(5.5, 6); mg.lineTo(0, 3); mg.lineTo(-5.5, 6); mg.closePath(); mg.fill(); mg.stroke();
+  mg.restore();
+}
+// legend for fast travel
+document.getElementById('legend').innerHTML = '';
+ZONES.forEach((z, i) => {
+  const b = document.createElement('button');
+  b.textContent = `${i + 1} ${z.name}`; b.style.borderColor = hex(z.color);
+  b.addEventListener('click', () => travel(i + 1));
+  document.getElementById('legend').append(b);
+});
 
 // zone name at the top of the screen
 const zoneEl = document.getElementById('zone');
@@ -859,6 +1089,7 @@ function showSlide(i) {
 document.getElementById('m-prev').addEventListener('click', () => showSlide(modalSlides.i - 1));
 document.getElementById('m-next').addEventListener('click', () => showSlide(modalSlides.i + 1));
 function openModal({ zone, item, screen }) {
+  if (document.pointerLockElement) document.exitPointerLock();
   const hasSlides = !!(item.slides && item.slides.length);
   document.getElementById('m-slides').style.display = hasSlides ? 'block' : 'none';
   modalSlides = hasSlides ? { list: item.slides, i: 0 } : null;
@@ -892,12 +1123,15 @@ addEventListener('resize', () => {
 await logoReady;
 loadingEl?.remove();
 
+camera.position.set(0, 3.4, 14.5);
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
-  updatePlayer(dt);
+  updatePlayer(dt, t);
   updateZone();
+  findNearest();
+  drawMinimap();
   logo.rotation.y = Math.sin(t * 0.35) * 0.55;
   logo.position.y = 4 + Math.sin(t * 1.1) * 0.15;
   gyro[0].rotation.z += dt * 0.25;
@@ -917,4 +1151,4 @@ renderer.setAnimationLoop(() => {
 });
 
 // test hook: lets an automated check move the player
-window.__world = { player, zones: ZONES, camera, chainR: CHAIN_R, quality: HIGH ? 'high' : 'low' };
+window.__world = { player, zones: ZONES, camera, chainR: CHAIN_R, travel, quality: HIGH ? 'high' : 'low' };

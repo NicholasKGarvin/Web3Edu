@@ -64,6 +64,7 @@ def main(path, blockfile=None):
     rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
     total = len(rows)
     rows = [r for r in rows if r["type"] not in EXCLUDED_TYPES
+            and "private" not in (r.get("visibility") or "").lower()
             and not any(w in (r["title"] + " " + r["area"]).lower() for w in blocked)]
     print(f"left out {total - len(rows)} rows (work history / blocklist)")
     zones = []
