@@ -51,9 +51,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-25",
      "url": "https://consciousconcepts.substack.com/p/issue-87-starting-again-is-the-easy",
-     "block": 160,
-     "hash": "37b99dc2ea889051",
-     "prev": "d34e5d29558607be"
+     "block": 159,
+     "hash": "042da6c818ced30e",
+     "prev": "b88765ec4eb69799"
     },
     {
      "title": "Issue 86 ♾️ Before You Build It, Try to Kill It.",
@@ -61,9 +61,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-24",
      "url": "https://consciousconcepts.substack.com/p/issue-86-before-you-build-it-try",
-     "block": 159,
-     "hash": "d34e5d29558607be",
-     "prev": "51b4524c05825a29"
+     "block": 158,
+     "hash": "b88765ec4eb69799",
+     "prev": "52718a55f2d62baf"
     },
     {
      "title": "Issue 85 ♾ Do You Want the Essay, or the Call?",
@@ -71,9 +71,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-17",
      "url": "https://consciousconcepts.substack.com/p/issue-85-do-you-want-the-essay-or",
-     "block": 158,
-     "hash": "51b4524c05825a29",
-     "prev": "3c23011408de8872"
+     "block": 157,
+     "hash": "52718a55f2d62baf",
+     "prev": "bd3e796b1d8f8c58"
     },
     {
      "title": "Issue 84 ♾ The Internet Is Filling Up With Things Nobody Made.",
@@ -81,9 +81,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-16",
      "url": "https://consciousconcepts.substack.com/p/issue-84-the-internet-is-filling",
-     "block": 157,
-     "hash": "3c23011408de8872",
-     "prev": "9df52138291e705a"
+     "block": 156,
+     "hash": "bd3e796b1d8f8c58",
+     "prev": "644e3d86edf6e572"
     },
     {
      "title": "Issue 83 ♾️ The Most Valuable Thing I Built Wasn't a Startup",
@@ -91,9 +91,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-12",
      "url": "https://consciousconcepts.substack.com/p/issue-83-the-most-valuable-thing",
-     "block": 156,
-     "hash": "9df52138291e705a",
-     "prev": "2f01d0f6f9e68464"
+     "block": 155,
+     "hash": "644e3d86edf6e572",
+     "prev": "49ea41e3b5134ba6"
     },
     {
      "title": "Issue 82 ♾ When Everyone Looks Qualified, Who Actually Is?",
@@ -101,9 +101,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-11",
      "url": "https://consciousconcepts.substack.com/p/issue-82-when-everyone-looks-qualified",
-     "block": 155,
-     "hash": "2f01d0f6f9e68464",
-     "prev": "ebdae3f63334dcaa"
+     "block": 154,
+     "hash": "49ea41e3b5134ba6",
+     "prev": "5d9f1f04a3e02261"
     },
     {
      "title": "Issue 81 ♾️ The Next AI Divide Is Agency",
@@ -111,9 +111,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-01",
      "url": "https://consciousconcepts.substack.com/p/issue-81-the-next-ai-divide-is-agency",
-     "block": 153,
-     "hash": "d0c33f2d9922335b",
-     "prev": "46c54965e20da4c4"
+     "block": 152,
+     "hash": "8862259e61e3712e",
+     "prev": "0b147e1bf82c4aca"
     },
     {
      "title": "Issue 80 ♾️ The Defining AI Skill May Be Knowing What to Delegate",
@@ -174,6 +174,16 @@
      "block": 129,
      "hash": "e60fb501e6f95e16",
      "prev": "13fe6f8529f8661c"
+    },
+    {
+     "title": "Web3Weekly e-book (2025)",
+     "sub": "Compilation · 2025-10-04",
+     "area": "Web3Weekly",
+     "date": "2025-10-04",
+     "url": "",
+     "block": 125,
+     "hash": "005219a7edf72840",
+     "prev": "8aadf6fb4338a1c4"
     },
     {
      "title": "Growing Web3Edu Ecosystem",
@@ -637,9 +647,9 @@
      "area": "Speaking",
      "date": "2026-11",
      "url": "",
-     "block": 151,
-     "hash": "48b4ff1ffe47d760",
-     "prev": "0730e607c00c2fe1"
+     "block": 150,
+     "hash": "9566badb852d3e18",
+     "prev": "c2cb8b1874e46f1b"
     },
     {
      "title": "KORCOS 2026: Designing for Agency (workshop, South Korea)",
@@ -812,9 +822,9 @@
      "area": "Qualoo",
      "date": "2026-11-07",
      "url": "",
-     "block": 154,
-     "hash": "ebdae3f63334dcaa",
-     "prev": "d0c33f2d9922335b"
+     "block": 153,
+     "hash": "5d9f1f04a3e02261",
+     "prev": "8862259e61e3712e"
     },
     {
      "title": "The metaverse and gamification: a new era in health and wellness",
@@ -1567,9 +1577,9 @@
      "area": "Builds",
      "date": "2026-11",
      "url": "",
-     "block": 152,
-     "hash": "46c54965e20da4c4",
-     "prev": "48b4ff1ffe47d760"
+     "block": 151,
+     "hash": "0b147e1bf82c4aca",
+     "prev": "9566badb852d3e18"
     },
     {
      "title": "AI Games: Students Playing",
@@ -1710,16 +1720,6 @@
    "style": "gallery",
    "items": [
     {
-     "title": "Designing for AGENCY academic sell sheet",
-     "sub": "Promo Material · 2026-11",
-     "area": "Designing for Agency",
-     "date": "2026-11",
-     "url": "",
-     "block": 150,
-     "hash": "0730e607c00c2fe1",
-     "prev": "c2cb8b1874e46f1b"
-    },
-    {
      "title": "Designing for AGENCY: A Playbook for Human-Centered Transformation in the AI Era",
      "sub": "Book · 2026-04",
      "area": "Designing for Agency",
@@ -1728,16 +1728,6 @@
      "block": 132,
      "hash": "ac93cc4e3b91185c",
      "prev": "783b8347e285de4d"
-    },
-    {
-     "title": "Web3Weekly e-book (2025)",
-     "sub": "Compilation · 2025-10-04",
-     "area": "Web3Weekly",
-     "date": "2025-10-04",
-     "url": "",
-     "block": 125,
-     "hash": "005219a7edf72840",
-     "prev": "8aadf6fb4338a1c4"
     }
    ]
   },

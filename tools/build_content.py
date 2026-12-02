@@ -16,20 +16,20 @@ PRIVATE_HOSTS = {"drive.google.com", "docs.google.com", "mail.google.com"}
 # Job roles and coaching/workshop entries are never shown. Any row whose title or area
 # contains a word from the private blocklist (one per line, kept outside this public
 # repo and passed as the second argument) is skipped too.
-EXCLUDED_TYPES = {"role", "coaching / workshop", "newsletter draft", "draft manuscript"}
+EXCLUDED_TYPES = {"role", "coaching / workshop", "newsletter draft", "draft manuscript", "promo material"}
 # Nick (2026-12-02): leave out newsletter drafts and anything unfinished
 UNFINISHED = ("draft", "unfinished", "planned", "outline", "notes")
 
 # zone id -> (name, colour, style, which catalog types go in it, blurb)
 ZONES = [
-    ("web3weekly", "Web3Weekly", "#4f9dff", "hall", {"newsletter issue", "newsletter draft"}),
+    ("web3weekly", "Web3Weekly", "#4f9dff", "hall", {"newsletter issue", "newsletter draft", "compilation"}),
     ("podcasts", "Podcasts", "#ff4d6d", "gallery", {"podcast"}),
     ("speaking", "Speaking", "#2fd38a", "plaza", {"speaking"}),
     ("writing", "Writing", "#b57bff", "gallery", {"article", "publication"}),
     ("travel", "Travel", "#ff9d5c", "globe", {"travel"}),
     ("blog", "Conscious Classroom", "#7cf0c0", "hall", {"blog post"}),
     ("builds", "Builds", "#3ed6e0", "hall", {"build / project"}),
-    ("books", "Books", "#ffd84d", "gallery", {"book", "promo material", "compilation"}),
+    ("books", "Books", "#ffd84d", "gallery", {"book"}),  # Nick (2026-12-02): his only book is Designing for AGENCY
     ("courses", "Courses", "#9bff5a", "plaza", {"course"}),
 ]
 
