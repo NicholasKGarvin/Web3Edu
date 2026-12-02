@@ -5,7 +5,29 @@
    "sub": "My first metaverse world · 21st Century Learning workshop",
    "body": "Built on oncyber.io for a 21st Century Learning workshop in Bangkok: where this virtual world began.",
    "url": "https://oncyber.io/21clbkk",
-   "color": "#8f7bff"
+   "color": "#8f7bff",
+   "slides": [
+    "assets/embracing-web3/s-01.jpg",
+    "assets/embracing-web3/s-02.jpg",
+    "assets/embracing-web3/s-03.jpg",
+    "assets/embracing-web3/s-04.jpg",
+    "assets/embracing-web3/s-05.jpg",
+    "assets/embracing-web3/s-06.jpg",
+    "assets/embracing-web3/s-07.jpg",
+    "assets/embracing-web3/s-08.jpg",
+    "assets/embracing-web3/s-09.jpg",
+    "assets/embracing-web3/s-10.jpg",
+    "assets/embracing-web3/s-11.jpg",
+    "assets/embracing-web3/s-12.jpg",
+    "assets/embracing-web3/s-13.jpg",
+    "assets/embracing-web3/s-14.jpg",
+    "assets/embracing-web3/s-15.jpg",
+    "assets/embracing-web3/s-16.jpg",
+    "assets/embracing-web3/s-17.jpg",
+    "assets/embracing-web3/s-18.jpg",
+    "assets/embracing-web3/s-19.jpg",
+    "assets/embracing-web3/s-20.jpg"
+   ]
   },
   {
    "title": "The After Party",
@@ -481,11 +503,28 @@
      "url": ""
     },
     {
-     "title": "KORCOS 2026: Designing for Agency",
+     "title": "KORCOS 2026: Designing for Agency (workshop, South Korea)",
      "sub": "Talk · 2026-10",
      "area": "Speaking",
      "date": "2026-10",
-     "url": ""
+     "url": "",
+     "slides": [
+      "assets/korcos-2026/s-01.jpg",
+      "assets/korcos-2026/s-02.jpg",
+      "assets/korcos-2026/s-03.jpg",
+      "assets/korcos-2026/s-04.jpg",
+      "assets/korcos-2026/s-05.jpg",
+      "assets/korcos-2026/s-06.jpg",
+      "assets/korcos-2026/s-07.jpg",
+      "assets/korcos-2026/s-08.jpg",
+      "assets/korcos-2026/s-09.jpg",
+      "assets/korcos-2026/s-10.jpg",
+      "assets/korcos-2026/s-11.jpg",
+      "assets/korcos-2026/s-12.jpg",
+      "assets/korcos-2026/s-13.jpg",
+      "assets/korcos-2026/s-14.jpg",
+      "assets/korcos-2026/s-15.jpg"
+     ]
     },
     {
      "title": "AIFE Yokohama 2026 (Apr 11-12)",
@@ -1218,6 +1257,13 @@
      "area": "Builds",
      "date": "2024-03",
      "url": "https://oncyber.io/21clbkk"
+    },
+    {
+     "title": "Embracing Web3: after-party world (oncyber.io)",
+     "sub": "Build · 2024-03",
+     "area": "Builds",
+     "date": "2024-03",
+     "url": "https://oncyber.io/nicksmetaverse"
     }
    ]
   },

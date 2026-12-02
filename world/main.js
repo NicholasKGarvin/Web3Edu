@@ -100,6 +100,7 @@ const colliders = [];  // oriented boxes the player can't walk into: {cx, cz, co
 const clickables = []; // meshes that open a panel when clicked
 const spinners = [];   // meshes that slowly rotate
 const globes = [];     // travel globes, slowly turning
+const screens = [];    // slide screens, cycling
 const hex = (c) => '#' + c.toString(16).padStart(6, '0');
 const glowMat = (color, strength = 2) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(strength), toneMapped: false });
 
@@ -400,6 +401,8 @@ const STYLES = {
     a.box(bw, H, 0.4, 0, H / 2, bz, wallMat);
     a.box(bw, 0.06, 0.44, 0, H, bz, glowMat(col, 2.2), { collide: false, shadow: false });
     wallSlots(n, cols).forEach((s, i) => a.panel(zone, zone.items[i], s.u, s.y, bz + 0.25, 0));
+    const talk = zone.items.find((it) => it.slides && it.slides.length);
+    if (talk) slideScreen(talk, zone, a, 0, bz - 0.5, 0, H + 0.4, talk.title);
     return r + 1;
   },
 };
@@ -566,7 +569,55 @@ ZONES.forEach((zone, i) => {
 // ---------------------------------------------------------------------------
 // Portal: the origin story (Nick's first metaverse world), behind the spawn point
 // ---------------------------------------------------------------------------
+// A big screen on posts that cycles through a talk's slides. Built inside area `a` in its
+// local frame at (x, z), facing local direction `rot`; `lift` is the height of the screen's bottom.
+function slideScreen(P, zone, a, x, z, rot, lift = 5.4, label = 'Slides · click to browse') {
+  const W = 6.4, H = 3.6, cy = lift + H / 2;
+  const g = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({ color: 0xcccccc });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), mat);
+  face.position.set(0, cy, 0.08);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(W + 0.2, H + 0.2, 0.1), glowMat(zone.color, 1.4));
+  frame.position.set(0, cy, 0);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(W + 0.3, H + 0.3, 0.1), darkMetal);
+  back.position.set(0, cy, -0.07);
+  g.add(face, frame, back);
+  for (const px of [-W / 3, W / 3]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.25, lift, 0.25), darkMetal);
+    post.position.set(px, lift / 2, -0.07);
+    post.castShadow = HIGH;
+    g.add(post);
+  }
+  g.position.set(x, 0, z);
+  g.rotation.y = rot;
+  a.add(g);
+  a.sign(label, zone.color, x, cy + H / 2 + 0.55, z, rot, 4.4);
+  a.collider(x, z, W * 0.8, 0.6, rot);
+  const loader = new THREE.TextureLoader();
+  const sc = { P, i: 0, next: 0, show(i) {
+    sc.i = (i + P.slides.length) % P.slides.length;
+    loader.load(P.slides[sc.i], (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      if (mat.map) mat.map.dispose();
+      mat.map = tex; mat.needsUpdate = true;
+    });
+  } };
+  face.userData = frame.userData = { zone, item: P, screen: sc };
+  clickables.push(face, frame);
+  screens.push(sc);
+  sc.show(0);
+}
+
 const portalMats = [];
+{
+  const P = (content.portals || []).find((p) => p.slides && p.slides.length);
+  if (P) {
+    const a = new Area();
+    slideScreen(P, { name: P.title, color: new THREE.Color(P.color).getHex() }, a, 0, 0, Math.PI, 5.4, 'Workshop slides · click to browse');
+    a.place(0, HUB_R + 7, 0);
+  }
+}
 (content.portals || []).forEach((P, pi, all) => {
   const col = new THREE.Color(P.color || '#8f7bff').getHex();
   const zone = { name: 'Origin', color: col };
@@ -590,9 +641,10 @@ const portalMats = [];
   clickables.push(disc, ring);
   a.add(ring); a.add(disc);
   a.box(1.6, 0.4, 0.8, 0, 0.2, 0, darkMetal);
-  a.sign(P.title, col, 0, 4.6, 0, 0, 4.6);
+  a.sign(P.title, col, 0, 4.4, 0, 0, 4.2);
   a.light(col, 0, 2.2, 1.5, 6, 8);
   portalMats.push(portalMat);
+
   a.place(((all.length - 1) / 2 - pi) * 5, HUB_R + 3, 0); // first portal on the left as you face them
 });
 
@@ -605,7 +657,12 @@ const SPEED = 6.5;
 const modal = document.getElementById('modal');
 
 addEventListener('keydown', (e) => {
-  if (modal.classList.contains('open')) { if (e.key === 'Escape') closeModal(); return; }
+  if (modal.classList.contains('open')) {
+    if (e.key === 'Escape') closeModal();
+    if (modalSlides && e.key === 'ArrowRight') showSlide(modalSlides.i + 1);
+    if (modalSlides && e.key === 'ArrowLeft') showSlide(modalSlides.i - 1);
+    return;
+  }
   keys.add(e.key.toLowerCase());
 });
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
@@ -718,7 +775,20 @@ function updateZone() {
 // ---------------------------------------------------------------------------
 // Panel modal
 // ---------------------------------------------------------------------------
-function openModal({ zone, item }) {
+let modalSlides = null;
+function showSlide(i) {
+  const img = document.getElementById('m-img');
+  modalSlides.i = (i + modalSlides.list.length) % modalSlides.list.length;
+  img.src = modalSlides.list[modalSlides.i];
+  document.getElementById('m-count').textContent = `${modalSlides.i + 1} / ${modalSlides.list.length}`;
+}
+document.getElementById('m-prev').addEventListener('click', () => showSlide(modalSlides.i - 1));
+document.getElementById('m-next').addEventListener('click', () => showSlide(modalSlides.i + 1));
+function openModal({ zone, item, screen }) {
+  const hasSlides = !!(item.slides && item.slides.length);
+  document.getElementById('m-slides').style.display = hasSlides ? 'block' : 'none';
+  modalSlides = hasSlides ? { list: item.slides, i: 0 } : null;
+  if (hasSlides) showSlide(screen ? screen.i : 0);
   const tag = document.getElementById('m-tag');
   tag.textContent = zone.name;
   tag.style.background = hex(zone.color);
@@ -761,6 +831,7 @@ renderer.setAnimationLoop(() => {
   dust.rotation.y += dt * 0.004;
   for (const g of globes) g.rotation.y += dt * 0.06;
   for (const m of portalMats) m.uniforms.t.value = t;
+  for (const sc of screens) if (t > sc.next) { sc.next = t + 6; if (t > 1) sc.show(sc.i + 1); }
   for (const s of spinners) { s.rotation.y += dt * 0.8; s.rotation.x += dt * 0.3; }
   for (const p of pulses) {
     p.t = (p.t + dt * p.speed) % 1;

@@ -84,6 +84,9 @@ def main(path, blockfile=None):
                 key = place.group(1).split(",")[0].strip().lower()
                 if key in PLACES:
                     item["lat"], item["lon"] = PLACES[key]
+            if r["type"] == "speaking" and r["title"].strip().startswith("KORCOS 2026"):
+                # cleaned slide subset (no school names or student photos)
+                item["slides"] = [f"assets/korcos-2026/s-{i:02d}.jpg" for i in range(1, 16)]
             items.append(item)
         items.sort(key=lambda i: i["date"], reverse=True)
         if len(items) > MAX_ITEMS:
@@ -102,7 +105,8 @@ def main(path, blockfile=None):
     portals = [
         {"title": "Embracing Web3", "sub": "My first metaverse world · 21st Century Learning workshop",
          "body": "Built on oncyber.io for a 21st Century Learning workshop in Bangkok: where this virtual world began.",
-         "url": "https://oncyber.io/21clbkk", "color": "#8f7bff"},
+         "url": "https://oncyber.io/21clbkk", "color": "#8f7bff",
+         "slides": [f"assets/embracing-web3/s-{i:02d}.jpg" for i in range(1, 21)]},
         {"title": "The After Party", "sub": "Embracing Web3, part 2",
          "body": "The world workshop participants unlocked after completing the tasks in Embracing Web3.",
          "url": "https://oncyber.io/nicksmetaverse", "color": "#ff5fcf"},

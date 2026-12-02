@@ -15,10 +15,14 @@
     #back:hover { background:#fff; color:#000; }
     #modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.6); padding:16px; }
     #modal.open { display:flex; }
-    #card { background:#0d0d0d; border:1px solid #333; border-radius:16px; padding:24px; max-width:520px; width:100%; box-sizing:border-box; }
+    #card { background:#0d0d0d; border:1px solid #333; border-radius:16px; padding:24px; max-width:720px; width:100%; box-sizing:border-box; }
     #card .tag { display:inline-block; font-size:12px; text-transform:uppercase; letter-spacing:1px; padding:3px 10px; border-radius:999px; margin-bottom:12px; color:#000; }
     #card h2 { margin:0 0 10px; font-size:24px; }
     #card p { margin:0 0 18px; color:#ccc; line-height:1.55; white-space:pre-line; }
+    #m-slides { display:none; margin-bottom:14px; }
+    #m-img { width:100%; aspect-ratio:16/9; object-fit:contain; background:#000; border-radius:8px; display:block; }
+    #m-slides .nav { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:8px; font-size:14px; color:#aaa; }
+    #m-slides .nav button { padding:4px 14px; }
     #card .note { font-size:12px; color:#888; margin-bottom:18px; }
     #card .btn { display:none; font-weight:700; color:#000; background:#fff; padding:8px 18px; border-radius:8px; text-decoration:none; margin-right:8px; }
     #card button { font:inherit; background:#fff; color:#000; border:0; border-radius:8px; padding:8px 18px; cursor:pointer; font-weight:700; }
@@ -49,6 +53,10 @@
   <div id="modal" role="dialog" aria-modal="true">
     <div id="card">
       <span class="tag" id="m-tag"></span>
+      <div id="m-slides">
+        <img id="m-img" alt="Workshop slide">
+        <div class="nav"><button id="m-prev" aria-label="Previous slide">←</button><span id="m-count"></span><button id="m-next" aria-label="Next slide">→</button></div>
+      </div>
       <h2 id="m-title"></h2>
       <p id="m-body"></p>
       <a id="m-link" class="btn" href="#" target="_blank" rel="noopener">Open</a>
