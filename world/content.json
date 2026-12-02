@@ -44,6 +44,7 @@
    "name": "Web3Weekly",
    "color": "#4f9dff",
    "style": "hall",
+   "blurb": "This is one issue of Web3Weekly, the newsletter I've written since 2022 on Web3, AI and building with agency. Each one is me thinking out loud about what's changing and what it means for people who learn and build.",
    "total": 88,
    "items": [
     {
@@ -52,9 +53,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-25",
      "url": "https://consciousconcepts.substack.com/p/issue-87-starting-again-is-the-easy",
-     "block": 164,
-     "hash": "4de842366bd06479",
-     "prev": "7962f2504bbec4b0"
+     "block": 162,
+     "hash": "59a886c6f3a132a9f20203b8f834facb82471fdbc3f54f05db37115351cdac2f",
+     "prev": "9969da6d473917af61ad8d5c2a01da9b89dfcdb9b3769c36e40c031329900881"
     },
     {
      "title": "Issue 86 ♾️ Before You Build It, Try to Kill It.",
@@ -62,9 +63,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-24",
      "url": "https://consciousconcepts.substack.com/p/issue-86-before-you-build-it-try",
-     "block": 163,
-     "hash": "7962f2504bbec4b0",
-     "prev": "32da1e8e3639d7b5"
+     "block": 161,
+     "hash": "9969da6d473917af61ad8d5c2a01da9b89dfcdb9b3769c36e40c031329900881",
+     "prev": "8296be446780a07214435c2516762d72cc15a2dafa6c5dc0682f849060147595"
     },
     {
      "title": "Issue 85 ♾ Do You Want the Essay, or the Call?",
@@ -72,9 +73,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-17",
      "url": "https://consciousconcepts.substack.com/p/issue-85-do-you-want-the-essay-or",
-     "block": 162,
-     "hash": "32da1e8e3639d7b5",
-     "prev": "51c0bfd4d169cf23"
+     "block": 160,
+     "hash": "8296be446780a07214435c2516762d72cc15a2dafa6c5dc0682f849060147595",
+     "prev": "dc7b1a969095227b7861b4ec92ad5b51b8af8548e7567e3f6e1c11bd6c3008ff"
     },
     {
      "title": "Issue 84 ♾ The Internet Is Filling Up With Things Nobody Made.",
@@ -82,9 +83,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-16",
      "url": "https://consciousconcepts.substack.com/p/issue-84-the-internet-is-filling",
-     "block": 161,
-     "hash": "51c0bfd4d169cf23",
-     "prev": "5d5cfbf5c0d93efe"
+     "block": 159,
+     "hash": "dc7b1a969095227b7861b4ec92ad5b51b8af8548e7567e3f6e1c11bd6c3008ff",
+     "prev": "ace140c12c32ff698d8a4a9c98e5e450d19c1fe843366154e155c1f7c5d5434c"
     },
     {
      "title": "Issue 83 ♾️ The Most Valuable Thing I Built Wasn't a Startup",
@@ -92,9 +93,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-12",
      "url": "https://consciousconcepts.substack.com/p/issue-83-the-most-valuable-thing",
-     "block": 160,
-     "hash": "5d5cfbf5c0d93efe",
-     "prev": "6ba195f01700644b"
+     "block": 158,
+     "hash": "ace140c12c32ff698d8a4a9c98e5e450d19c1fe843366154e155c1f7c5d5434c",
+     "prev": "2c555e7c7ac1cb40afa6cf466e31c6e44f5a7c2715ff1e25705432544ae8f3ec"
     },
     {
      "title": "Issue 82 ♾ When Everyone Looks Qualified, Who Actually Is?",
@@ -102,9 +103,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-11",
      "url": "https://consciousconcepts.substack.com/p/issue-82-when-everyone-looks-qualified",
-     "block": 159,
-     "hash": "6ba195f01700644b",
-     "prev": "ebf198c3a2c23ca9"
+     "block": 157,
+     "hash": "2c555e7c7ac1cb40afa6cf466e31c6e44f5a7c2715ff1e25705432544ae8f3ec",
+     "prev": "14b1bc2c789ee4882dfbac8b88f3ee3c32d798e602ea66f2f71c2f7c98d3015c"
     },
     {
      "title": "Issue 81 ♾️ The Next AI Divide Is Agency",
@@ -112,9 +113,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-11-01",
      "url": "https://consciousconcepts.substack.com/p/issue-81-the-next-ai-divide-is-agency",
-     "block": 157,
-     "hash": "7edb5d42a4d7fbab",
-     "prev": "0203d7727198daec"
+     "block": 155,
+     "hash": "abf1d0512c48e44b1f220dc7506398fd1b4a9016e7ee0ef2c001fef4c50392ea",
+     "prev": "12590c0c72113d0921cb1a8fa50103640d94ba1ac2873d60e59015f8c323d862"
     },
     {
      "title": "Issue 80 ♾️ The Defining AI Skill May Be Knowing What to Delegate",
@@ -122,9 +123,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-10-04",
      "url": "https://consciousconcepts.substack.com/p/issue-80-the-defining-ai-skill-may",
-     "block": 152,
-     "hash": "3ab82ddbe35cfdde",
-     "prev": "3638634cab3b0a92"
+     "block": 150,
+     "hash": "1836327142f95a49156b205e1263408610e095c1eb38656a8c0225a45d325dc5",
+     "prev": "cf67353f346044647b11d36fbf9abab858263ea81308039441b9edc2b8f31595"
     },
     {
      "title": "Issue 79 ♾️ The 4th Time Around",
@@ -132,9 +133,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-06-04",
      "url": "https://consciousconcepts.substack.com/p/issue-79-the-4th-time-around",
-     "block": 148,
-     "hash": "c63fd4e1ce28b4d6",
-     "prev": "e9b8d84dcb6500eb"
+     "block": 147,
+     "hash": "4551809bc416f0347c88c3dba85d5cc45004c602eb0195618b78f2fa0485ce27",
+     "prev": "e306dd6f0b6c9eef08734e5a4dc3dfe9340e4ac94bd8b6e3050ebc2f93d6a090"
     },
     {
      "title": "Decentralized Decision Making ♾️",
@@ -142,9 +143,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-05-25",
      "url": "https://consciousconcepts.substack.com/p/decentralized-decision-making",
-     "block": 144,
-     "hash": "d222e77edb42ece6",
-     "prev": "566b0a0dc1443043"
+     "block": 143,
+     "hash": "a366ecee5391022811edc18f3f1c3181eda90436516db14396e9a8d545a0bea9",
+     "prev": "6eb1ca1a7e46b671b12e53b0317c28cd97b67611cd757db6bc1b01259d4f3213"
     },
     {
      "title": "IDEAS ♾️",
@@ -152,9 +153,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-05-20",
      "url": "https://consciousconcepts.substack.com/p/ideas",
-     "block": 142,
-     "hash": "7826415196565321",
-     "prev": "69ff4dfe0a2f6f15"
+     "block": 141,
+     "hash": "c26c8492387dd416a130a337465c0bd6cab9964a18a334396e0c5165efd34bff",
+     "prev": "d0f4384306f41acee25f153a6768d534a8f0af1623e955eb89ba322454ee6db5"
     },
     {
      "title": "Same As it Ever Was ♾️",
@@ -162,9 +163,9 @@
      "area": "Web3Weekly / Conscious Concepts",
      "date": "2026-05-20",
      "url": "https://consciousconcepts.substack.com/p/same-as-it-ever-was",
-     "block": 143,
-     "hash": "566b0a0dc1443043",
-     "prev": "7826415196565321"
+     "block": 142,
+     "hash": "6eb1ca1a7e46b671b12e53b0317c28cd97b67611cd757db6bc1b01259d4f3213",
+     "prev": "c26c8492387dd416a130a337465c0bd6cab9964a18a334396e0c5165efd34bff"
     },
     {
      "title": "Issue 70 ♾️ What Kodak Teaches Us About the Future of Learning",
@@ -173,8 +174,8 @@
      "date": "2025-12-13",
      "url": "https://consciousconcepts.substack.com/p/issue-70-what-kodak-teaches-us-about",
      "block": 134,
-     "hash": "d2285e854211e6c8",
-     "prev": "6059b51c1de5bc8b"
+     "hash": "d2285e854211e6c8efd11fc5b8e04b322bdf67524317c0141dab98c92511712d",
+     "prev": "6059b51c1de5bc8b2a70c75594f15ffb033d713b0997551dabaa75d0816932b7"
     },
     {
      "title": "Growing Web3Edu Ecosystem",
@@ -183,8 +184,8 @@
      "date": "2023-10-21",
      "url": "https://consciousconcepts.substack.com/p/growing-web3edu-ecosystem",
      "block": 79,
-     "hash": "4df01beaa44db5a4",
-     "prev": "efd282cd8940716c"
+     "hash": "4df01beaa44db5a400b4bb275317128e7567464c68b5afcb808661832d20f3b1",
+     "prev": "efd282cd8940716c3162b12cc979b2181ce2b525a21fea08a93e1520157942f7"
     },
     {
      "title": "Issue 6: Fractionalizing Physical & Digital Objects w/ NFTs",
@@ -193,8 +194,8 @@
      "date": "2023-10-21",
      "url": "https://consciousconcepts.substack.com/p/issue-6-fractionalizing-physical",
      "block": 81,
-     "hash": "eb9f6d647ea5a7df",
-     "prev": "822811d1e8026acf"
+     "hash": "eb9f6d647ea5a7df9d0e41a9ca9608f48160a9d9e500b1f5ca88e8da6903e380",
+     "prev": "822811d1e8026acf63abed515cb8258299bf40ff1ba2f2844a1fe351d5e3e89e"
     },
     {
      "title": "The Benefits of Web3 Education",
@@ -203,8 +204,8 @@
      "date": "2023-10-19",
      "url": "https://consciousconcepts.substack.com/p/the-benefits-of-web3-education",
      "block": 78,
-     "hash": "efd282cd8940716c",
-     "prev": "1a8f4c4ec922b916"
+     "hash": "efd282cd8940716c3162b12cc979b2181ce2b525a21fea08a93e1520157942f7",
+     "prev": "1a8f4c4ec922b91645b2dc57613aacff3fb7eef163989af2c01cd6d422cae1b2"
     },
     {
      "title": "Explain it to me like I'm 5: Network Effects",
@@ -213,8 +214,8 @@
      "date": "2023-10-19",
      "url": "https://consciousconcepts.substack.com/p/explain-it-to-me-like-im-5-network",
      "block": 77,
-     "hash": "1a8f4c4ec922b916",
-     "prev": "7f9ee8995d65d03f"
+     "hash": "1a8f4c4ec922b91645b2dc57613aacff3fb7eef163989af2c01cd6d422cae1b2",
+     "prev": "7f9ee8995d65d03f2ab481ba34d4c806f9a01e82a17264d34fd03483d3c43a56"
     },
     {
      "title": "Embracing Change: Why Universities Need to Evolve for the Digital Age",
@@ -223,8 +224,8 @@
      "date": "2023-10-19",
      "url": "https://consciousconcepts.substack.com/p/embracing-change-why-universities",
      "block": 76,
-     "hash": "7f9ee8995d65d03f",
-     "prev": "ab1a1156f10dfe58"
+     "hash": "7f9ee8995d65d03f2ab481ba34d4c806f9a01e82a17264d34fd03483d3c43a56",
+     "prev": "ab1a1156f10dfe58ca6f36e0dcd6a13e6eee36680112a61defde52341eecc7b1"
     },
     {
      "title": "Explain Gamifying Wellness to Me Like I'm 5",
@@ -233,8 +234,8 @@
      "date": "2023-10-15",
      "url": "https://consciousconcepts.substack.com/p/gamifying-wellness-to-me-like-im",
      "block": 72,
-     "hash": "4c995d5f8c95ae6f",
-     "prev": "5e327fb3777197bf"
+     "hash": "4c995d5f8c95ae6f1e91af034a197ccbd364211632b7452dca9a8f3c6d88a03b",
+     "prev": "5e327fb3777197bf6f8ce2a2c25f1339dad692ff58a9f7b5dd1b86488f320271"
     },
     {
      "title": "Issue 5: Gamifying Wellness w/ Web 3",
@@ -243,8 +244,8 @@
      "date": "2023-10-15",
      "url": "https://consciousconcepts.substack.com/p/issue-5-gamifying-wellness-w-web",
      "block": 74,
-     "hash": "8115836736a81020",
-     "prev": "93cfaa95588c6891"
+     "hash": "8115836736a8102064e8180d9e21808137815ea15b50aa49b488e7a1f7df862a",
+     "prev": "93cfaa95588c68914ba2770c8e60f6e7f2d87ed2f66f774f36b80e72d8cd87c8"
     },
     {
      "title": "Issue 4: Navigating the Future: Embracing Web3 & Community-Centric Approaches",
@@ -253,8 +254,8 @@
      "date": "2023-10-15",
      "url": "https://consciousconcepts.substack.com/p/issue-4-navigating-the-future-embracing",
      "block": 73,
-     "hash": "93cfaa95588c6891",
-     "prev": "4c995d5f8c95ae6f"
+     "hash": "93cfaa95588c68914ba2770c8e60f6e7f2d87ed2f66f774f36b80e72d8cd87c8",
+     "prev": "4c995d5f8c95ae6f1e91af034a197ccbd364211632b7452dca9a8f3c6d88a03b"
     },
     {
      "title": "Embracing Agility",
@@ -263,8 +264,8 @@
      "date": "2023-10-13",
      "url": "https://consciousconcepts.substack.com/p/embracing-agility",
      "block": 71,
-     "hash": "5e327fb3777197bf",
-     "prev": "c2ab92bdab8cc18d"
+     "hash": "5e327fb3777197bf6f8ce2a2c25f1339dad692ff58a9f7b5dd1b86488f320271",
+     "prev": "c2ab92bdab8cc18de4799c8bf663366e84163e381b43b353b881a73d44d37c7e"
     },
     {
      "title": "Issue 3: Adoption Waves - Slowly, then All At Once",
@@ -273,8 +274,8 @@
      "date": "2023-10-01",
      "url": "https://consciousconcepts.substack.com/p/issue-3-adoption-waves-slowly-then",
      "block": 66,
-     "hash": "ee98904e2c565898",
-     "prev": "1380707918baac92"
+     "hash": "ee98904e2c565898a635a8232dc4b62521ed9d2a4f885251edec5896b92eca54",
+     "prev": "1380707918baac92eb7645c07aa3bbf38c55ef958b42607d72fb9feeaff6c192"
     },
     {
      "title": "Issue 2: The Current State of Education - Challenges & The Call for Transformation",
@@ -283,8 +284,8 @@
      "date": "2023-09-30",
      "url": "https://consciousconcepts.substack.com/p/issue-2-the-current-state-of-education",
      "block": 64,
-     "hash": "b2e7980cb49078cd",
-     "prev": "b0be5afa0cfa0830"
+     "hash": "b2e7980cb49078cd7e40f18bcb3009591b1c80ea876a928aa7cde049f5bf8f95",
+     "prev": "b0be5afa0cfa08306524d641f591a6d7d1631da8fda30d7fabdebbf1e112e3c0"
     },
     {
      "title": "Issue 1: Advancing WEB 3 Education - A Pathway to Empowerment & Mass Adoption",
@@ -293,8 +294,8 @@
      "date": "2023-09-30",
      "url": "https://consciousconcepts.substack.com/p/issue-1-advancing-web-3-education",
      "block": 63,
-     "hash": "b0be5afa0cfa0830",
-     "prev": "09cf517dbeafabf9"
+     "hash": "b0be5afa0cfa08306524d641f591a6d7d1631da8fda30d7fabdebbf1e112e3c0",
+     "prev": "09cf517dbeafabf95eb5bda2d942acec01585b91b3816f1469bc823fa6eb427c"
     },
     {
      "title": "Welcome to Web3 Weekly",
@@ -303,8 +304,8 @@
      "date": "2023-09-30",
      "url": "https://consciousconcepts.substack.com/p/welcome-to-web3-weekly",
      "block": 65,
-     "hash": "1380707918baac92",
-     "prev": "b2e7980cb49078cd"
+     "hash": "1380707918baac92eb7645c07aa3bbf38c55ef958b42607d72fb9feeaff6c192",
+     "prev": "b2e7980cb49078cd7e40f18bcb3009591b1c80ea876a928aa7cde049f5bf8f95"
     },
     {
      "title": "Degen Diaries (Mar 18)",
@@ -313,8 +314,8 @@
      "date": "2023-03-18",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-812",
      "block": 37,
-     "hash": "ae23af66a898b4d6",
-     "prev": "69f7072417ba4a25"
+     "hash": "ae23af66a898b4d640a19e0e7c3fd2a6066bcbc42e780fd5df3bea5cd7344a3a",
+     "prev": "69f7072417ba4a25b26cf7d89450509091f3c0b23aefbe6cb26c364d4d10db69"
     },
     {
      "title": "Degen Diaries Monday March 13",
@@ -323,8 +324,8 @@
      "date": "2023-03-13",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-monday-march-13",
      "block": 36,
-     "hash": "69f7072417ba4a25",
-     "prev": "79d22c494db7153d"
+     "hash": "69f7072417ba4a25b26cf7d89450509091f3c0b23aefbe6cb26c364d4d10db69",
+     "prev": "79d22c494db7153d346dbedc0327533e2f459e6893d04cbe91c28d8344a47626"
     },
     {
      "title": "A Smowl Story About a Community With a Huge Heart",
@@ -333,8 +334,8 @@
      "date": "2022-06-14",
      "url": "https://consciousconcepts.substack.com/p/a-smowl-story-about-a-community-with",
      "block": 23,
-     "hash": "0bcd7cd1972c3083",
-     "prev": "3d949b8f5288d322"
+     "hash": "0bcd7cd1972c30832f5de19e02852a0687094d65dbab3da391655628185a41ff",
+     "prev": "3d949b8f5288d322ee664cf8807dddf97ecf222d8b13195739b9c912473e005b"
     },
     {
      "title": "Conscious Concepts: There are No Shortcuts",
@@ -343,8 +344,8 @@
      "date": "2022-03-19",
      "url": "https://consciousconcepts.substack.com/p/-conscious-concepts-there-are-no",
      "block": 22,
-     "hash": "3d949b8f5288d322",
-     "prev": "7ea662d89471feea"
+     "hash": "3d949b8f5288d322ee664cf8807dddf97ecf222d8b13195739b9c912473e005b",
+     "prev": "7ea662d89471feea507b8fc0e2c2b1753e2a7232aed156c5f849772dd664cf50"
     },
     {
      "title": "Conscious Concepts Issue #3: Essential Ways to Keep Ego at Bay",
@@ -353,8 +354,8 @@
      "date": "2022-03-18",
      "url": "https://consciousconcepts.substack.com/p/-conscious-concepts-issue-3-essential",
      "block": 20,
-     "hash": "8a05ea4579c83dbd",
-     "prev": "e81445b168ec5e1f"
+     "hash": "8a05ea4579c83dbddf612f27411e3e969d3d247ff29df39a6e289d0f739030af",
+     "prev": "e81445b168ec5e1f021306fa1148e0c7fc2e4ba8bd50d035dc92d1809b2cd924"
     },
     {
      "title": "Conscious Concepts Issue #2: Experience is Not the Best Teacher",
@@ -363,8 +364,8 @@
      "date": "2022-03-18",
      "url": "https://consciousconcepts.substack.com/p/-conscious-concepts-issue-2-experience",
      "block": 19,
-     "hash": "e81445b168ec5e1f",
-     "prev": "b34420106c069909"
+     "hash": "e81445b168ec5e1f021306fa1148e0c7fc2e4ba8bd50d035dc92d1809b2cd924",
+     "prev": "b34420106c0699095ab6104cd8b45ffdc2eb99acf08d680ccce6f88a8893303a"
     },
     {
      "title": "The Age of Instant Noodles",
@@ -373,8 +374,8 @@
      "date": "2022-03-18",
      "url": "https://consciousconcepts.substack.com/p/the-age-of-instant-noodles",
      "block": 21,
-     "hash": "7ea662d89471feea",
-     "prev": "8a05ea4579c83dbd"
+     "hash": "7ea662d89471feea507b8fc0e2c2b1753e2a7232aed156c5f849772dd664cf50",
+     "prev": "8a05ea4579c83dbddf612f27411e3e969d3d247ff29df39a6e289d0f739030af"
     },
     {
      "title": "Web3Weekly e-book (2025)",
@@ -382,9 +383,10 @@
      "area": "Web3Weekly",
      "date": "2025-10-04",
      "url": "",
+     "body": "A collected edition of my 2025 Web3Weekly issues.",
      "block": 130,
-     "hash": "f15d8d3af473c420",
-     "prev": "ee3e7e12618b3c12"
+     "hash": "f15d8d3af473c42045c184290fae2dcd931249e48defc60f7cece9e0accf7bb2",
+     "prev": "ee3e7e12618b3c122a48c25b9f6a299b1f706de8ff8147d36cf34fe6793ef1a7"
     },
     {
      "title": "+54 more issues on LinkedIn",
@@ -400,6 +402,7 @@
    "name": "Podcasts",
    "color": "#ff4d6d",
    "style": "gallery",
+   "blurb": "From the live shows and podcasts I've hosted, and the times other people kindly had me on theirs. I love a real conversation more than a polished script.",
    "total": 23,
    "items": [
     {
@@ -409,8 +412,8 @@
      "date": "2025-02-19",
      "url": "https://www.youtube.com/watch?v=-PGGo2_aYos",
      "block": 125,
-     "hash": "3f7d0a78b7d4e4a8",
-     "prev": "9cd81c160d109e06"
+     "hash": "3f7d0a78b7d4e4a8d7cf9544c2f55d4768e0a352d06ac5275cda356df3d1cde5",
+     "prev": "9cd81c160d109e0646c41867c25389b4fd92587ef48fd4167263f3058e2aa9de"
     },
     {
      "title": "Web3 Weekly: Special episode with @doranmaul",
@@ -419,8 +422,8 @@
      "date": "2025-02-18",
      "url": "https://www.youtube.com/watch?v=Hk-wFlPhDm0",
      "block": 124,
-     "hash": "9cd81c160d109e06",
-     "prev": "ca0a739209b41f1c"
+     "hash": "9cd81c160d109e0646c41867c25389b4fd92587ef48fd4167263f3058e2aa9de",
+     "prev": "ca0a739209b41f1c270ffc3c943285e85ddada6c86f92e9e62a12166f6d69329"
     },
     {
      "title": "Web3 Weekly: Hunting for Profits with Godlysan, MirrorGains",
@@ -429,8 +432,8 @@
      "date": "2025-02-13",
      "url": "https://www.youtube.com/watch?v=Ec6U3C8ncZE",
      "block": 123,
-     "hash": "ca0a739209b41f1c",
-     "prev": "2c2cf153c9b76e23"
+     "hash": "ca0a739209b41f1c270ffc3c943285e85ddada6c86f92e9e62a12166f6d69329",
+     "prev": "2c2cf153c9b76e23f8261915a6d35bcb4d882aad0367938b121bdfe4c0827780"
     },
     {
      "title": "Web3 Weekly: Memecoins, KOLs & Legislation with Siddhant Pandey",
@@ -439,8 +442,8 @@
      "date": "2025-02-06",
      "url": "https://www.youtube.com/watch?v=dQK4DsnW0T4",
      "block": 122,
-     "hash": "2c2cf153c9b76e23",
-     "prev": "07f0c195cf47aa4a"
+     "hash": "2c2cf153c9b76e23f8261915a6d35bcb4d882aad0367938b121bdfe4c0827780",
+     "prev": "07f0c195cf47aa4a08e88e6c31c6e8016adb3b4c2f75ed056389a4e5ba0d548c"
     },
     {
      "title": "Web3 Weekly: Legal Basics for Web3 Degens with Siddhant Pandey (Is It Legal)",
@@ -449,8 +452,8 @@
      "date": "2025-01-18",
      "url": "https://www.youtube.com/watch?v=83byfdNCKtM",
      "block": 121,
-     "hash": "07f0c195cf47aa4a",
-     "prev": "e8ad0dd2cb7c9c23"
+     "hash": "07f0c195cf47aa4a08e88e6c31c6e8016adb3b4c2f75ed056389a4e5ba0d548c",
+     "prev": "e8ad0dd2cb7c9c23baa5dd8e547b6df1540fd772abc3c12c561e12b0dfc0dbfc"
     },
     {
      "title": "Web3 Weekly: Patricia Arro, OpenGuild / Polkadot SEA",
@@ -458,9 +461,10 @@
      "area": "Web3 Weekly Live (Museigen.io, hosted)",
      "date": "2025-01-09",
      "url": "https://www.youtube.com/watch?v=RELotWXupik",
+     "body": "Patricia Arro of OpenGuild on building the Polkadot developer community across Southeast Asia.",
      "block": 120,
-     "hash": "e8ad0dd2cb7c9c23",
-     "prev": "07bfd4e0c484d7fe"
+     "hash": "e8ad0dd2cb7c9c23baa5dd8e547b6df1540fd772abc3c12c561e12b0dfc0dbfc",
+     "prev": "07bfd4e0c484d7fec5243022f238399ea2611ef0b51f71366691b91e499da704"
     },
     {
      "title": "Web3 Weekly: Timothy Asiimwe, Mercy Corps Ventures (Crypto For Good)",
@@ -468,9 +472,10 @@
      "area": "Web3 Weekly Live (Museigen.io, hosted)",
      "date": "2024-12-12",
      "url": "https://www.youtube.com/watch?v=qHr-4qSoKfo",
+     "body": "Timothy Asiimwe of Mercy Corps Ventures joined me to talk crypto for good: blockchain tools that reach people traditional finance leaves out.",
      "block": 118,
-     "hash": "898f91b689a7cc99",
-     "prev": "0af733e492932e7c"
+     "hash": "898f91b689a7cc990ec53b1acd71d484ca7d10bb5217b3542f3a79c22cea84ec",
+     "prev": "0af733e492932e7c6a0e1edfda9fd1668d5c9747e7c6d7c9494b9d8d93d23554"
     },
     {
      "title": "Web3 Weekly",
@@ -479,8 +484,8 @@
      "date": "2024-12-05",
      "url": "https://www.youtube.com/watch?v=eJCCtFn069Y",
      "block": 117,
-     "hash": "0af733e492932e7c",
-     "prev": "70c6c545a1b755c4"
+     "hash": "0af733e492932e7c6a0e1edfda9fd1668d5c9747e7c6d7c9494b9d8d93d23554",
+     "prev": "70c6c545a1b755c4d6303cd539203107c0c53501b1832085eeab9eb817a611d0"
     },
     {
      "title": "Web3 Weekly: DevconSEA recap with Moe Iman, Founders Hub",
@@ -488,9 +493,10 @@
      "area": "Web3 Weekly Live (Museigen.io, hosted)",
      "date": "2024-11-28",
      "url": "https://www.youtube.com/watch?v=VXHLx8-AOGE",
+     "body": "Looking back on Devcon SEA in Bangkok with Moe Iman of Founders Hub.",
      "block": 114,
-     "hash": "9fca5503273001e7",
-     "prev": "64c0108483830fa9"
+     "hash": "9fca5503273001e711d6495eade41809fd5f91c17d7af9c97af3afc8a21b4c69",
+     "prev": "64c0108483830fa919ef7ba18ef599fd1e0a5a6b97b6664a2e62c6634c40694c"
     },
     {
      "title": "Web3 Weekly: Keith Dawson, Founder & CEO of Qualoo",
@@ -498,9 +504,10 @@
      "area": "Web3 Weekly Live (Museigen.io, hosted)",
      "date": "2024-10-24",
      "url": "https://www.youtube.com/watch?v=NpxST7GL6hg",
+     "body": "I talked with Keith Dawson, founder and CEO of Qualoo, about mapping the world's internet infrastructure and why decentralized networks matter.",
      "block": 110,
-     "hash": "4f4765cb9586ffa5",
-     "prev": "5bcdc16e5776b3f0"
+     "hash": "4f4765cb9586ffa547e409ebd65696156e4f7c4effb91e6e4c3746c19512224c",
+     "prev": "5bcdc16e5776b3f07bb5f94a954a80c29e3b3bfb7fb0fe797c830d4f565170ae"
     },
     {
      "title": "Web3 Weekly: Sustainable solutions with Xctuality founders (Warren Woon, Adrian)",
@@ -509,8 +516,8 @@
      "date": "2024-10-09",
      "url": "https://www.youtube.com/watch?v=xjthtZGpArg",
      "block": 107,
-     "hash": "2624bd15e6a50712",
-     "prev": "b5a006c9409b2166"
+     "hash": "2624bd15e6a50712041b5324b35ea3768dc22a5c597370a84f7e81efd6d44372",
+     "prev": "b5a006c9409b2166a625eb5eb4e9390d7f169d94c5461e41b72e1afba48269a8"
     },
     {
      "title": "Web3 Weekly",
@@ -519,8 +526,8 @@
      "date": "2024-09-10",
      "url": "https://www.youtube.com/watch?v=Qh981oj-reg",
      "block": 105,
-     "hash": "2da8660b869a42ff",
-     "prev": "480f1aec3dfa40a5"
+     "hash": "2da8660b869a42ff6e9617935c8a479700e399aee7a3ee4a3aa3cbadb1da5af0",
+     "prev": "480f1aec3dfa40a55ba7444866537f13bd122ad0387bb8de6ffa428c54675be2"
     },
     {
      "title": "Web3 and Beyond: What to Expect (guest)",
@@ -528,9 +535,10 @@
      "area": "Guest appearances",
      "date": "2024-03-02",
      "url": "https://www.youtube.com/watch?v=rdY3hqr1rBk",
+     "body": "I joined Museigen's stream as a guest to talk about where Web3 goes next.",
      "block": 92,
-     "hash": "7b9ed6ea7d07060a",
-     "prev": "75c5fab7f7d6f213"
+     "hash": "7b9ed6ea7d07060aa18c0a479e4182b495e72ac78f53276430e2fefa75b6af06",
+     "prev": "75c5fab7f7d6f213a221ec29c746e92f7f7eaa7a169c96bd2e1b877a35946aa6"
     },
     {
      "title": "Degen Diaries: Episode 11",
@@ -539,8 +547,8 @@
      "date": "2023-02-23",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-episode-11",
      "block": 35,
-     "hash": "79d22c494db7153d",
-     "prev": "eafce36d94a9e0c4"
+     "hash": "79d22c494db7153d346dbedc0327533e2f459e6893d04cbe91c28d8344a47626",
+     "prev": "eafce36d94a9e0c4079d9c19f8be1fac0146c42977a8bd52fa3fe61157bb39f8"
     },
     {
      "title": "Degen Diaries Episode 10",
@@ -549,8 +557,8 @@
      "date": "2023-02-20",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-episode-10",
      "block": 34,
-     "hash": "eafce36d94a9e0c4",
-     "prev": "405ca4a6d56e7799"
+     "hash": "eafce36d94a9e0c4079d9c19f8be1fac0146c42977a8bd52fa3fe61157bb39f8",
+     "prev": "405ca4a6d56e77992bf0c4bf87e72591454cdc43f327c9fcd8ede31125d4fc77"
     },
     {
      "title": "The Degen Diaries: Wed Feb 15",
@@ -559,8 +567,8 @@
      "date": "2023-02-15",
      "url": "https://consciousconcepts.substack.com/p/the-degen-diaries-wed-feb-15",
      "block": 33,
-     "hash": "405ca4a6d56e7799",
-     "prev": "8d21a2ca695dc5b0"
+     "hash": "405ca4a6d56e77992bf0c4bf87e72591454cdc43f327c9fcd8ede31125d4fc77",
+     "prev": "8d21a2ca695dc5b0ab04a64d3d36edc8489428330b1820edb6f2c5d7df933c1b"
     },
     {
      "title": "Degen Diaries Episode 8",
@@ -569,8 +577,8 @@
      "date": "2023-01-25",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-7a1",
      "block": 32,
-     "hash": "8d21a2ca695dc5b0",
-     "prev": "978ee1209ab9fa7d"
+     "hash": "8d21a2ca695dc5b0ab04a64d3d36edc8489428330b1820edb6f2c5d7df933c1b",
+     "prev": "978ee1209ab9fa7df63841ddf1c0f0521e1f56cce08b3916830cd5751f16c591"
     },
     {
      "title": "Degen Diaries Episode 6",
@@ -579,8 +587,8 @@
      "date": "2023-01-23",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-bdc",
      "block": 31,
-     "hash": "978ee1209ab9fa7d",
-     "prev": "ba43a213e5507781"
+     "hash": "978ee1209ab9fa7df63841ddf1c0f0521e1f56cce08b3916830cd5751f16c591",
+     "prev": "ba43a213e5507781fc16739389a48c37d27da2fe817d29b2254b55638dcd45ed"
     },
     {
      "title": "Degen Diaries Episode 5",
@@ -589,8 +597,8 @@
      "date": "2023-01-19",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-ae0",
      "block": 30,
-     "hash": "ba43a213e5507781",
-     "prev": "dc09b950e573126f"
+     "hash": "ba43a213e5507781fc16739389a48c37d27da2fe817d29b2254b55638dcd45ed",
+     "prev": "dc09b950e573126f45ff501724e928110a5c3bb1545f9af8bcd58441d256f575"
     },
     {
      "title": "Degen Diaries Episode 4",
@@ -599,8 +607,8 @@
      "date": "2023-01-18",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-437",
      "block": 29,
-     "hash": "dc09b950e573126f",
-     "prev": "9694ce2a71447847"
+     "hash": "dc09b950e573126f45ff501724e928110a5c3bb1545f9af8bcd58441d256f575",
+     "prev": "9694ce2a71447847bb2ae3ac93c9cda7fe78423e2a35933a3cbc81068d3da4f2"
     },
     {
      "title": "Degen Diaries Episode 3",
@@ -609,8 +617,8 @@
      "date": "2023-01-17",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-9c2",
      "block": 28,
-     "hash": "9694ce2a71447847",
-     "prev": "4e73ef4ab7e99249"
+     "hash": "9694ce2a71447847bb2ae3ac93c9cda7fe78423e2a35933a3cbc81068d3da4f2",
+     "prev": "4e73ef4ab7e992497ef2d61191c635312c8774bf193f1c4be9d515d3fa0a2a03"
     },
     {
      "title": "Degen Diaries Episode 2",
@@ -619,8 +627,8 @@
      "date": "2023-01-16",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries-f4b",
      "block": 27,
-     "hash": "4e73ef4ab7e99249",
-     "prev": "e8062b904a9297a8"
+     "hash": "4e73ef4ab7e992497ef2d61191c635312c8774bf193f1c4be9d515d3fa0a2a03",
+     "prev": "e8062b904a9297a88272be55f4d5be0e3e441125cad026b6db4c8d78da04a7c3"
     },
     {
      "title": "Degen Diaries Episode 1",
@@ -629,8 +637,8 @@
      "date": "2023-01-15",
      "url": "https://consciousconcepts.substack.com/p/degen-diaries",
      "block": 26,
-     "hash": "e8062b904a9297a8",
-     "prev": "4d7e65be005c52f3"
+     "hash": "e8062b904a9297a88272be55f4d5be0e3e441125cad026b6db4c8d78da04a7c3",
+     "prev": "4d7e65be005c52f3e3cd324a110ddc03146fa3280d4bb7a7e29d2733901cb9eb"
     }
    ]
   },
@@ -639,7 +647,8 @@
    "name": "Talks & Workshops",
    "color": "#2fd38a",
    "style": "plaza",
-   "total": 17,
+   "blurb": "From the talks, panels and workshops I've led or moderated, in person and online. My favourite part is always the room: the questions people bring.",
+   "total": 16,
    "items": [
     {
      "title": "The Navigation Blueprint",
@@ -647,9 +656,9 @@
      "area": "Speaking",
      "date": "2026-11",
      "url": "",
-     "block": 155,
-     "hash": "743f52a99c45c815",
-     "prev": "b66538e2d7f55dbc"
+     "block": 153,
+     "hash": "97aa337627fcd1982c5e6e2041fa7212801adc8670b0e5fd8cf62fb24d1ee305",
+     "prev": "a7e818f76604facfe6aac60e1f42372067bc9aa1a28e7243715a95fe9f80f502"
     },
     {
      "title": "KORCOS 2026: Designing for Agency (workshop, South Korea)",
@@ -657,26 +666,10 @@
      "area": "Speaking",
      "date": "2026-10",
      "url": "",
-     "slides": [
-      "assets/korcos-2026/s-01.jpg",
-      "assets/korcos-2026/s-02.jpg",
-      "assets/korcos-2026/s-03.jpg",
-      "assets/korcos-2026/s-04.jpg",
-      "assets/korcos-2026/s-05.jpg",
-      "assets/korcos-2026/s-06.jpg",
-      "assets/korcos-2026/s-07.jpg",
-      "assets/korcos-2026/s-08.jpg",
-      "assets/korcos-2026/s-09.jpg",
-      "assets/korcos-2026/s-10.jpg",
-      "assets/korcos-2026/s-11.jpg",
-      "assets/korcos-2026/s-12.jpg",
-      "assets/korcos-2026/s-13.jpg",
-      "assets/korcos-2026/s-14.jpg",
-      "assets/korcos-2026/s-15.jpg"
-     ],
-     "block": 150,
-     "hash": "7ad44f2d99406243",
-     "prev": "868db1caa49adb08"
+     "body": "A hands-on workshop built on Designing for AGENCY. People run a RISE audit of their own setting, find the gap that matters most, and leave with one one-degree shift they can start on Monday.",
+     "block": 149,
+     "hash": "cf67353f346044647b11d36fbf9abab858263ea81308039441b9edc2b8f31595",
+     "prev": "7ac220cb2ee35364f83ce9337a94d92a03062eb8ec50e56214fba36835dd13d7"
     },
     {
      "title": "EARCOS 2026: Designing for Agency (workshop, Bangkok, Thailand)",
@@ -684,9 +677,10 @@
      "area": "Speaking",
      "date": "2026-10",
      "url": "",
-     "block": 149,
-     "hash": "868db1caa49adb08",
-     "prev": "c63fd4e1ce28b4d6"
+     "body": "The Designing for AGENCY workshop for school leaders and teachers across East Asia: listen, organize, start small.",
+     "block": 148,
+     "hash": "7ac220cb2ee35364f83ce9337a94d92a03062eb8ec50e56214fba36835dd13d7",
+     "prev": "4551809bc416f0347c88c3dba85d5cc45004c602eb0195618b78f2fa0485ce27"
     },
     {
      "title": "AIFE Yokohama 2026 (Apr 11-12)",
@@ -695,8 +689,8 @@
      "date": "2026-04",
      "url": "",
      "block": 136,
-     "hash": "27a1996c9cec3533",
-     "prev": "f6dcc7deec3ae62d"
+     "hash": "27a1996c9cec3533061269bbd81d46264ebc0964ed4d5c4177088045bfc390f6",
+     "prev": "f6dcc7deec3ae62d2c9f0a0e25ca3f0e09deb0f4e26208ec2854f89abac14bdf"
     },
     {
      "title": "Panel: AI, agency and the Korean AI Basic Act",
@@ -705,18 +699,8 @@
      "date": "2026-04",
      "url": "",
      "block": 140,
-     "hash": "d0f4384306f41ace",
-     "prev": "ce00a228023e6290"
-    },
-    {
-     "title": "School admin retreat 2026: AI Agency Snapshot",
-     "sub": "Talk · 2026-04",
-     "area": "Speaking",
-     "date": "2026-04",
-     "url": "",
-     "block": 141,
-     "hash": "69ff4dfe0a2f6f15",
-     "prev": "d0f4384306f41ace"
+     "hash": "d0f4384306f41acee25f153a6768d534a8f0af1623e955eb89ba322454ee6db5",
+     "prev": "ce00a228023e6290a55cad29aefb987d55470089543195c0568c4a3aec8ddb44"
     },
     {
      "title": "From Prompt to Performance",
@@ -725,8 +709,8 @@
      "date": "2026-04",
      "url": "",
      "block": 139,
-     "hash": "ce00a228023e6290",
-     "prev": "99a97641b5dbbae3"
+     "hash": "ce00a228023e6290a55cad29aefb987d55470089543195c0568c4a3aec8ddb44",
+     "prev": "99a97641b5dbbae38645e802020af8ba7486a7a5ea5cefdfab65bdbeeae70224"
     },
     {
      "title": "Expanding Transparency and Reflection",
@@ -735,8 +719,8 @@
      "date": "2026-04",
      "url": "",
      "block": 138,
-     "hash": "99a97641b5dbbae3",
-     "prev": "3fa09adf2840f47d"
+     "hash": "99a97641b5dbbae38645e802020af8ba7486a7a5ea5cefdfab65bdbeeae70224",
+     "prev": "3fa09adf2840f47dd4a5664ff8c459381e3c5a7021c97b1189bec4e4b3d26027"
     },
     {
      "title": "Signal > Noise talk",
@@ -745,8 +729,8 @@
      "date": "2025-10",
      "url": "",
      "block": 127,
-     "hash": "7a4421c44f3a7560",
-     "prev": "b92d31cea3f19557"
+     "hash": "7a4421c44f3a75608d6353199346dbe63e74ef6616d81e25f8cd038455edb444",
+     "prev": "b92d31cea3f195575b1b598b5dd33e8486f708e46a979af2b4f8913ce28b88e8"
     },
     {
      "title": "Web3 Swap Debate 2024, Bangkok (Museigen.io)",
@@ -754,9 +738,10 @@
      "area": "Speaking",
      "date": "2024-11-08",
      "url": "https://www.youtube.com/watch?v=bwOp01Q2LLU",
+     "body": "A live Web3 debate in Bangkok, run by Museigen.io during Devcon week.",
      "block": 113,
-     "hash": "64c0108483830fa9",
-     "prev": "cc0c54471a2a6a88"
+     "hash": "64c0108483830fa919ef7ba18ef599fd1e0a5a6b97b6664a2e62c6634c40694c",
+     "prev": "cc0c54471a2a6a885c56fbf1d70eaf3cca8885cde03672b265fce163f6b0007d"
     },
     {
      "title": "Qualoo at Telecoms World Asia",
@@ -765,8 +750,8 @@
      "date": "2024-11",
      "url": "",
      "block": 112,
-     "hash": "cc0c54471a2a6a88",
-     "prev": "e267f4e30560cfb5"
+     "hash": "cc0c54471a2a6a885c56fbf1d70eaf3cca8885cde03672b265fce163f6b0007d",
+     "prev": "e267f4e30560cfb54eebaaf797b47b87fe5341b53fb02c34a9ee57d3e120c152"
     },
     {
      "title": "ABC Conclave Bangkok 2024: moderated \"The Infrastructure Shift: Why DePINs Matter in Web3's Next Wave\" (Devcon week)",
@@ -776,9 +761,10 @@
      "url": "https://www.abcconclave.com/bangkok/agenda",
      "lat": 13.76,
      "lon": 100.5,
+     "body": "During Devcon SEA week I moderated \"The Infrastructure Shift: Why DePINs Matter in Web3's Next Wave\" at ABC Conclave, with speakers from Aethir, Ginco, Tashi Network, Coach K Productions and Qualoo.",
      "block": 111,
-     "hash": "e267f4e30560cfb5",
-     "prev": "4f4765cb9586ffa5"
+     "hash": "e267f4e30560cfb54eebaaf797b47b87fe5341b53fb02c34a9ee57d3e120c152",
+     "prev": "4f4765cb9586ffa547e409ebd65696156e4f7c4effb91e6e4c3746c19512224c"
     },
     {
      "title": "Qualoo X Spaces (23 Oct 2024)",
@@ -787,8 +773,8 @@
      "date": "2024-10",
      "url": "",
      "block": 106,
-     "hash": "b5a006c9409b2166",
-     "prev": "2da8660b869a42ff"
+     "hash": "b5a006c9409b2166a625eb5eb4e9390d7f169d94c5461e41b72e1afba48269a8",
+     "prev": "2da8660b869a42ff6e9617935c8a479700e399aee7a3ee4a3aa3cbadb1da5af0"
     },
     {
      "title": "Wiki Finance Expo Bangkok 2024: hosted a Web3 panel",
@@ -798,9 +784,10 @@
      "url": "",
      "lat": 13.76,
      "lon": 100.5,
+     "body": "I hosted a Web3 panel at WikiEXPO Thailand in Bangkok, the same day AdLunam interviewed me.",
      "block": 101,
-     "hash": "d3132bb13c979984",
-     "prev": "a7cf789c03c2ba30"
+     "hash": "d3132bb13c979984044a29838700dfa81ee77f1138d314eb7ff1ddbc6f8da3e3",
+     "prev": "a7cf789c03c2ba30eaf3bbc7831fad0410c7118cee55313023950a9f57b11713"
     },
     {
      "title": "Embracing Web3, Disruption, Decentralization & Digital Assets (21C Learning Bangkok workshop)",
@@ -808,9 +795,11 @@
      "area": "Speaking",
      "date": "2024-03",
      "url": "",
+     "body": "My workshop for educators on Web 1, 2 and 3, digital ownership and what decentralization could mean for learning. Everyone set up a wallet and walked through two metaverse worlds I built.",
+     "photo": "assets/embracing-web3/s-01.jpg",
      "block": 88,
-     "hash": "6f69acab1763ba68",
-     "prev": "e0663c4465d4dfaf"
+     "hash": "6f69acab1763ba68b174e2e00f06370d9d66a5512207b48d4c53cdac3f6581b5",
+     "prev": "e0663c4465d4dfaf76d14e7cf640ace84f3e612623778cdf329cbc928d71f42c"
     },
     {
      "title": "Museigen.io panel, 11 Dec 2023",
@@ -819,8 +808,8 @@
      "date": "2023-12-11",
      "url": "",
      "block": 84,
-     "hash": "ead1b2ec44d0675e",
-     "prev": "b6d931d6d4adcac3"
+     "hash": "ead1b2ec44d0675e70e8c4ee8512b74a244a9bc2472e8fccc2d7cf31258acb9a",
+     "prev": "b6d931d6d4adcac33188a95ddf13b3858aaf6e1e7086708f404cbfe3223cc301"
     },
     {
      "title": "Web3, AI and Metaverse in Health and Wellness",
@@ -829,8 +818,8 @@
      "date": "2023-11",
      "url": "",
      "block": 82,
-     "hash": "c4b49f3b551a0199",
-     "prev": "eb9f6d647ea5a7df"
+     "hash": "c4b49f3b551a01990419c4aee53d75737baeb25cd69ff627646d98a942b47bd4",
+     "prev": "eb9f6d647ea5a7df9d0e41a9ca9608f48160a9d9e500b1f5ca88e8da6903e380"
     }
    ]
   },
@@ -839,6 +828,7 @@
    "name": "Writing",
    "color": "#b57bff",
    "style": "gallery",
+   "blurb": "One of my articles, many of them written for the Qualoo community on LinkedIn, where I try to make sense of AI, Web3 and learning for people who are busy doing the work.",
    "total": 12,
    "items": [
     {
@@ -847,9 +837,9 @@
      "area": "Qualoo",
      "date": "2026-11-07",
      "url": "",
-     "block": 158,
-     "hash": "ebf198c3a2c23ca9",
-     "prev": "7edb5d42a4d7fbab"
+     "block": 156,
+     "hash": "14b1bc2c789ee4882dfbac8b88f3ee3c32d798e602ea66f2f71c2f7c98d3015c",
+     "prev": "abf1d0512c48e44b1f220dc7506398fd1b4a9016e7ee0ef2c001fef4c50392ea"
     },
     {
      "title": "Qualoo: 2024 in Review",
@@ -858,8 +848,8 @@
      "date": "2025-01-01",
      "url": "",
      "block": 119,
-     "hash": "07bfd4e0c484d7fe",
-     "prev": "898f91b689a7cc99"
+     "hash": "07bfd4e0c484d7fec5243022f238399ea2611ef0b51f71366691b91e499da704",
+     "prev": "898f91b689a7cc990ec53b1acd71d484ca7d10bb5217b3542f3a79c22cea84ec"
     },
     {
      "title": "The Infrastructure Shift: Why DePINs Matter in Web3's Next Wave",
@@ -868,8 +858,8 @@
      "date": "2024-12-04",
      "url": "",
      "block": 116,
-     "hash": "70c6c545a1b755c4",
-     "prev": "9e5f22a43d6037ea"
+     "hash": "70c6c545a1b755c4d6303cd539203107c0c53501b1832085eeab9eb817a611d0",
+     "prev": "9e5f22a43d6037ea06e1741d0203c7c95552cb4ca540cd08200b248e179a1350"
     },
     {
      "title": "Bangkok, DePINs, and the Web3 Energy Shift",
@@ -878,8 +868,8 @@
      "date": "2024-12-01",
      "url": "",
      "block": 115,
-     "hash": "9e5f22a43d6037ea",
-     "prev": "9fca5503273001e7"
+     "hash": "9e5f22a43d6037ea06e1741d0203c7c95552cb4ca540cd08200b248e179a1350",
+     "prev": "9fca5503273001e711d6495eade41809fd5f91c17d7af9c97af3afc8a21b4c69"
     },
     {
      "title": "A Journey Back Home: Why We Deserve Better Internet",
@@ -888,8 +878,8 @@
      "date": "2024-10-21",
      "url": "",
      "block": 109,
-     "hash": "5bcdc16e5776b3f0",
-     "prev": "5ac3efe2bf63f6ac"
+     "hash": "5bcdc16e5776b3f07bb5f94a954a80c29e3b3bfb7fb0fe797c830d4f565170ae",
+     "prev": "5ac3efe2bf63f6ac4989c94359187b26ee3c8fbc896944b32826b425497e61f3"
     },
     {
      "title": "Riding Qualoo's Wave into Token 2049",
@@ -898,8 +888,8 @@
      "date": "2024-10-20",
      "url": "",
      "block": 108,
-     "hash": "5ac3efe2bf63f6ac",
-     "prev": "2624bd15e6a50712"
+     "hash": "5ac3efe2bf63f6ac4989c94359187b26ee3c8fbc896944b32826b425497e61f3",
+     "prev": "2624bd15e6a50712041b5324b35ea3768dc22a5c597370a84f7e81efd6d44372"
     },
     {
      "title": "DePIN Unleashed: An Interview with Keith Dawson, CEO of Qualoo",
@@ -908,8 +898,8 @@
      "date": "2024-09-10",
      "url": "",
      "block": 104,
-     "hash": "480f1aec3dfa40a5",
-     "prev": "98453f7e32ff5456"
+     "hash": "480f1aec3dfa40a55ba7444866537f13bd122ad0387bb8de6ffa428c54675be2",
+     "prev": "98453f7e32ff5456891e208b7c8cef9bbc081a1e8437efbcc8c63ec182ca3c0b"
     },
     {
      "title": "The Road to Singapore: Exploring the Future of Connectivity at Token 2049",
@@ -918,8 +908,8 @@
      "date": "2024-09-09",
      "url": "",
      "block": 103,
-     "hash": "98453f7e32ff5456",
-     "prev": "e542a50d551415b5"
+     "hash": "98453f7e32ff5456891e208b7c8cef9bbc081a1e8437efbcc8c63ec182ca3c0b",
+     "prev": "e542a50d551415b51f6793548c333374f825e549b093857d900a6dacedd97e85"
     },
     {
      "title": "The Rise of DePIN: Decentralizing the Future of Infrastructure",
@@ -928,8 +918,8 @@
      "date": "2024-09-01",
      "url": "",
      "block": 102,
-     "hash": "e542a50d551415b5",
-     "prev": "d3132bb13c979984"
+     "hash": "e542a50d551415b51f6793548c333374f825e549b093857d900a6dacedd97e85",
+     "prev": "d3132bb13c979984044a29838700dfa81ee77f1138d314eb7ff1ddbc6f8da3e3"
     },
     {
      "title": "Integrating DePINs: How Businesses Can Leverage Its Technology for Growth",
@@ -938,8 +928,8 @@
      "date": "2024-08-16",
      "url": "",
      "block": 99,
-     "hash": "a58b4ceedd77c57d",
-     "prev": "5e84ccea6d69d4a7"
+     "hash": "a58b4ceedd77c57dde349517496e3c5543b85bdefd7750cfd67b35da564e7489",
+     "prev": "5e84ccea6d69d4a709cbfb2b2f0a65f34fcfd548680c3283266c295e859a05b2"
     },
     {
      "title": "Linked IN Qualoo Newsletter Issue 1",
@@ -948,8 +938,8 @@
      "date": "2024-07-06",
      "url": "",
      "block": 97,
-     "hash": "552fc734879eee78",
-     "prev": "7bbd1e6b3dd9a0a7"
+     "hash": "552fc734879eee784b0176533573d766dfd0a179d4814b0cc2b5ba9cbd5fc1cd",
+     "prev": "7bbd1e6b3dd9a0a7983b5f6ada6375ef419d91a4ce4f7c26d7a6f508f3a56e39"
     },
     {
      "title": "Qualoo LinkedIn Newsletter Issue 2: Your Google Maps for the Global Internet Infrastructure",
@@ -958,8 +948,8 @@
      "date": "2024-07-06",
      "url": "",
      "block": 98,
-     "hash": "5e84ccea6d69d4a7",
-     "prev": "552fc734879eee78"
+     "hash": "5e84ccea6d69d4a709cbfb2b2f0a65f34fcfd548680c3283266c295e859a05b2",
+     "prev": "552fc734879eee784b0176533573d766dfd0a179d4814b0cc2b5ba9cbd5fc1cd"
     }
    ]
   },
@@ -968,6 +958,7 @@
    "name": "Personal Writing",
    "color": "#7cf0c0",
    "style": "hall",
+   "blurb": "Personal writing: my Conscious Classroom blog (2016 to 2024) and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
    "total": 203,
    "items": [
     {
@@ -978,8 +969,8 @@
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/the-2024-southeast-asia-blockchain-week-%f0%9f%87%b9%f0%9f%87%ad/",
      "arm": 0,
      "block": 95,
-     "hash": "de4f2b5784d57622",
-     "prev": "2a17b9e8805f1d64"
+     "hash": "de4f2b5784d576221f1bd53dc191030291b1aa68bb0a1199b72e651946bdbaf1",
+     "prev": "2a17b9e8805f1d64bafb01e346dfe21e17f625475e85e8b5a8e46e4693c3d384"
     },
     {
      "title": "Network Effects 📶",
@@ -989,8 +980,8 @@
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/network-effects-%f0%9f%93%b6/",
      "arm": 0,
      "block": 94,
-     "hash": "2a17b9e8805f1d64",
-     "prev": "7741a3d9cdb9fbea"
+     "hash": "2a17b9e8805f1d64bafb01e346dfe21e17f625475e85e8b5a8e46e4693c3d384",
+     "prev": "7741a3d9cdb9fbead3d2f59b2bf27a7ad755a16f7b3b2743d238895212bab871"
     },
     {
      "title": "From Rekt to Rescued with ClaimRecov",
@@ -1000,8 +991,8 @@
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/from-rekt-to-rescued-with-claimrecov/",
      "arm": 0,
      "block": 93,
-     "hash": "7741a3d9cdb9fbea",
-     "prev": "7b9ed6ea7d07060a"
+     "hash": "7741a3d9cdb9fbead3d2f59b2bf27a7ad755a16f7b3b2743d238895212bab871",
+     "prev": "7b9ed6ea7d07060aa18c0a479e4182b495e72ac78f53276430e2fefa75b6af06"
     },
     {
      "title": "“TOKEN-2022”: Explain it to me like I'm 5",
@@ -1011,8 +1002,8 @@
      "url": "https://consciousclassroom.wordpress.com/2024/05/05/token-2022-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 96,
-     "hash": "7bbd1e6b3dd9a0a7",
-     "prev": "de4f2b5784d57622"
+     "hash": "7bbd1e6b3dd9a0a7983b5f6ada6375ef419d91a4ce4f7c26d7a6f508f3a56e39",
+     "prev": "de4f2b5784d576221f1bd53dc191030291b1aa68bb0a1199b72e651946bdbaf1"
     },
     {
      "title": "Web3: How We Got Here",
@@ -1022,8 +1013,8 @@
      "url": "https://consciousclassroom.wordpress.com/2024/02/11/web3-how-we-got-here/",
      "arm": 0,
      "block": 87,
-     "hash": "e0663c4465d4dfaf",
-     "prev": "1ff3f54c335bc2b4"
+     "hash": "e0663c4465d4dfaf76d14e7cf640ace84f3e612623778cdf329cbc928d71f42c",
+     "prev": "1ff3f54c335bc2b4e532e379399a472f19e17e5a6038eda8b09dbe3244784396"
     },
     {
      "title": "Armada: “Explain it to me like I'm 5.”",
@@ -1033,8 +1024,8 @@
      "url": "https://consciousclassroom.wordpress.com/2024/01/23/armada-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 86,
-     "hash": "1ff3f54c335bc2b4",
-     "prev": "43dbb973e42b9382"
+     "hash": "1ff3f54c335bc2b4e532e379399a472f19e17e5a6038eda8b09dbe3244784396",
+     "prev": "43dbb973e42b9382e5cc97292e1a2d646ae9a2b1f9cd6c0472c293360a7edd0a"
     },
     {
      "title": "Explain it to me like I'm 5: impermanent loss",
@@ -1044,8 +1035,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/12/18/explain-it-to-me-like-im-5-impairment-loss/",
      "arm": 0,
      "block": 85,
-     "hash": "43dbb973e42b9382",
-     "prev": "ead1b2ec44d0675e"
+     "hash": "43dbb973e42b9382e5cc97292e1a2d646ae9a2b1f9cd6c0472c293360a7edd0a",
+     "prev": "ead1b2ec44d0675e70e8c4ee8512b74a244a9bc2472e8fccc2d7cf31258acb9a"
     },
     {
      "title": "“Explain it to me like I'm 5:” The Bitcoin Halving",
@@ -1055,8 +1046,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/12/03/explain-it-to-me-like-im-5-the-bitcoin-halving/",
      "arm": 0,
      "block": 83,
-     "hash": "b6d931d6d4adcac3",
-     "prev": "c4b49f3b551a0199"
+     "hash": "b6d931d6d4adcac33188a95ddf13b3858aaf6e1e7086708f404cbfe3223cc301",
+     "prev": "c4b49f3b551a01990419c4aee53d75737baeb25cd69ff627646d98a942b47bd4"
     },
     {
      "title": "Growing Web3Edu 🌐 Ecosystem 🌱 ∞",
@@ -1066,8 +1057,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/10/21/growing-web3edu-%f0%9f%8c%90-ecosystem-%f0%9f%8c%b1-%e2%88%9e/",
      "arm": 0,
      "block": 80,
-     "hash": "822811d1e8026acf",
-     "prev": "4df01beaa44db5a4"
+     "hash": "822811d1e8026acf63abed515cb8258299bf40ff1ba2f2844a1fe351d5e3e89e",
+     "prev": "4df01beaa44db5a400b4bb275317128e7567464c68b5afcb808661832d20f3b1"
     },
     {
      "title": "gamifying wellness: Explain it to me Like I'm 5",
@@ -1077,8 +1068,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/10/15/gamifying-wellness-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 75,
-     "hash": "ab1a1156f10dfe58",
-     "prev": "8115836736a81020"
+     "hash": "ab1a1156f10dfe58ca6f36e0dcd6a13e6eee36680112a61defde52341eecc7b1",
+     "prev": "8115836736a8102064e8180d9e21808137815ea15b50aa49b488e7a1f7df862a"
     },
     {
      "title": "Embracing Agility: The Pros of Cutting Through Red Tape in Dynamic Working Environments",
@@ -1088,8 +1079,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/10/10/embracing-agility-the-pros-of-cutting-through-red-tape-in-dynamic-working-environments/",
      "arm": 0,
      "block": 70,
-     "hash": "c2ab92bdab8cc18d",
-     "prev": "b0a55527d1e66b2d"
+     "hash": "c2ab92bdab8cc18de4799c8bf663366e84163e381b43b353b881a73d44d37c7e",
+     "prev": "b0a55527d1e66b2d48fefe54aeb91e6f4166c507c2b1dd9d7ed482b81bd774f5"
     },
     {
      "title": "Embracing Change: Why Universities Need to Evolve for the Digital Age",
@@ -1099,8 +1090,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/10/07/embracing-change-why-universities-need-to-evolve-for-the-digital-age/",
      "arm": 0,
      "block": 69,
-     "hash": "b0a55527d1e66b2d",
-     "prev": "b9ee8292afeb7e75"
+     "hash": "b0a55527d1e66b2d48fefe54aeb91e6f4166c507c2b1dd9d7ed482b81bd774f5",
+     "prev": "b9ee8292afeb7e75e961ae99e0bc9ca8470718106b75acd04700b9cc0bcbcc91"
     },
     {
      "title": "Breaking Free from Internet Woes: The Qualoo Revolution",
@@ -1110,8 +1101,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/10/04/breaking-free-from-internet-woes-the-qualoo-revolution/",
      "arm": 0,
      "block": 68,
-     "hash": "b9ee8292afeb7e75",
-     "prev": "540daaa0806fe0db"
+     "hash": "b9ee8292afeb7e75e961ae99e0bc9ca8470718106b75acd04700b9cc0bcbcc91",
+     "prev": "540daaa0806fe0dbc40f404d4202fc2aafcc168ee0971c2a45b7103d5df86135"
     },
     {
      "title": "Network Effects –",
@@ -1121,8 +1112,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/10/02/explain-it-to-me-like-im-5-network-effects/",
      "arm": 0,
      "block": 67,
-     "hash": "540daaa0806fe0db",
-     "prev": "ee98904e2c565898"
+     "hash": "540daaa0806fe0dbc40f404d4202fc2aafcc168ee0971c2a45b7103d5df86135",
+     "prev": "ee98904e2c565898a635a8232dc4b62521ed9d2a4f885251edec5896b92eca54"
     },
     {
      "title": "The Benefits of Web3 Education",
@@ -1132,8 +1123,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/09/26/the-benefits-of-web3-education/",
      "arm": 0,
      "block": 62,
-     "hash": "09cf517dbeafabf9",
-     "prev": "01c23b2f246dc9ad"
+     "hash": "09cf517dbeafabf95eb5bda2d942acec01585b91b3816f1469bc823fa6eb427c",
+     "prev": "01c23b2f246dc9ad652ffab07cb8cc165f506ed7b0eecdb6241edfd4aa3f6280"
     },
     {
      "title": "NFTs are DED: “Explain it to me Like I'm 5”",
@@ -1143,8 +1134,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/09/21/nfts-are-ded-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 61,
-     "hash": "01c23b2f246dc9ad",
-     "prev": "76936e6e567db32f"
+     "hash": "01c23b2f246dc9ad652ffab07cb8cc165f506ed7b0eecdb6241edfd4aa3f6280",
+     "prev": "76936e6e567db32fad5f120a89747613ab4cc430a045d0699f0401609a576563"
     },
     {
      "title": "ETFs: “explain it to me like I'm 5”",
@@ -1154,8 +1145,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/09/16/etfs-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 60,
-     "hash": "76936e6e567db32f",
-     "prev": "796114c8a72cfb88"
+     "hash": "76936e6e567db32fad5f120a89747613ab4cc430a045d0699f0401609a576563",
+     "prev": "796114c8a72cfb88ab7ab7025da092b3a9de61eb590c4760437a7cd90e7e2f75"
     },
     {
      "title": "Explain NFT Memberships to me like I'm 5.",
@@ -1165,8 +1156,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/09/09/explain-nft-memberships-to-me-like-im-5/",
      "arm": 0,
      "block": 59,
-     "hash": "796114c8a72cfb88",
-     "prev": "f3218a4bdece33ee"
+     "hash": "796114c8a72cfb88ab7ab7025da092b3a9de61eb590c4760437a7cd90e7e2f75",
+     "prev": "f3218a4bdece33ee204cb3f55660b99ba4aa9f032075759f4084d3a12d19c4ac"
     },
     {
      "title": "Daos: “Explain it to me like I'm 5 “",
@@ -1176,8 +1167,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/19/daos-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 58,
-     "hash": "f3218a4bdece33ee",
-     "prev": "ad392d02d94b60db"
+     "hash": "f3218a4bdece33ee204cb3f55660b99ba4aa9f032075759f4084d3a12d19c4ac",
+     "prev": "ad392d02d94b60db5151110033d20d6af938eb2f7d86c877be16f3f4cd94cd25"
     },
     {
      "title": "Proof of Stake: “Explain it to me like I'm 5”",
@@ -1187,8 +1178,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/17/proof-of-stake-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 57,
-     "hash": "ad392d02d94b60db",
-     "prev": "c8273edf55682e3f"
+     "hash": "ad392d02d94b60db5151110033d20d6af938eb2f7d86c877be16f3f4cd94cd25",
+     "prev": "c8273edf55682e3f750c5f963b79f8443999795dc259398fa9c1649d040f7d0d"
     },
     {
      "title": "GweI: “Explain it to me Like I'm 5”",
@@ -1198,8 +1189,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/16/gwei-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 56,
-     "hash": "c8273edf55682e3f",
-     "prev": "bc18b3ef3ae5d22a"
+     "hash": "c8273edf55682e3f750c5f963b79f8443999795dc259398fa9c1649d040f7d0d",
+     "prev": "bc18b3ef3ae5d22a0454012b34abebe40fda34e698c07ad6199ee0ddf358d91e"
     },
     {
      "title": "XRP: “Explain it to me like I'm 5.”",
@@ -1209,8 +1200,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/15/xrp-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 55,
-     "hash": "bc18b3ef3ae5d22a",
-     "prev": "afb663a6bb3ba584"
+     "hash": "bc18b3ef3ae5d22a0454012b34abebe40fda34e698c07ad6199ee0ddf358d91e",
+     "prev": "afb663a6bb3ba584dae0c776d3ef9fc0146b866dc9d657b1dce6d5f6aabc645e"
     },
     {
      "title": "Tokenization:  “Explain it to me like I'm 5.”",
@@ -1220,8 +1211,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/14/tokenization-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 54,
-     "hash": "afb663a6bb3ba584",
-     "prev": "bad5e8eafc14ab9e"
+     "hash": "afb663a6bb3ba584dae0c776d3ef9fc0146b866dc9d657b1dce6d5f6aabc645e",
+     "prev": "bad5e8eafc14ab9eee494209fb3b1547dd134eee8c48940ec6787cda17d3b236"
     },
     {
      "title": "CBDC's: “Explain it to me like I'm 5.”",
@@ -1231,8 +1222,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/13/cbdcs-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 53,
-     "hash": "bad5e8eafc14ab9e",
-     "prev": "1c6aa67df6a631b3"
+     "hash": "bad5e8eafc14ab9eee494209fb3b1547dd134eee8c48940ec6787cda17d3b236",
+     "prev": "1c6aa67df6a631b303c4e9b3388ab4dcb5fbcfd9ad7d61b8beac5de9aa556741"
     },
     {
      "title": "SOLONA: Explain it to me like I'm 5.”",
@@ -1242,8 +1233,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/12/solona-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 52,
-     "hash": "1c6aa67df6a631b3",
-     "prev": "2507d058fcb909aa"
+     "hash": "1c6aa67df6a631b303c4e9b3388ab4dcb5fbcfd9ad7d61b8beac5de9aa556741",
+     "prev": "2507d058fcb909aa4133c8203912a9db228bcbe383ca734ebb1888353bd38c63"
     },
     {
      "title": "ETH Smart Contracts: “Explain it to me like I'm 5.”",
@@ -1253,8 +1244,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/11/eth-smart-contracts-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 51,
-     "hash": "2507d058fcb909aa",
-     "prev": "bff04e95e73f311b"
+     "hash": "2507d058fcb909aa4133c8203912a9db228bcbe383ca734ebb1888353bd38c63",
+     "prev": "bff04e95e73f311b57f77bd65593414bc5c420bae39c05469ad6bfe750190fdb"
     },
     {
      "title": "Cultivating Creativity in the Age of the   Algorithm",
@@ -1264,8 +1255,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/09/cultivating-creativity-in-the-age-of-the-algorithm/",
      "arm": 0,
      "block": 50,
-     "hash": "bff04e95e73f311b",
-     "prev": "c0a1d0f2c033fd55"
+     "hash": "bff04e95e73f311b57f77bd65593414bc5c420bae39c05469ad6bfe750190fdb",
+     "prev": "c0a1d0f2c033fd5511277247e73d5f2244a4cf191bc60b8c0bfb070a53979762"
     },
     {
      "title": "Bitcoin Mining: “Explain it to me Like I'm 5.”",
@@ -1275,8 +1266,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/09/bitcoin-mining-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 49,
-     "hash": "c0a1d0f2c033fd55",
-     "prev": "34456c07c65cca5d"
+     "hash": "c0a1d0f2c033fd5511277247e73d5f2244a4cf191bc60b8c0bfb070a53979762",
+     "prev": "34456c07c65cca5d29ce5016cfb9dd37d857fcfae66c5978a54434f4433294d1"
     },
     {
      "title": "Work-FLOW:Leveraging Altered States",
@@ -1286,8 +1277,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/08/work-flowleveraging-altered-states/",
      "arm": 0,
      "block": 48,
-     "hash": "34456c07c65cca5d",
-     "prev": "ce2c18bff2d80812"
+     "hash": "34456c07c65cca5d29ce5016cfb9dd37d857fcfae66c5978a54434f4433294d1",
+     "prev": "ce2c18bff2d80812d93b18b4a9c6fbc03d5f1eda2acedd1a502390a918f663bd"
     },
     {
      "title": "HashRate: “Explain it to me Like I'm 5”",
@@ -1297,8 +1288,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/07/hashrate-explain-it-to-me-like-im-5/",
      "arm": 0,
      "block": 47,
-     "hash": "ce2c18bff2d80812",
-     "prev": "e22823709beb8b82"
+     "hash": "ce2c18bff2d80812d93b18b4a9c6fbc03d5f1eda2acedd1a502390a918f663bd",
+     "prev": "e22823709beb8b829cdca3a407c4fe6e5ec52f322e4592219a24b34712f60e0a"
     },
     {
      "title": "The Byzantine empire problem: “Explain it to me like I'm 5.”",
@@ -1308,8 +1299,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/04/3329/",
      "arm": 0,
      "block": 46,
-     "hash": "e22823709beb8b82",
-     "prev": "7a089cbce30a601d"
+     "hash": "e22823709beb8b829cdca3a407c4fe6e5ec52f322e4592219a24b34712f60e0a",
+     "prev": "7a089cbce30a601db5a254494858a94aee5f6fe65ef4ebba71dee9bebc4a179f"
     },
     {
      "title": "The Blockchain: “Explain it to me like Im…”",
@@ -1319,8 +1310,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/04/the-blockchain-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 45,
-     "hash": "7a089cbce30a601d",
-     "prev": "e78f67022e1faf28"
+     "hash": "7a089cbce30a601db5a254494858a94aee5f6fe65ef4ebba71dee9bebc4a179f",
+     "prev": "e78f67022e1faf2894d9dac2d37ec887aa26ccbe9bbe5cc6f7d722acc2df19ce"
     },
     {
      "title": "Dapps: “Explain it to me like I'm…”",
@@ -1330,8 +1321,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/03/dapps-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 44,
-     "hash": "e78f67022e1faf28",
-     "prev": "768573d5867f6a0f"
+     "hash": "e78f67022e1faf2894d9dac2d37ec887aa26ccbe9bbe5cc6f7d722acc2df19ce",
+     "prev": "768573d5867f6a0f94272cc1097dec19e888285bbd463ff4227e7835729f30c2"
     },
     {
      "title": "USDT (Tether) “Explain it to me like I'm..”",
@@ -1341,8 +1332,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/07/01/usdt-tether-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 43,
-     "hash": "768573d5867f6a0f",
-     "prev": "fa1d991125493c91"
+     "hash": "768573d5867f6a0f94272cc1097dec19e888285bbd463ff4227e7835729f30c2",
+     "prev": "fa1d991125493c9156cb982218fddff27d85f08b83ab548487eee8053a3fc8ae"
     },
     {
      "title": "Oncyber Metaverse: “Explain it to me like I'm…”",
@@ -1352,8 +1343,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/06/30/oncyber-metaverse-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 42,
-     "hash": "fa1d991125493c91",
-     "prev": "71e637d73a3ccbf0"
+     "hash": "fa1d991125493c9156cb982218fddff27d85f08b83ab548487eee8053a3fc8ae",
+     "prev": "71e637d73a3ccbf045e83bfa7dbc94f0cf5be6f51a4c9685ffacf9a3d59a9412"
     },
     {
      "title": "The Bitcoin Halving: “Explain it to me like I'm…”",
@@ -1363,8 +1354,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/06/28/the-bitcoin-halving-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 41,
-     "hash": "71e637d73a3ccbf0",
-     "prev": "541ff4c9abc0a93c"
+     "hash": "71e637d73a3ccbf045e83bfa7dbc94f0cf5be6f51a4c9685ffacf9a3d59a9412",
+     "prev": "541ff4c9abc0a93c1e3aa7573af7d9f75ec45a7324a45344d10c951c26b1c3db"
     },
     {
      "title": "Daos: “Explain it to me like I'm…”",
@@ -1374,8 +1365,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/06/26/daos-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 40,
-     "hash": "541ff4c9abc0a93c",
-     "prev": "24b53647425de979"
+     "hash": "541ff4c9abc0a93c1e3aa7573af7d9f75ec45a7324a45344d10c951c26b1c3db",
+     "prev": "24b53647425de9791f6728ad27f5854fff51594b9d93d891efa03d9673c0bd95"
     },
     {
      "title": "The global liquidity crisis: “Explain it to me like I'm…”",
@@ -1385,8 +1376,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/06/22/the-global-liquidity-crisis-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 39,
-     "hash": "24b53647425de979",
-     "prev": "bc3b23f02f7f2ce9"
+     "hash": "24b53647425de9791f6728ad27f5854fff51594b9d93d891efa03d9673c0bd95",
+     "prev": "bc3b23f02f7f2ce93628311b78de32a90edc81010fe5a5b7faffe84706719060"
     },
     {
      "title": "The Blackrock BITCOIN ETF: Explain it to me like I'm..",
@@ -1396,8 +1387,8 @@
      "url": "https://consciousclassroom.wordpress.com/2023/06/21/the-blackrock-bitcoin-etf-explain-it-to-me-like-im/",
      "arm": 0,
      "block": 38,
-     "hash": "bc3b23f02f7f2ce9",
-     "prev": "ae23af66a898b4d6"
+     "hash": "bc3b23f02f7f2ce93628311b78de32a90edc81010fe5a5b7faffe84706719060",
+     "prev": "ae23af66a898b4d640a19e0e7c3fd2a6066bcbc42e780fd5df3bea5cd7344a3a"
     },
     {
      "title": "+145 more posts",
@@ -1415,8 +1406,8 @@
      "url": "https://theartofassimilating.wordpress.com/2018/10/31/the-art-of-journalism/",
      "arm": 1,
      "block": 18,
-     "hash": "b34420106c069909",
-     "prev": "5108cec2e24e44fb"
+     "hash": "b34420106c0699095ab6104cd8b45ffdc2eb99acf08d680ccce6f88a8893303a",
+     "prev": "5108cec2e24e44fbe8f82ac50220b97a2766e1a567fd80dd164628b79881a2fc"
     },
     {
      "title": "Tour Istanbul",
@@ -1428,8 +1419,8 @@
      "lon": 28.98,
      "arm": 1,
      "block": 17,
-     "hash": "5108cec2e24e44fb",
-     "prev": "954d5fe478e301f9"
+     "hash": "5108cec2e24e44fbe8f82ac50220b97a2766e1a567fd80dd164628b79881a2fc",
+     "prev": "954d5fe478e301f98a9028b9301b2ee88238323deded7eabda8413fb0bc1ae7e"
     },
     {
      "title": "“The Most Instagrammable City in the World?”",
@@ -1439,8 +1430,8 @@
      "url": "https://theartofassimilating.wordpress.com/2017/09/28/the-most-instagrammable-city-in-the-world-2/",
      "arm": 1,
      "block": 16,
-     "hash": "954d5fe478e301f9",
-     "prev": "eeb8e3625bd2f04a"
+     "hash": "954d5fe478e301f98a9028b9301b2ee88238323deded7eabda8413fb0bc1ae7e",
+     "prev": "eeb8e3625bd2f04a117ba17dca6c0c08937d2814e1a94096a4102fb6911d67b1"
     },
     {
      "title": "My First Passport",
@@ -1450,8 +1441,8 @@
      "url": "https://theartofassimilating.wordpress.com/2017/09/23/my-first-passport/",
      "arm": 1,
      "block": 15,
-     "hash": "eeb8e3625bd2f04a",
-     "prev": "84cfed3161e2cc54"
+     "hash": "eeb8e3625bd2f04a117ba17dca6c0c08937d2814e1a94096a4102fb6911d67b1",
+     "prev": "84cfed3161e2cc546700d40adeef94c03adb8ca0a5e24aaba38c55b67c39c114"
     },
     {
      "title": "F.A.I.L. – Our Summer Blogging Series '16",
@@ -1461,8 +1452,8 @@
      "url": "https://theartofassimilating.wordpress.com/2017/09/09/f-a-i-l-our-summer-blogging-series-16/",
      "arm": 1,
      "block": 14,
-     "hash": "84cfed3161e2cc54",
-     "prev": "f7960e92e963522d"
+     "hash": "84cfed3161e2cc546700d40adeef94c03adb8ca0a5e24aaba38c55b67c39c114",
+     "prev": "f7960e92e963522de70f1a4fa8e2a6c627d663d771acd7a76ae6af184c76ec9e"
     },
     {
      "title": "We're BACK!",
@@ -1472,8 +1463,8 @@
      "url": "https://theartofassimilating.wordpress.com/2017/09/05/were-back/",
      "arm": 1,
      "block": 12,
-     "hash": "b2e779265741535e",
-     "prev": "1e2255692cd313a4"
+     "hash": "b2e779265741535ed39c4ad1f926d79fafa3333547662c1aa733de4a7aa29875",
+     "prev": "1e2255692cd313a40244c95337e56f56cda3038c28151278e0b9e29ed2980f07"
     },
     {
      "title": "“What?”  A different look at language",
@@ -1483,8 +1474,8 @@
      "url": "https://theartofassimilating.wordpress.com/2017/09/05/what-a-different-look-at-language/",
      "arm": 1,
      "block": 13,
-     "hash": "f7960e92e963522d",
-     "prev": "b2e779265741535e"
+     "hash": "f7960e92e963522de70f1a4fa8e2a6c627d663d771acd7a76ae6af184c76ec9e",
+     "prev": "b2e779265741535ed39c4ad1f926d79fafa3333547662c1aa733de4a7aa29875"
     },
     {
      "title": "50 – 50 Summer Vlogging Series",
@@ -1494,8 +1485,8 @@
      "url": "https://theartofassimilating.wordpress.com/2016/06/17/50-50-summer-vlogging-series/",
      "arm": 1,
      "block": 11,
-     "hash": "1e2255692cd313a4",
-     "prev": "254284369a34ca05"
+     "hash": "1e2255692cd313a40244c95337e56f56cda3038c28151278e0b9e29ed2980f07",
+     "prev": "254284369a34ca05547eb0f45d3fdc9da311317a195781a9781bf83510e7f689"
     },
     {
      "title": "Bagan, Myanmar",
@@ -1507,8 +1498,8 @@
      "lon": 94.86,
      "arm": 1,
      "block": 9,
-     "hash": "f3efee5c23d9029f",
-     "prev": "1d1c13d00d06949c"
+     "hash": "f3efee5c23d9029f4242e335f5b927aed55c98b802ea517d21d2b639cbea6c09",
+     "prev": "1d1c13d00d06949ca3340c176de06f046a17fc0e9f059ca98b27545ed93ecd1e"
     },
     {
      "title": "Yangon, Myanmar",
@@ -1520,8 +1511,8 @@
      "lon": 96.17,
      "arm": 1,
      "block": 10,
-     "hash": "254284369a34ca05",
-     "prev": "f3efee5c23d9029f"
+     "hash": "254284369a34ca05547eb0f45d3fdc9da311317a195781a9781bf83510e7f689",
+     "prev": "f3efee5c23d9029f4242e335f5b927aed55c98b802ea517d21d2b639cbea6c09"
     },
     {
      "title": "Float On : Part 2  Float or Bust",
@@ -1533,8 +1524,8 @@
      "lon": 102.79,
      "arm": 1,
      "block": 7,
-     "hash": "e7158c7b09f36225",
-     "prev": "2f732140a75bb3e1"
+     "hash": "e7158c7b09f362256a89ba42db955088c6c79894021e8d913acb4143b226cac1",
+     "prev": "2f732140a75bb3e15c85cc9ca80a2e3f08a12247d792240391f1794a1c464665"
     },
     {
      "title": "Float On: Part 1  The Race to Udon Thani",
@@ -1546,8 +1537,8 @@
      "lon": 102.79,
      "arm": 1,
      "block": 8,
-     "hash": "1d1c13d00d06949c",
-     "prev": "e7158c7b09f36225"
+     "hash": "1d1c13d00d06949ca3340c176de06f046a17fc0e9f059ca98b27545ed93ecd1e",
+     "prev": "e7158c7b09f362256a89ba42db955088c6c79894021e8d913acb4143b226cac1"
     },
     {
      "title": "18 Alternative Date Ideas Around The World",
@@ -1557,8 +1548,8 @@
      "url": "https://theartofassimilating.wordpress.com/2015/11/10/18-alternative-date-ideas-around-the-world/",
      "arm": 1,
      "block": 6,
-     "hash": "2f732140a75bb3e1",
-     "prev": "46258c47a2d7266c"
+     "hash": "2f732140a75bb3e15c85cc9ca80a2e3f08a12247d792240391f1794a1c464665",
+     "prev": "46258c47a2d7266c588810329aed6f12d8c3dc97ed17056f53b6764e15691892"
     },
     {
      "title": "24 Hours in Dubai, UAE",
@@ -1570,8 +1561,8 @@
      "lon": 55.27,
      "arm": 1,
      "block": 5,
-     "hash": "46258c47a2d7266c",
-     "prev": "e2830090cfe7ea1f"
+     "hash": "46258c47a2d7266c588810329aed6f12d8c3dc97ed17056f53b6764e15691892",
+     "prev": "e2830090cfe7ea1f78ddaf753d366c7211ecd204171837eef14c5a74b369ea6e"
     },
     {
      "title": "2015: The Year in Review",
@@ -1581,8 +1572,8 @@
      "url": "https://theartofassimilating.wordpress.com/2015/11/01/2015-the-year-in-review/",
      "arm": 1,
      "block": 3,
-     "hash": "559bc1f930730d2b",
-     "prev": "ae2a7b431430af0d"
+     "hash": "559bc1f930730d2b0bdd33365f9c5ff9eb09ebdd6894acdcac942ec19c44af05",
+     "prev": "ae2a7b431430af0d1e9452d5c0c15cb823eb5d1ee0a43391245845a7c260f8a8"
     },
     {
      "title": "Somewhere over the Dunes",
@@ -1594,8 +1585,8 @@
      "lon": 108.29,
      "arm": 1,
      "block": 4,
-     "hash": "e2830090cfe7ea1f",
-     "prev": "559bc1f930730d2b"
+     "hash": "e2830090cfe7ea1f78ddaf753d366c7211ecd204171837eef14c5a74b369ea6e",
+     "prev": "559bc1f930730d2b0bdd33365f9c5ff9eb09ebdd6894acdcac942ec19c44af05"
     },
     {
      "title": "Top 50 Adventures",
@@ -1605,8 +1596,8 @@
      "url": "https://theartofassimilating.wordpress.com/2015/08/31/top-50-adventures/",
      "arm": 1,
      "block": 2,
-     "hash": "ae2a7b431430af0d",
-     "prev": "94f60836cd87ce73"
+     "hash": "ae2a7b431430af0d1e9452d5c0c15cb823eb5d1ee0a43391245845a7c260f8a8",
+     "prev": "94f60836cd87ce738c477cb257bc25204a2cb63dc9daddec543c18f44b025bed"
     },
     {
      "title": "Eastern Yearns & Western Concerns",
@@ -1616,8 +1607,8 @@
      "url": "https://theartofassimilating.wordpress.com/2015/08/31/eastern-yearns-western-concerns/",
      "arm": 1,
      "block": 1,
-     "hash": "94f60836cd87ce73",
-     "prev": "bf84ff64f8ec2a03"
+     "hash": "94f60836cd87ce738c477cb257bc25204a2cb63dc9daddec543c18f44b025bed",
+     "prev": "bf84ff64f8ec2a034fc86b82db10909ba8a120291a564a8b1e53a5f43fddb521"
     },
     {
      "title": "30by30: Self Reflection, Self Preservation, & Self Celebration",
@@ -1627,8 +1618,8 @@
      "url": "https://theartofassimilating.wordpress.com/2015/08/31/30-by-30/",
      "arm": 1,
      "block": 0,
-     "hash": "bf84ff64f8ec2a03",
-     "prev": "0000000000000000"
+     "hash": "bf84ff64f8ec2a034fc86b82db10909ba8a120291a564a8b1e53a5f43fddb521",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000"
     }
    ]
   },
@@ -1637,6 +1628,7 @@
    "name": "Published & Featured",
    "color": "#ffb86b",
    "style": "gallery",
+   "blurb": "Work published by others, and pieces other people wrote about me. Designing for AGENCY, my book, sits at the centre.",
    "total": 6,
    "items": [
     {
@@ -1645,9 +1637,11 @@
      "area": "Published & Featured",
      "date": "2026-11-26",
      "url": "https://hackernoon.com/when-everyone-looks-qualified-who-actually-is",
-     "block": 165,
-     "hash": "87e0458e08e2df8f",
-     "prev": "4de842366bd06479"
+     "body": "When AI makes every CV and portfolio look polished, how do you tell who can actually do the work? My answer is proof of work you can check, which is the whole idea behind this site. It first ran as Web3Weekly Issue 82.",
+     "photo": "https://hackernoon.imgix.net/images/FA0UjNhgKGgjjLEax27JmwsBvt83-tn93wa5.png",
+     "block": 163,
+     "hash": "b88aee3ad79076db452ccdab31ba8c8ad87323f7af8f4e168c67424510191a5e",
+     "prev": "59a886c6f3a132a9f20203b8f834facb82471fdbc3f54f05db37115351cdac2f"
     },
     {
      "title": "AdLunam interview at WikiExpo Bangkok 2024 (World Metaverse Council member)",
@@ -1657,9 +1651,10 @@
      "url": "https://www.youtube.com/watch?v=VFHe2Ju9fQo",
      "lat": 13.76,
      "lon": 100.5,
+     "body": "Nadja Bester, co-founder of AdLunam, caught me at WikiEXPO Bangkok 2024, where I was speaking as a World Metaverse Council member. Nine minutes on Web3, the metaverse and education.",
      "block": 100,
-     "hash": "a7cf789c03c2ba30",
-     "prev": "a58b4ceedd77c57d"
+     "hash": "a7cf789c03c2ba30eaf3bbc7831fad0410c7118cee55313023950a9f57b11713",
+     "prev": "a58b4ceedd77c57dde349517496e3c5543b85bdefd7750cfd67b35da564e7489"
     },
     {
      "title": "Museigen: Getting to Know Web3 with Nick Garvin",
@@ -1667,9 +1662,10 @@
      "area": "Published & Featured",
      "date": "2024-03",
      "url": "https://museigen.io/getting-to-know-web3-with-nick-garvin/",
+     "body": "James Genove and Fermin Barrenechea III of Museigen had me on to talk about how Web3 differs from the internet we grew up with, why ownership matters, and where AI meets blockchain.",
      "block": 91,
-     "hash": "75c5fab7f7d6f213",
-     "prev": "26aa453ea5bb2258"
+     "hash": "75c5fab7f7d6f213a221ec29c746e92f7f7eaa7a169c96bd2e1b877a35946aa6",
+     "prev": "26aa453ea5bb225804bf962909af5031034a5b4fe5629ee407d8d182321d1a32"
     },
     {
      "title": "Red Lion: Meet Nick, multi-talented artist and educator",
@@ -1677,9 +1673,10 @@
      "area": "Published & Featured",
      "date": "2023-01",
      "url": "https://web.archive.org/web/20230203200934/https://www.redlion.news/article/meet-nick-multi-talented-artist-and-educator",
+     "body": "Red Lion profiled me as an artist and educator in early 2023, alongside my ArtDrop for the Redlion Gazette.",
      "block": 25,
-     "hash": "4d7e65be005c52f3",
-     "prev": "714a28cfe8aded0a"
+     "hash": "4d7e65be005c52f3e3cd324a110ddc03146fa3280d4bb7a7e29d2733901cb9eb",
+     "prev": "714a28cfe8aded0a18b4453fd9052ba736e4f4255d3cac25dff000969f7a51a9"
     },
     {
      "title": "Designing for AGENCY: A Playbook for Human-Centered Transformation in the AI Era",
@@ -1687,10 +1684,11 @@
      "area": "Designing for Agency",
      "date": "2026-04",
      "url": "https://www.amazon.com/DESIGNING-AGENCY-PLAYBOOK-HUMAN-CENTERED-TRANSFORMATION/dp/B0GYNX7FPS",
+     "body": "The book I wrote with Dion Norman. It's the playbook I wish I'd had for leading change in schools in the AI era: listen first, organize around what people actually want, and start small with one-degree shifts that compound. It came out in 2026 in English and Korean.",
      "star": true,
      "block": 137,
-     "hash": "3fa09adf2840f47d",
-     "prev": "27a1996c9cec3533"
+     "hash": "3fa09adf2840f47dd4a5664ff8c459381e3c5a7021c97b1189bec4e4b3d26027",
+     "prev": "27a1996c9cec3533061269bbd81d46264ebc0964ed4d5c4177088045bfc390f6"
     },
     {
      "title": "The metaverse and gamification: a new era in health and wellness",
@@ -1698,9 +1696,10 @@
      "area": "Published & Featured",
      "date": "2025-12",
      "url": "https://doi.org/10.1016/j.glohj.2025.11.007",
+     "body": "My peer-reviewed paper in Global Health Journal (vol. 9, issue 4, 2025). I wanted to show that metaverse worlds and game design can do real good for health and wellness, if we design them with care.",
      "block": 133,
-     "hash": "6059b51c1de5bc8b",
-     "prev": "e6b7169f0f8215dc"
+     "hash": "6059b51c1de5bc8b2a70c75594f15ffb033d713b0997551dabaa75d0816932b7",
+     "prev": "e6b7169f0f8215dcac9f6c194120d49f4c38bc36372e1826e967ebdb3dd0788a"
     }
    ]
   },
@@ -1709,6 +1708,7 @@
    "name": "Web3 Builds & Art",
    "color": "#ff6fd8",
    "style": "gallery",
+   "blurb": "Art and worlds I made: NFT collections, drops and metaverse spaces. This is the playful side of my Web3 work.",
    "total": 3,
    "items": [
     {
@@ -1717,9 +1717,11 @@
      "area": "Web3 Builds & Art",
      "date": "2024-03",
      "url": "https://oncyber.io/21clbkk",
+     "body": "My first metaverse world. I built it on oncyber.io for my Embracing Web3 workshop at 21st Century Learning in Bangkok, and it's where the idea for this universe started.",
+     "photo": "assets/embracing-web3/s-20.jpg",
      "block": 90,
-     "hash": "26aa453ea5bb2258",
-     "prev": "11b31bcbf30536a2"
+     "hash": "26aa453ea5bb225804bf962909af5031034a5b4fe5629ee407d8d182321d1a32",
+     "prev": "11b31bcbf30536a2d383d2256a521ad1df1ada56300ab4365aa5def535d49a58"
     },
     {
      "title": "Embracing Web3: after-party world (oncyber.io)",
@@ -1727,9 +1729,10 @@
      "area": "Web3 Builds & Art",
      "date": "2024-03",
      "url": "https://oncyber.io/nicksmetaverse",
+     "body": "Part two of the Embracing Web3 workshop: the after-party world people reached once they'd set up their first wallet.",
      "block": 89,
-     "hash": "11b31bcbf30536a2",
-     "prev": "6f69acab1763ba68"
+     "hash": "11b31bcbf30536a2d383d2256a521ad1df1ada56300ab4365aa5def535d49a58",
+     "prev": "6f69acab1763ba68b174e2e00f06370d9d66a5512207b48d4c53cdac3f6581b5"
     },
     {
      "title": "ONEPEPATATIME (Redlion ArtDrop #123, \"pushin P\" exhibition)",
@@ -1737,9 +1740,11 @@
      "area": "Web3 Builds & Art",
      "date": "2023-01",
      "url": "https://www.gazette.red/artdrops/123",
+     "body": "My commissioned NFT for Redlion Gazette holders, dropped in week 3 of the \"pushin P\" exhibition: pepe-style sneakers climbing \"metahill\" past the cc0 pieces from earlier weeks.",
+     "photo": "https://cdn.sanity.io/images/glinh2z7/production/4ed8b0b1ccdb4d90762ddcd9e2d0e6e43e437847-2606x2162.jpg?w=900",
      "block": 24,
-     "hash": "714a28cfe8aded0a",
-     "prev": "0bcd7cd1972c3083"
+     "hash": "714a28cfe8aded0a18b4453fd9052ba736e4f4255d3cac25dff000969f7a51a9",
+     "prev": "0bcd7cd1972c30832f5de19e02852a0687094d65dbab3da391655628185a41ff"
     }
    ]
   },
@@ -1748,7 +1753,8 @@
    "name": "Builds",
    "color": "#3ed6e0",
    "style": "hall",
-   "total": 12,
+   "blurb": "Something I built, often with AI as my pair. I make things to learn how they work, then share them so others can too.",
+   "total": 11,
    "items": [
     {
      "title": "lfg-redesign (app code)",
@@ -1756,9 +1762,9 @@
      "area": "Builds",
      "date": "2026-11",
      "url": "",
-     "block": 156,
-     "hash": "0203d7727198daec",
-     "prev": "743f52a99c45c815"
+     "block": 154,
+     "hash": "12590c0c72113d0921cb1a8fa50103640d94ba1ac2873d60e59015f8c323d862",
+     "prev": "97aa337627fcd1982c5e6e2041fa7212801adc8670b0e5fd8cf62fb24d1ee305"
     },
     {
      "title": "AI Games: Students Playing",
@@ -1766,9 +1772,9 @@
      "area": "Builds",
      "date": "2026-11",
      "url": "",
-     "block": 153,
-     "hash": "e465a93eec095d51",
-     "prev": "3ab82ddbe35cfdde"
+     "block": 151,
+     "hash": "6bbe2f887b9bec49db34b01266cec02917cabf4191baeaac5e9af39ca7e2be5a",
+     "prev": "1836327142f95a49156b205e1263408610e095c1eb38656a8c0225a45d325dc5"
     },
     {
      "title": "Calm Parent app (v6)",
@@ -1776,19 +1782,9 @@
      "area": "Builds",
      "date": "2026-11",
      "url": "",
-     "block": 154,
-     "hash": "b66538e2d7f55dbc",
-     "prev": "e465a93eec095d51"
-    },
-    {
-     "title": "PYPx Jeju Subway AI Prototype",
-     "sub": "Build · 2026-10",
-     "area": "Builds",
-     "date": "2026-10",
-     "url": "",
-     "block": 151,
-     "hash": "3638634cab3b0a92",
-     "prev": "7ad44f2d99406243"
+     "block": 152,
+     "hash": "a7e818f76604facfe6aac60e1f42372067bc9aa1a28e7243715a95fe9f80f502",
+     "prev": "6bbe2f887b9bec49db34b01266cec02917cabf4191baeaac5e9af39ca7e2be5a"
     },
     {
      "title": "Edge Web3Weekly (vibe coded)",
@@ -1796,9 +1792,9 @@
      "area": "Builds",
      "date": "2026-06",
      "url": "",
-     "block": 145,
-     "hash": "8427cfc3edc4b967",
-     "prev": "d222e77edb42ece6"
+     "block": 144,
+     "hash": "ff43151343e85ad6ec31971632c326fbe78c1c9367f7e1f5401f75be80fa2f89",
+     "prev": "a366ecee5391022811edc18f3f1c3181eda90436516db14396e9a8d545a0bea9"
     },
     {
      "title": "Vigil",
@@ -1806,9 +1802,9 @@
      "area": "Builds",
      "date": "2026-06",
      "url": "",
-     "block": 147,
-     "hash": "e9b8d84dcb6500eb",
-     "prev": "fb2bef21f76b5586"
+     "block": 146,
+     "hash": "e306dd6f0b6c9eef08734e5a4dc3dfe9340e4ac94bd8b6e3050ebc2f93d6a090",
+     "prev": "71349b6b06333734d316b080f82ca9d35ab4e19875470c44e157936df861730f"
     },
     {
      "title": "Reground PnL app",
@@ -1816,9 +1812,9 @@
      "area": "Builds",
      "date": "2026-06",
      "url": "",
-     "block": 146,
-     "hash": "fb2bef21f76b5586",
-     "prev": "8427cfc3edc4b967"
+     "block": 145,
+     "hash": "71349b6b06333734d316b080f82ca9d35ab4e19875470c44e157936df861730f",
+     "prev": "ff43151343e85ad6ec31971632c326fbe78c1c9367f7e1f5401f75be80fa2f89"
     },
     {
      "title": "Learn Find Grow (LFG) / Web3Edu pathway",
@@ -1827,8 +1823,8 @@
      "date": "2026-02",
      "url": "",
      "block": 135,
-     "hash": "f6dcc7deec3ae62d",
-     "prev": "d2285e854211e6c8"
+     "hash": "f6dcc7deec3ae62d2c9f0a0e25ca3f0e09deb0f4e26208ec2854f89abac14bdf",
+     "prev": "d2285e854211e6c8efd11fc5b8e04b322bdf67524317c0141dab98c92511712d"
     },
     {
      "title": "LFG Virtual CMO",
@@ -1837,8 +1833,8 @@
      "date": "2025-12",
      "url": "",
      "block": 132,
-     "hash": "e6b7169f0f8215dc",
-     "prev": "002227cdc5420d2c"
+     "hash": "e6b7169f0f8215dcac9f6c194120d49f4c38bc36372e1826e967ebdb3dd0788a",
+     "prev": "002227cdc5420d2c7c3908e7b24021e30042ee911529763718746064b2ccab0d"
     },
     {
      "title": "Claude skills library",
@@ -1847,8 +1843,8 @@
      "date": "2025-12",
      "url": "",
      "block": 131,
-     "hash": "002227cdc5420d2c",
-     "prev": "f15d8d3af473c420"
+     "hash": "002227cdc5420d2c7c3908e7b24021e30042ee911529763718746064b2ccab0d",
+     "prev": "f15d8d3af473c42045c184290fae2dcd931249e48defc60f7cece9e0accf7bb2"
     },
     {
      "title": "Web3Edu landing site",
@@ -1856,9 +1852,10 @@
      "area": "Builds",
      "date": "2025-10",
      "url": "https://github.com/NicholasKGarvin/Web3Edu",
+     "body": "The code behind this site. Web3Edu started as a simple landing page and grew into this Proof of Work universe.",
      "block": 128,
-     "hash": "d40afb88f0ef454d",
-     "prev": "7a4421c44f3a7560"
+     "hash": "d40afb88f0ef454dcde20b0841beb7d221f232878a821537d86c6328f94b71d6",
+     "prev": "7a4421c44f3a75608d6353199346dbe63e74ef6616d81e25f8cd038455edb444"
     },
     {
      "title": "LFG App Builder",
@@ -1867,8 +1864,8 @@
      "date": "2025-10",
      "url": "",
      "block": 126,
-     "hash": "b92d31cea3f19557",
-     "prev": "3f7d0a78b7d4e4a8"
+     "hash": "b92d31cea3f195575b1b598b5dd33e8486f708e46a979af2b4f8913ce28b88e8",
+     "prev": "3f7d0a78b7d4e4a8d7cf9544c2f55d4768e0a352d06ac5275cda356df3d1cde5"
     }
    ]
   },
@@ -1877,6 +1874,7 @@
    "name": "Courses",
    "color": "#9bff5a",
    "style": "plaza",
+   "blurb": "A course or learning program I designed, so other people can learn the things I've had to figure out the hard way.",
    "total": 1,
    "items": [
     {
@@ -1885,9 +1883,10 @@
      "area": "Web3Weekly",
      "date": "2025-10",
      "url": "",
+     "body": "A seven-day Web3Weekly challenge I made for solo founders: one small Web3 or AI step a day.",
      "block": 129,
-     "hash": "ee3e7e12618b3c12",
-     "prev": "d40afb88f0ef454d"
+     "hash": "ee3e7e12618b3c122a48c25b9f6a299b1f706de8ff8147d36cf34fe6793ef1a7",
+     "prev": "d40afb88f0ef454dcde20b0841beb7d221f232878a821537d86c6328f94b71d6"
     }
    ]
   }

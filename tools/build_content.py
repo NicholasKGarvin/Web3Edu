@@ -3,12 +3,16 @@
 
 Usage: python3 tools/build_content.py path/to/catalog.csv [path/to/private-blocklist.txt]
 
+If card-notes.csv sits next to the catalog, its rows add the back-of-card story
+(about), a video or audio link to play inside the card (media), a photo, or
+hide=yes to leave a piece out. Rows match a catalog row by link, else by exact title.
+
 The CSV has columns: type,area,title,date,link,status,notes.
 Because this repository and its GitHub Pages site are public, only links to
 public sites are kept (Google Drive and Gmail links are dropped) and the
 notes column is never copied.
 """
-import csv, hashlib, json, re, sys
+import csv, hashlib, json, os, re, sys
 from urllib.parse import urlparse
 
 PRIVATE_HOSTS = {"drive.google.com", "docs.google.com", "mail.google.com"}
@@ -35,6 +39,19 @@ ZONES = [
     ("builds", "Builds", "#3ed6e0", "hall", {"build / project"}),
     ("courses", "Courses", "#9bff5a", "plaza", {"course"}),
 ]
+
+# One line about each galaxy, shown on the back of a card
+BLURBS = {
+    "web3weekly": "This is one issue of Web3Weekly, the newsletter I've written since 2022 on Web3, AI and building with agency. Each one is me thinking out loud about what's changing and what it means for people who learn and build.",
+    "podcasts": "From the live shows and podcasts I've hosted, and the times other people kindly had me on theirs. I love a real conversation more than a polished script.",
+    "speaking": "From the talks, panels and workshops I've led or moderated, in person and online. My favourite part is always the room: the questions people bring.",
+    "writing": "One of my articles, many of them written for the Qualoo community on LinkedIn, where I try to make sense of AI, Web3 and learning for people who are busy doing the work.",
+    "personal": "Personal writing: my Conscious Classroom blog (2016 to 2024) and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
+    "featured": "Work published by others, and pieces other people wrote about me. Designing for AGENCY, my book, sits at the centre.",
+    "web3art": "Art and worlds I made: NFT collections, drops and metaverse spaces. This is the playful side of my Web3 work.",
+    "builds": "Something I built, often with AI as my pair. I make things to learn how they work, then share them so others can too.",
+    "courses": "A course or learning program I designed, so other people can learn the things I've had to figure out the hard way.",
+}
 
 # Zones that keep each catalog type as its own cluster: type -> arm number
 ARMS = {"personal": {"blog post": 0, "travel": 1}}
@@ -74,11 +91,20 @@ def main(path, blockfile=None):
     blocked = [w.strip().lower() for w in open(blockfile, encoding="utf-8")] if blockfile else []
     blocked = [w for w in blocked if w]
     rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    notes = {}
+    npath = os.path.join(os.path.dirname(path), "card-notes.csv")
+    if os.path.exists(npath):
+        for n in csv.DictReader(open(npath, newline="", encoding="utf-8")):
+            key = (n.get("link") or "").strip() or (n.get("title") or "").strip().lower()
+            if key:
+                notes[key] = n
+    hidden = {k for k, n in notes.items() if (n.get("hide") or "").strip().lower() in ("yes", "y", "true", "1")}
     total = len(rows)
     rows = [r for r in rows if r["type"] not in EXCLUDED_TYPES
             and not any(w in (r.get("status") or "").lower() for w in UNFINISHED)
             and "private" not in (r.get("visibility") or "").lower()
-            and not any(w in (r["title"] + " " + r["area"]).lower() for w in blocked)]
+            and not any(w in (r["title"] + " " + r["area"]).lower() for w in blocked)
+            and r["link"].strip() not in hidden and r["title"].strip().lower() not in hidden]
     print(f"left out {total - len(rows)} rows (work history / blocklist)")
     zones = []
     used = 0
@@ -98,9 +124,11 @@ def main(path, blockfile=None):
                 key = place.group(1).split(",")[0].strip().lower()
                 if key in PLACES:
                     item["lat"], item["lon"] = PLACES[key]
-            if r["type"] == "speaking" and r["title"].strip().startswith("KORCOS 2026"):
-                # cleaned slide subset (no school names or student photos)
-                item["slides"] = [f"assets/korcos-2026/s-{i:02d}.jpg" for i in range(1, 16)]
+            note = notes.get(r["link"].strip()) or notes.get(r["title"].strip().lower())
+            if note:
+                for k, v in (("body", "about"), ("media", "media"), ("photo", "photo")):
+                    if (note.get(v) or "").strip():
+                        item[k] = note[v].strip()
             item["_type"] = r["type"]
             if r["type"] == "book":
                 item["star"] = True  # drawn as the brightest star of its galaxy
@@ -127,7 +155,7 @@ def main(path, blockfile=None):
             items.append({"title": f"+{missing} more issues on LinkedIn", "sub": "Not mapped yet", "area": items[0]["area"], "date": "", "url": ""})
         used += len(items)
         if items:
-            zones.append({"id": zid, "name": name, "color": color, "style": style, "total": total, "items": items})
+            zones.append({"id": zid, "name": name, "color": color, "style": style, "blurb": BLURBS.get(zid, ""), "total": total, "items": items})
     taken = set().union(*(z[4] for z in ZONES))
     skipped = sum(1 for r in rows if r["type"] not in taken)
     if skipped:
@@ -139,7 +167,8 @@ def main(path, blockfile=None):
     prev = "0" * 64
     for n, it in enumerate(chain):
         h = hashlib.sha256(f"{prev}|{it['date']}|{it['title']}|{it['url']}".encode()).hexdigest()
-        it["block"], it["hash"], it["prev"] = n, h[:16], prev[:16]
+        # full SHA-256 hashes, so anyone can re-check a block in the browser (card back: Verify)
+        it["block"], it["hash"], it["prev"] = n, h, prev
         prev = h
     print(f"chain: {len(chain)} blocks from {chain[0]['date']} to {chain[-1]['date']}")
 

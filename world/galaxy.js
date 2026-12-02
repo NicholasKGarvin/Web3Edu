@@ -12,7 +12,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { decode, toContent, sha256 } from './pow-data.js';
+import { decode, toContent, sha256, sha256full } from './pow-data.js';
 
 const params = new URLSearchParams(location.search);
 const LOW = params.get('q') === 'low' || (matchMedia('(pointer:coarse)').matches && params.get('q') !== 'high');
@@ -42,7 +42,7 @@ else {
     let last = all.reduce((a, b) => (b.block > a.block ? b : a), all[0]);
     for (const f of feed.items || []) {
       if (!zone || known.has(f.url) || f.date <= last.date) continue;
-      const hash = await sha256(`${last.hash}|${f.date}|${f.title}|${f.url}`);
+      const hash = await sha256full(`${last.hash}|${f.date}|${f.title}|${f.url}`);
       const it = { title: f.title, sub: f.sub || 'Newsletter', date: f.date, url: f.url, block: last.block + 1, hash, prev: last.hash, fresh: true };
       zone.items.unshift(it); known.add(f.url); last = it; if (zone.total) zone.total++;
     }
@@ -392,6 +392,34 @@ let slideState = null;
 function showSlides(list) { slideState = list && list.length ? { list, i: 0 } : null; $('c-slides').hidden = !slideState; if (slideState) setSlide(0); }
 function setSlide(i) { if (!slideState) return; const n = slideState.list.length; slideState.i = (i + n) % n; $('c-img').src = slideState.list[slideState.i]; $('c-count').textContent = `${slideState.i + 1} / ${n}`; }
 
+// Video, audio or a photo on the front of the card. YouTube loads only when played (privacy-enhanced mode).
+const ytId = (u) => (/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u || '') || [])[1];
+function renderMedia(it) {
+  const box = $('c-media'); box.innerHTML = ''; box.hidden = true;
+  if (!it) return;
+  const src = it.media || '', yt = ytId(src) || ytId(it.url);
+  const add = (el) => { box.appendChild(el); box.hidden = false; return el; };
+  if (yt) {
+    const b = add(document.createElement('button')); b.className = 'play'; b.setAttribute('aria-label', `Play video: ${it.title}`);
+    b.innerHTML = `<img alt="" loading="lazy" src="https://img.youtube.com/vi/${yt}/hqdefault.jpg"><span>Plays here</span>`;
+    b.onclick = () => { box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0" title="${it.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
+  } else if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(src)) {
+    const a = add(document.createElement('audio')); a.controls = true; a.preload = 'none'; a.src = src;
+  } else if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
+    const v = add(document.createElement('video')); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = src; if (it.photo) v.poster = it.photo;
+  } else if (/open\.spotify\.com|soundcloud\.com|vimeo\.com|anchor\.fm|podcasters\.spotify/.test(src)) {
+    let u = src;
+    if (/open\.spotify\.com\/(?!embed)/.test(u)) u = u.replace('open.spotify.com/', 'open.spotify.com/embed/');
+    else if (/soundcloud\.com/.test(u) && !/w\.soundcloud/.test(u)) u = `https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}`;
+    else if (/vimeo\.com\/(\d+)/.test(u)) u = `https://player.vimeo.com/video/${/vimeo\.com\/(\d+)/.exec(u)[1]}`;
+    const f = add(document.createElement('iframe')); f.src = u; f.title = it.title; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; fullscreen';
+    if (!/vimeo/.test(u)) f.className = 'sound';
+  } else if (it.photo || /\.(jpe?g|png|webp|gif)(\?|$)/i.test(src)) {
+    const img = add(document.createElement('img')); img.className = 'photo'; img.alt = it.title; img.loading = 'lazy'; img.src = it.photo || src;
+    img.onerror = () => { box.hidden = true; };
+  }
+}
+
 function focusGalaxy(gx, { flyThere = true } = {}) {
   focusGx = gx; renderList();
   if (gx && flyThere) flyTo(viewFor(gx.center, gx.R * 2.6), gx.center.clone());
@@ -401,16 +429,17 @@ function select(it, { flyThere = true } = {}) {
   selAttr.array.fill(0); if (it) selAttr.array[items.indexOf(it)] = 1; selAttr.needsUpdate = true;
   applyDim();
   const card = $('card');
-  if (!it) { card.classList.remove('open'); frameOffset(); renderList(); return; }
+  if (!it) { renderMedia(null); card.classList.remove('open', 'flipped'); frameOffset(); renderList(); return; }
   brainUniforms.uPulse.value = 1;
   focusGx = galaxies[it.galaxy];
   $('c-tag').textContent = it.zone.name; $('c-tag').style.setProperty('--z', it.zone.color);
   $('c-title').textContent = it.title;
   $('c-sub').textContent = [it.sub && !it.sub.includes(it.date) ? it.sub : (it.sub || '').split(' · ')[0], fmtDate(it.date)].filter(Boolean).join(' · ');
-  $('c-body').textContent = it.body || ''; $('c-body').hidden = !it.body;
+  renderMedia(it);
   const link = $('c-link');
   if (it.url) { link.href = it.url; link.textContent = `Open on ${host(it.url)} →`; link.hidden = false; } else link.hidden = true;
-  $('c-block').innerHTML = `<b>Block #${it.block}</b> of ${items.length}<br>hash <code>${it.hash}</code><br>prev <code>${it.prev || 'genesis'}</code>`;
+  $('c-block').innerHTML = `<b>Block #${it.block}</b> of ${items.length} · hash <code>${it.hash.slice(0, 12)}…</code>`;
+  renderBack(it);
   $('c-prev').disabled = it === items[0]; $('c-next').disabled = it === items[items.length - 1];
   showSlides(it.slides);
   card.classList.add('open');
@@ -486,6 +515,57 @@ $('tour').onclick = () => {
 $('chain').onclick = () => { chain.visible = !chain.visible; $('chain').classList.toggle('on', chain.visible); };
 function goHome() { flyTo(HOME.p.clone(), HOME.t.clone(), 1600); }
 $('home').onclick = () => { stopTour(); focusGx = null; select(null); goHome(); };
+
+// ---------- the back of the card: context, neighbours and a proof you can re-check ----------
+const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (d) => { const [y, m, day] = d.split('-'); return m ? `${day ? +day + ' ' : ''}${FULL[+m - 1]} ${y}` : y; };
+const ago = (d) => {
+  const [y, m = '6'] = d.split('-'), now = new Date(), months = (now.getFullYear() - +y) * 12 + (now.getMonth() + 1 - +m);
+  if (months < 1) return 'this month'; if (months < 12) return `${months} month${months > 1 ? 's' : ''} ago`;
+  const yrs = Math.round(months / 12); return `about ${yrs} year${yrs > 1 ? 's' : ''} ago`;
+};
+const kindOf = (it) => (it.sub || '').split(' · ')[0] || 'Piece of work';
+function nearRow(x) {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.innerHTML = '<i></i><span></span><em></em>'; b.style.setProperty('--z', x.zone.color);
+  b.querySelector('span').textContent = x.title; b.querySelector('em').textContent = x.date.slice(0, 7);
+  b.onclick = () => { stopTour(); select(x); }; li.append(b); return li;
+}
+function renderBack(it) {
+  const z = it.zone, same = items.filter((x) => x.zone === z), k = same.indexOf(it);
+  $('b-tag').textContent = z.name; $('b-tag').style.setProperty('--z', z.color);
+  $('b-title').textContent = it.title;
+  const about = it.body || [z.blurb || (CUSTOM ? `One of ${same.length} pieces in ${content.owner === 'My' ? 'my' : content.owner + "'s"} ${z.name} galaxy.` : '')].filter(Boolean).join(' ');
+  $('b-about').textContent = about; $('b-about').hidden = !about;
+  const facts = [['Kind', kindOf(it)], ['When', `${longDate(it.date)} · ${ago(it.date)}`], ['In its galaxy', `#${k + 1} of ${same.length} in ${z.name}${k === same.length - 1 ? ' (newest)' : k === 0 ? ' (first)' : ''}`]];
+  const place = (it.sub || '').split(' · ').find((p) => /,\s*[A-Z]/.test(p)); if (place) facts.push(['Where', place]);
+  const dl = $('b-facts'); dl.innerHTML = '';
+  for (const [a, b] of facts) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; dl.append(dt, dd); }
+  if (it.url) { const dt = document.createElement('dt'), dd = document.createElement('dd'), a = document.createElement('a'); dt.textContent = 'Source'; a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = host(it.url) + ' ↗'; dd.append(a); dl.append(dt, dd); }
+  else { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = 'Source'; dd.textContent = 'Not online (kept in the archive)'; dl.append(dt, dd); }
+  // what came right before and after in the same galaxy, and what else happened that month
+  const near = $('b-near'); near.innerHTML = '';
+  const nb = [same[k - 1], same[k + 1]].filter(Boolean);
+  if (nb.length) { const h = document.createElement('h4'); h.textContent = `Before and after, in ${z.name}`; const ul = document.createElement('ul'); nb.forEach((x) => ul.append(nearRow(x))); near.append(h, ul); }
+  const month = items.filter((x) => x !== it && x.zone !== z && x.date.slice(0, 7) === it.date.slice(0, 7)).slice(0, 4);
+  if (month.length && it.date.length > 4) { const h = document.createElement('h4'); h.textContent = `Also from ${longDate(it.date.slice(0, 7))}`; const ul = document.createElement('ul'); month.forEach((x) => ul.append(nearRow(x))); near.append(h, ul); }
+  const prevBlock = items.find((x) => x.block === it.block - 1);
+  $('b-proof').innerHTML = `<h4>Proof of work</h4><b>Block #${it.block}</b> of ${items.length}<br>hash <code></code><br>prev <code></code><br>` +
+    `<span>${prevBlock ? `Links to block #${prevBlock.block}: ${prevBlock.title.length > 40 ? prevBlock.title.slice(0, 38) + '…' : prevBlock.title}` : 'The genesis block: where the chain starts.'}</span><br><button id="b-verify">Verify this block</button>`;
+  $('b-proof').querySelector('span').textContent = $('b-proof').querySelector('span').textContent; // keep titles as text
+  const codes = $('b-proof').querySelectorAll('code'); codes[0].textContent = it.hash; codes[1].textContent = it.prev || 'none (first block)';
+  $('b-verify').onclick = async () => {
+    const btn = $('b-verify'); btn.textContent = 'Checking…';
+    const h = await sha256full(`${it.prev || ''}|${it.date}|${it.title}|${it.url || ''}`);
+    const linked = !prevBlock || (it.prev || '').slice(0, 16) === prevBlock.hash.slice(0, 16);
+    const ok = h.startsWith(it.hash) && linked;
+    btn.className = ok ? 'ok' : 'bad';
+    btn.textContent = ok ? '✓ Verified: SHA-256 of prev | date | title | link matches, and it links to the block before' : '✗ This block does not match its contents';
+  };
+}
+$('c-flip').onclick = () => $('card').classList.add('flipped');
+$('c-unflip').onclick = () => $('card').classList.remove('flipped');
+$('c-close2').onclick = () => { stopTour(); select(null); };
 $('c-close').onclick = () => { stopTour(); select(null); };
 $('c-prev').onclick = () => { stopTour(); step(-1); }; $('c-next').onclick = () => { stopTour(); step(1); };
 $('s-prev').onclick = () => setSlide(slideState.i - 1); $('s-next').onclick = () => setSlide(slideState.i + 1);
