@@ -394,6 +394,17 @@ function setSlide(i) { if (!slideState) return; const n = slideState.list.length
 
 // Video, audio or a photo on the front of the card. YouTube loads only when played (privacy-enhanced mode).
 const ytId = (u) => (/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u || '') || [])[1];
+const xId = (u) => (/(?:x|twitter)\.com\/[^/]+\/status\/(\d+)/.exec(u || '') || [])[1];
+let xLoad = null;
+function loadX() {
+  if (window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
+  return xLoad || (xLoad = new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'https://platform.twitter.com/widgets.js'; sc.async = true; sc.charset = 'utf-8';
+    sc.onload = () => (window.twttr && window.twttr.widgets ? res(window.twttr) : rej());
+    sc.onerror = () => { xLoad = null; rej(); };
+    document.head.appendChild(sc);
+  }));
+}
 function renderMedia(it) {
   const box = $('c-media'); box.innerHTML = ''; box.hidden = true;
   if (!it) return;
@@ -403,6 +414,18 @@ function renderMedia(it) {
     const b = add(document.createElement('button')); b.className = 'play'; b.setAttribute('aria-label', `Play video: ${it.title}`);
     b.innerHTML = `<img alt="" loading="lazy" src="https://img.youtube.com/vi/${yt}/hqdefault.jpg"><span>Plays here</span>`;
     b.onclick = () => { box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0" title="${it.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
+  } else if (xId(src) || xId(it.url)) {
+    // X has no plain video player to embed, so the whole post (with its video) loads, on request, in dark mode.
+    const id = xId(src) || xId(it.url);
+    const b = add(document.createElement('button')); b.className = 'play xbtn'; b.setAttribute('aria-label', `Show the post with video: ${it.title}`);
+    b.innerHTML = `<span>Show the post and video here</span>`;
+    b.onclick = () => {
+      box.innerHTML = '<div class="xpost">Loading the post from x.com…</div>';
+      const slot = box.firstChild;
+      loadX().then((tw) => tw.widgets.createTweet(id, slot, { theme: 'dark', dnt: true, align: 'center' }))
+        .then((el) => { if (el) slot.firstChild && slot.firstChild.nodeType === 3 && slot.removeChild(slot.firstChild); else slot.textContent = 'The post could not load here. Use the link below to open it on x.com.'; })
+        .catch(() => { slot.textContent = 'The post could not load here. Use the link below to open it on x.com.'; });
+    };
   } else if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(src)) {
     const a = add(document.createElement('audio')); a.controls = true; a.preload = 'none'; a.src = src;
   } else if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
