@@ -1743,8 +1743,20 @@
    "color": "#ffb86b",
    "style": "gallery",
    "blurb": "Work published by others, and pieces other people wrote about me. Designing for AGENCY, my book, sits at the centre.",
-   "total": 6,
+   "total": 7,
    "items": [
+    {
+     "title": "HackerNoon: The Dead Internet Theory Is Starting to Feel Less Like a Conspiracy",
+     "sub": "Feature · 2026-12-03",
+     "area": "Published & Featured",
+     "date": "2026-12-03",
+     "url": "https://hackernoon.com/the-dead-internet-theory-is-starting-to-feel-less-like-a-conspiracy",
+     "body": "The Dead Internet Theory used to be a fringe idea. Now so much of what we scroll is AI slop made for profit that it's starting to feel real: one report found hundreds of slop channels with billions of views. My argument isn't to reject AI. It's to design for human participation you can verify, because \"the internet won't become more human by accident.\"",
+     "photo": "https://hackernoon.imgix.net/images/FA0UjNhgKGgjjLEax27JmwsBvt83-yj83vcy.jpeg",
+     "block": 185,
+     "hash": "81b419a4cba0ba1828f27c0af451f6db2429725b66a354dc5a09e190e92b11cf",
+     "prev": "667fc7a7811bd5c654c45482d5004db09a2bb88bf854bb5d9a2ed06baec78cca"
+    },
     {
      "title": "HackerNoon: When Everyone Looks Qualified, Who Actually Is?",
      "sub": "Feature · 2026-11-26",
