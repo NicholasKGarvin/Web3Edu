@@ -2083,8 +2083,8 @@
    "name": "Projects",
    "color": "#3ed6e0",
    "style": "hall",
-   "blurb": "Something I built, often with AI as my pair. I make things to learn how they work, then share them so others can too.",
-   "total": 11,
+   "blurb": "Things I've built and courses I've designed, often with AI as my pair. I make things to learn how they work, then share them, and teach them, so others can too.",
+   "total": 12,
    "items": [
     {
      "title": "lfg-redesign (app code)",
@@ -2092,6 +2092,7 @@
      "area": "Builds",
      "date": "2026-11",
      "url": "",
+     "arm": 0,
      "block": 175,
      "hash": "b243d6ab8f01f312eed4d954d220ae0c4363f097f4a28e0259ea44c24e9c14ad",
      "prev": "c081117730313252c8478aee29b35ffc0de876bf7499df9d5868f5f70e7be162"
@@ -2102,6 +2103,7 @@
      "area": "Builds",
      "date": "2026-11",
      "url": "",
+     "arm": 0,
      "block": 173,
      "hash": "e92f2a6587865fdc74d29e798695c8804477b403b6fa1f070b1cc7455eda2081",
      "prev": "0e11795446d60ce9ea3d75a626160076b428a5ff4c627a5e572e3f2d36e2f067"
@@ -2112,6 +2114,7 @@
      "area": "Builds",
      "date": "2026-11",
      "url": "",
+     "arm": 0,
      "block": 174,
      "hash": "c081117730313252c8478aee29b35ffc0de876bf7499df9d5868f5f70e7be162",
      "prev": "e92f2a6587865fdc74d29e798695c8804477b403b6fa1f070b1cc7455eda2081"
@@ -2122,6 +2125,7 @@
      "area": "Builds",
      "date": "2026-06",
      "url": "",
+     "arm": 0,
      "block": 165,
      "hash": "bf3b71f5e70e5b4de74f1f8c85d5074aed783e958e0241c4885b487b737a3224",
      "prev": "f38cf438043bed2eaaead55b1daf60f943a566d7937382c30b4b2204ccf3f4c4"
@@ -2132,6 +2136,7 @@
      "area": "Builds",
      "date": "2026-06",
      "url": "",
+     "arm": 0,
      "block": 167,
      "hash": "3f8de5b1b2b3345bbaa1be4e6072f6e8e99d61d786f241e110e6b5aa323800aa",
      "prev": "7604f29251b92b3009b56f9d2f3719d22781559c5ef7902ee2a3bcd4a1d319ca"
@@ -2142,6 +2147,7 @@
      "area": "Builds",
      "date": "2026-06",
      "url": "",
+     "arm": 0,
      "block": 166,
      "hash": "7604f29251b92b3009b56f9d2f3719d22781559c5ef7902ee2a3bcd4a1d319ca",
      "prev": "bf3b71f5e70e5b4de74f1f8c85d5074aed783e958e0241c4885b487b737a3224"
@@ -2152,6 +2158,7 @@
      "area": "Builds",
      "date": "2026-02",
      "url": "",
+     "arm": 0,
      "block": 158,
      "hash": "edf6277881b0561bf5abb8324a8abe1da9a48633cca2c330be586ea4d6a4a56a",
      "prev": "59806bdd0466674c27531e02be0a3595d0dae7e0c48789ab9a72fdbe9d2c9e9d"
@@ -2162,6 +2169,7 @@
      "area": "Builds",
      "date": "2025-12",
      "url": "",
+     "arm": 0,
      "block": 155,
      "hash": "3a60ac2602f9b5c120bfb4205c6319fc2a4c8917a7836000aa53e6344e9a1b41",
      "prev": "4149711f5a02a689e91377b1f4bfdc2bcbd13e220eede22e3b82125aba46cdd7"
@@ -2172,6 +2180,7 @@
      "area": "Builds",
      "date": "2025-12",
      "url": "",
+     "arm": 0,
      "block": 154,
      "hash": "4149711f5a02a689e91377b1f4bfdc2bcbd13e220eede22e3b82125aba46cdd7",
      "prev": "a288b09c858db8063842a8d1aa79fd9a5336a5d62f82514516c8bbae99a3e4e0"
@@ -2183,6 +2192,7 @@
      "date": "2025-10",
      "url": "https://github.com/NicholasKGarvin/Web3Edu",
      "body": "The code behind this site. Web3Edu started as a simple landing page and grew into this Proof of Work universe.",
+     "arm": 0,
      "block": 150,
      "hash": "a321fb91aaec52f3c7325e8040a0b9b35f3d6a944ea4247cbc2880f95c4ede3f",
      "prev": "d7875963b7c520b6358f2704f77b8418255442cc55c45f3595712d5aecb57ae7"
@@ -2193,20 +2203,11 @@
      "area": "Builds",
      "date": "2025-10",
      "url": "",
+     "arm": 0,
      "block": 149,
      "hash": "d7875963b7c520b6358f2704f77b8418255442cc55c45f3595712d5aecb57ae7",
      "prev": "fa2c2a0b95a5717dbaae366a19d7891e1098dab9f2503e8d76a90fdc0c1f1c8f"
-    }
-   ]
-  },
-  {
-   "id": "courses",
-   "name": "Courses",
-   "color": "#9bff5a",
-   "style": "plaza",
-   "blurb": "A course or learning program I designed, so other people can learn the things I've had to figure out the hard way.",
-   "total": 1,
-   "items": [
+    },
     {
      "title": "Web3Weekly 7 Day Challenge for Solopreneurs",
      "sub": "Course · 2025-10",
@@ -2214,6 +2215,7 @@
      "date": "2025-10",
      "url": "",
      "body": "A seven-day Web3Weekly challenge I made for solo founders: one small Web3 or AI step a day.",
+     "arm": 1,
      "block": 151,
      "hash": "39ce5af7a0b14fa1e6422ae934077485124e80455fd4b841f6be5cd50e0068ee",
      "prev": "a321fb91aaec52f3c7325e8040a0b9b35f3d6a944ea4247cbc2880f95c4ede3f"
