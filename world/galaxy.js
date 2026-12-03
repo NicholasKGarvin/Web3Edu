@@ -181,7 +181,7 @@ zones.forEach((z, i) => {
   });
   galaxies.push({ zone: z, group, center, R, n, items: zi, spin: 0.012 + rng(i) * 0.012 });
 });
-const BIG = CUSTOM ? {} : { featured: 2.0, speaking: 2.0, web3art: 1.8, builds: 1.6, courses: 1.6, podcasts: 1.3 };
+const BIG = CUSTOM ? {} : { featured: 2.0, speaking: 2.0, web3art: 1.8, builds: 1.9, podcasts: 1.3 };
 items.forEach((it) => { it.color = new THREE.Color(it.star ? '#ffd84d' : it.zone.color); it.size = it.star ? 3.4 : BIG[it.zone.id] || 1; });
 
 // ---------- the mind at the centre: glass brain, neural network, 3D infinity pencil ----------
@@ -526,7 +526,7 @@ for (let y = y0; y <= y1; y++) {
 const featured = (() => {
   const by = (id, k, newest = true) => items.filter((i) => i.zone.id === id).sort((a, b) => (newest ? b.block - a.block : a.block - b.block)).slice(0, k);
   if (CUSTOM) return galaxies.map((g) => g.items[g.items.length - 1]);
-  return [...items.filter((i) => i.star), ...by('speaking', 3), ...by('builds', 2), ...by('web3weekly', 1), ...by('podcasts', 1), ...by('writing', 1), ...by('courses', 1), ...by('featured', 2).filter((i) => !i.star), ...by('web3art', 2), ...by('writing', 1, false)];
+  return [...items.filter((i) => i.star), ...by('speaking', 3), ...by('builds', 3), ...by('web3weekly', 1), ...by('podcasts', 1), ...by('writing', 1), ...by('featured', 2).filter((i) => !i.star), ...by('web3art', 2), ...by('writing', 1, false)];
 })();
 let tour = null;
 function stopTour() { if (tour) { clearInterval(tour); tour = null; $('tour').classList.remove('on'); $('tour').textContent = '▶ Tour highlights'; } }

@@ -35,8 +35,8 @@ ZONES = [
     # Nick (2026-12-02): his one book, Designing for AGENCY, is the centrepiece of Published & Featured
     ("featured", "Published & Featured", "#ffb86b", "gallery", {"book", "publication", "feature"}),
     ("web3art", "Web3 Builds & Art", "#ff6fd8", "gallery", {"nft art", "metaverse world"}),
-    ("builds", "Projects", "#3ed6e0", "hall", {"build / project"}),
-    ("courses", "Courses", "#9bff5a", "plaza", {"course"}),
+    # Nick (2026-12-03): Courses merged into Projects, with courses kept as their own cluster (ARMS below)
+    ("builds", "Projects", "#3ed6e0", "hall", {"build / project", "course"}),
 ]
 
 # One line about each galaxy, shown on the back of a card
@@ -47,12 +47,11 @@ BLURBS = {
     "writing": "My writing and reflections: articles, including my Qualoo Connects newsletter on LinkedIn, my Conscious Classroom blog (2016 to 2024), and The Art of Assimilating, the travel blog I kept while living and moving around Asia (2015 to 2018).",
     "featured": "Work published by others, and pieces other people wrote about me. Designing for AGENCY, my book, sits at the centre.",
     "web3art": "Art and worlds I made: NFT collections, drops and metaverse spaces. This is the playful side of my Web3 work.",
-    "builds": "Something I built, often with AI as my pair. I make things to learn how they work, then share them so others can too.",
-    "courses": "A course or learning program I designed, so other people can learn the things I've had to figure out the hard way.",
+    "builds": "Things I've built and courses I've designed, often with AI as my pair. I make things to learn how they work, then share them, and teach them, so others can too.",
 }
 
 # Zones that keep each catalog type as its own cluster: type -> arm number
-ARMS = {"writing": {"article": 0, "blog post": 1, "travel": 2}}
+ARMS = {"writing": {"article": 0, "blog post": 1, "travel": 2}, "builds": {"build / project": 0, "course": 1}}
 
 # Pins on the travel globe: places named as "Place: City, Country" in a row's notes.
 PLACES = {
