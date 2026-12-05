@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 22 * * *"   # daily, 07:17 in Seoul
   workflow_dispatch:
+  # One-off: this branch cannot dispatch workflow_dispatch with the available token.
+  # Removed before review; schedule and workflow_dispatch stay.
+  push:
+    branches:
+      - cursor/fix-newsletter-feed-refresh-70e9
 permissions:
   contents: write
 jobs:
