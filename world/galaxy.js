@@ -395,6 +395,9 @@ function setSlide(i) { if (!slideState) return; const n = slideState.list.length
 // Video, audio or a photo on the front of the card. YouTube loads only when played (privacy-enhanced mode).
 const ytId = (u) => (/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u || '') || [])[1];
 const xId = (u) => (/(?:x|twitter)\.com\/[^/]+\/status\/(\d+)/.exec(u || '') || [])[1];
+// Substack's stable podcast URL has no file extension. It redirects to a signed mp3
+// that expires after about a day, so the card stores the stable URL and the player follows it.
+const isAudio = (u) => /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(u) || /\/api\/v1\/audio\/upload\/[^/?#]+\/src\/?$/i.test(u);
 let xLoad = null;
 function loadX() {
   if (window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
@@ -426,7 +429,7 @@ function renderMedia(it) {
         .then((el) => { if (el) slot.firstChild && slot.firstChild.nodeType === 3 && slot.removeChild(slot.firstChild); else slot.textContent = 'The post could not load here. Use the link below to open it on x.com.'; })
         .catch(() => { slot.textContent = 'The post could not load here. Use the link below to open it on x.com.'; });
     };
-  } else if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(src)) {
+  } else if (isAudio(src)) {
     const a = add(document.createElement('audio')); a.controls = true; a.preload = 'none'; a.src = src;
   } else if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
     const v = add(document.createElement('video')); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = src; if (it.photo) v.poster = it.photo;
