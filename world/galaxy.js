@@ -33,20 +33,42 @@ if (location.hash.startsWith('#u=')) content = await toContent(await decode(loca
 else if (params.get('src')) content = await toContent(await (await fetch(params.get('src'))).json());
 else {
   content = await (await fetch('world/content.json')).json();
-  // newest Substack issues, refreshed daily by .github/workflows/feed.yml, join the chain
+  // New work joins the chain without regenerating content.json:
+  //   world/feed.json      newest Substack issues (.github/workflows/feed.yml, daily)
+  //   world/builds.json    GitHub repos tagged proof-of-work (.github/workflows/builds.yml, daily)
+  //   world/additions.json anything added with the "Add to Proof of Work" issue form
+  // Each file is { zone?, items: [{ zone?, title, date, url, sub, body }] }; an item's own zone wins.
+  const FEEDS = [['world/feed.json', false], ['world/builds.json', true], ['world/additions.json', true]];
+  const loaded = await Promise.allSettled(FEEDS.map(([u]) => within(fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)), 5000)));
   try {
-    const feed = await within((await fetch('world/feed.json', { cache: 'no-cache' })).json(), 5000);
-    const zone = content.zones.find((z) => z.id === feed.zone);
     const all = content.zones.flatMap((z) => z.items).filter((i) => typeof i.block === 'number');
-    const known = new Set(all.map((i) => (i.url || '').split('?')[0]));
+    const key = (i) => ((i.url || '').split('?')[0] || 't:' + (i.title || '').trim().toLowerCase());
+    const known = new Set(all.flatMap((i) => [key(i), 't:' + (i.title || '').trim().toLowerCase()]));
     let last = all.reduce((a, b) => (b.block > a.block ? b : a), all[0]);
-    for (const f of feed.items || []) {
-      if (!zone || known.has(f.url) || f.date <= last.date) continue;
-      const hash = await sha256full(`${last.hash}|${f.date}|${f.title}|${f.url}`);
-      const it = { title: f.title, sub: f.sub || 'Newsletter', date: f.date, url: f.url, block: last.block + 1, hash, prev: last.hash, fresh: true };
-      zone.items.unshift(it); known.add(f.url); last = it; if (zone.total) zone.total++;
+    const lastDate = last.date;
+    const fresh = [];
+    loaded.forEach((r, n) => {
+      if (r.status !== 'fulfilled' || !r.value) return;
+      const handAdded = FEEDS[n][1];
+      for (const f of r.value.items || []) {
+        const zone = content.zones.find((z) => z.id === (f.zone || r.value.zone));
+        if (!zone || !f.title || !f.date) continue;
+        // the newsletter feed only adds issues newer than the archive; hand-added and tagged work can be older
+        if (!handAdded && f.date <= lastDate) continue;
+        if (known.has(key(f)) || known.has('t:' + f.title.trim().toLowerCase())) continue;
+        known.add(key(f)); known.add('t:' + f.title.trim().toLowerCase());
+        fresh.push({ f, zone });
+      }
+    });
+    fresh.sort((a, b) => (a.f.date < b.f.date ? -1 : a.f.date > b.f.date ? 1 : 0));
+    for (const { f, zone } of fresh) {
+      const url = f.url || '';
+      const hash = await sha256full(`${last.hash}|${f.date}|${f.title}|${url}`);
+      const it = { title: f.title, sub: f.sub || 'Newsletter', date: f.date, url, block: last.block + 1, hash, prev: last.hash, fresh: true };
+      for (const k of ['body', 'media', 'photo']) if (f[k]) it[k] = f[k];
+      zone.items.unshift(it); last = it; if (zone.total) zone.total++;
     }
-  } catch (e) { /* no feed yet: fine */ }
+  } catch (e) { /* a missing or broken feed never stops the universe loading */ }
 }
 const CUSTOM = !!content.custom;
 if (CUSTOM) {

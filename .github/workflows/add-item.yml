@@ -1,0 +1,48 @@
+name: Add to Proof of Work
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: universe-data
+  cancel-in-progress: false
+jobs:
+  add:
+    # The repo is public: only the owner's own "Add to Proof of Work" issues are added.
+    if: github.event.issue.user.login == github.repository_owner && contains(github.event.issue.labels.*.name, 'proof-of-work')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the item
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          RESULT_FILE: ${{ runner.temp }}/result.md
+        run: python3 -u tools/add_item.py
+      - name: Commit and push
+        if: steps.add.outcome == 'success'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add world/additions.json
+          git commit -m "Add to the universe (issue #${ISSUE_NUMBER})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Report back on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.md
+          ADDED: ${{ steps.add.outcome == 'success' && job.status == 'success' }}
+        run: |
+          [ -s "$RESULT_FILE" ] || echo "Something went wrong adding this; see the Actions log." > "$RESULT_FILE"
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
+          if [ "$ADDED" = "true" ]; then
+            gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
+          fi

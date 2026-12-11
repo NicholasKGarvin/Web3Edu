@@ -1,0 +1,15 @@
+{
+ "zone": "builds",
+ "source": "GitHub repos tagged proof-of-work",
+ "items": [
+  {
+   "zone": "builds",
+   "title": "Little Scribe",
+   "date": "2026-12-11",
+   "url": "https://littlescribe.github.io/",
+   "sub": "Build · 2026-12-11",
+   "body": "A letter and number tracing app for kindergarten, with guided strokes, a friendly voice and stars. Works offline on iPad.",
+   "repo": "littlescribe/littlescribe.github.io"
+  }
+ ]
+}
