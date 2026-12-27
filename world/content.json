@@ -1753,8 +1753,20 @@
    "color": "#ffb86b",
    "style": "gallery",
    "blurb": "Work published by others, and pieces other people wrote about me. Designing for AGENCY, my book, sits at the centre.",
-   "total": 7,
+   "total": 8,
    "items": [
+    {
+     "title": "HackerNoon: We Were Watching the Wrong Clock",
+     "sub": "Feature · 2026-12-23",
+     "area": "Published & Featured",
+     "date": "2026-12-23",
+     "url": "https://hackernoon.com/we-were-watching-the-wrong-clock",
+     "body": "AI is speeding up how fast we find the cracks in cryptography, and most organizations can't adapt nearly that fast. I look at what the December push from Big Tech for stronger, post-quantum security means for founders and Web3. My advice: build so you can swap out your cryptography when you need to. It made the HackerNoon homepage and their Machine Learning Tech Brief podcast.",
+     "photo": "https://hackernoon.imgix.net/images/FA0UjNhgKGgjjLEax27JmwsBvt83-ka83uhr.png",
+     "block": 187,
+     "hash": "2b3b0c3f5e7af1c8cb17a11633ad001a88de5014bb00d0adb706b44ad0f4e027",
+     "prev": "6274939f1e87e4aa60324ae248240a64d696fd13a28f9f3160a74069ea9de09c"
+    },
     {
      "title": "HackerNoon: The Dead Internet Theory Is Starting to Feel Less Like a Conspiracy",
      "sub": "Feature · 2026-12-03",
